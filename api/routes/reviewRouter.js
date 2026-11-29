@@ -4,6 +4,7 @@ import {
   saveMyReview,
   deleteMyReview,
   getMyReviews,
+  getUserReviews,
 } from '../controllers/reviewController.js'
 import { protect, optionalAuth } from '../middleware/authMiddleware.js'
 
@@ -16,5 +17,6 @@ router.get('/movie/:tmdbId', optionalAuth, getMovieReviews)
 router.put('/movie/:tmdbId', protect, saveMyReview)
 router.delete('/movie/:tmdbId', protect, deleteMyReview)
 router.get('/my', protect, getMyReviews)
+router.get('/user/:userId', optionalAuth, getUserReviews)
 
 export default router

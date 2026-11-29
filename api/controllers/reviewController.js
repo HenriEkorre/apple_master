@@ -298,7 +298,7 @@ export const getMyReviews = async (req, res, next) => {
 		const userId = req.user.id;
 
 		const result = await pool.query(
-			`SELECT id, tmdb_movie_id, rating, comment, created_at
+			`SELECT id, tmdb_movie_id, rating, comment, visibility, created_at
        FROM reviews
        WHERE user_id = $1
        ORDER BY created_at DESC, id DESC
@@ -311,6 +311,62 @@ export const getMyReviews = async (req, res, next) => {
 		);
 
 		// Jos yhden elokuvan tietoja ei saada, arvostelu näytetään silti paikkamerkillä
+		res.status(200).json(
+			result.rows.map((review, index) => ({
+				...review,
+				movie:
+					movies[index].status === "fulfilled"
+						? movies[index].value
+						: { id: review.tmdb_movie_id, title: null, unavailable: true },
+			})),
+		);
+	} catch (error) {
+		next(error);
+	}
+};
+
+// Hae yhden käyttäjän siihen liittyvät arvostelut profiilisivua varten
+export const getUserReviews = async (req, res, next) => {
+	try {
+		const profileUserId = parseId(req.params.userId);
+		const viewerId = req.user?.id ?? null;
+
+		if (!profileUserId) {
+			return res.status(400).json({ message: "Virheellinen käyttäjän tunnus" });
+		}
+
+		const result = await pool.query(
+			`SELECT r.id, r.tmdb_movie_id, r.rating, r.comment, r.visibility,
+              r.created_at
+       FROM reviews r
+       WHERE r.user_id = $1
+         AND (
+           r.visibility = 'public'
+           OR r.user_id = $2
+           OR (
+             r.visibility IN ('private', 'shared')
+             AND $2 IS NOT NULL
+             AND EXISTS (
+               SELECT 1
+               FROM group_members profile_group
+               JOIN group_members viewer_group
+                 ON viewer_group.group_id = profile_group.group_id
+               WHERE profile_group.user_id = r.user_id
+                 AND profile_group.status = 'active'
+                 AND viewer_group.user_id = $2
+                 AND viewer_group.status = 'active'
+             )
+           )
+         )
+       ORDER BY r.created_at DESC, r.id DESC
+       LIMIT $3`,
+			[profileUserId, viewerId, MAX_MY_REVIEWS],
+		);
+
+		const movies = await fetchSummariesInChunks(
+			result.rows.map((row) => row.tmdb_movie_id),
+		);
+
 		res.status(200).json(
 			result.rows.map((review, index) => ({
 				...review,
