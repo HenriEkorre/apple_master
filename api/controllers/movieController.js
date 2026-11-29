@@ -15,18 +15,23 @@ const attachReviewRatings = async (movies, userId) => {
          AND gm_other.user_id <> $2
      )
      SELECT r.tmdb_movie_id,
-            ROUND(AVG(r.rating), 1)::float8 AS global_review_average,
-            COUNT(*)::int AS global_review_count,
+            ROUND(AVG(r.rating) FILTER (
+              WHERE r.visibility = 'public'
+            ), 1)::float8 AS global_review_average,
+            COUNT(*) FILTER (
+              WHERE r.visibility = 'public'
+            )::int AS global_review_count,
             ROUND(AVG(r.rating) FILTER (
               WHERE friend_reviewers.user_id IS NOT NULL
+                AND r.visibility IN ('public', 'private', 'shared')
             ), 1)::float8 AS friends_average,
             COUNT(*) FILTER (
               WHERE friend_reviewers.user_id IS NOT NULL
+                AND r.visibility IN ('public', 'private', 'shared')
             )::int AS friends_review_count
      FROM reviews r
      LEFT JOIN friend_reviewers ON friend_reviewers.user_id = r.user_id
      WHERE r.tmdb_movie_id = ANY($1::int[])
-       AND r.visibility = 'public'
      GROUP BY r.tmdb_movie_id`,
     [movies.map((movie) => movie.id), userId]
   )

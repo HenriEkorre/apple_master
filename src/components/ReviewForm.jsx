@@ -8,6 +8,7 @@ export const MAX_COMMENT_LENGTH = 280
 export default function ReviewForm({
   initialRating = 0,
   initialComment = '',
+  initialVisibility = 'public',
   isEditing = false,
   saving = false,
   error = null,
@@ -16,6 +17,7 @@ export default function ReviewForm({
 }) {
   const [rating, setRating] = useState(initialRating)
   const [comment, setComment] = useState(initialComment)
+  const [visibility, setVisibility] = useState(initialVisibility)
   const [localError, setLocalError] = useState(null)
 
   const remaining = MAX_COMMENT_LENGTH - comment.length
@@ -24,7 +26,8 @@ export default function ReviewForm({
   const unchanged =
     isEditing &&
     rating === initialRating &&
-    comment.trim() === (initialComment || '').trim()
+    comment.trim() === (initialComment || '').trim() &&
+    visibility === initialVisibility
 
   const counterClass =
     remaining <= 0
@@ -43,7 +46,7 @@ export default function ReviewForm({
     }
 
     setLocalError(null)
-    onSubmit({ rating, comment: comment.trim() })
+    onSubmit({ rating, comment: comment.trim(), visibility })
   }
 
   const shownError = localError || error
@@ -100,6 +103,44 @@ export default function ReviewForm({
       {shownError && (
         <p className="text-xs text-red-700 dark:text-red-300">{shownError}</p>
       )}
+
+      <fieldset>
+        <legend className="mb-2 text-sm font-semibold">Näkyvyys</legend>
+        <div className="flex flex-wrap gap-2">
+          <label className={`px-3 py-2 rounded-lg border text-sm cursor-pointer ${
+            visibility === 'private'
+              ? 'border-purple-500 bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300'
+              : 'border-gray-200 dark:border-gray-700'
+          }`}>
+            <input
+              type="radio"
+              name="review-visibility"
+              value="private"
+              checked={visibility === 'private'}
+              onChange={() => setVisibility('private')}
+              disabled={saving}
+              className="sr-only"
+            />
+            Vain ryhmille
+          </label>
+          <label className={`px-3 py-2 rounded-lg border text-sm cursor-pointer ${
+            visibility === 'public'
+              ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300'
+              : 'border-gray-200 dark:border-gray-700'
+          }`}>
+            <input
+              type="radio"
+              name="review-visibility"
+              value="public"
+              checked={visibility === 'public'}
+              onChange={() => setVisibility('public')}
+              disabled={saving}
+              className="sr-only"
+            />
+            Julkinen
+          </label>
+        </div>
+      </fieldset>
 
       <div className="flex gap-2">
         <button

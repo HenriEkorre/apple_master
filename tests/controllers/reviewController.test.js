@@ -1,6 +1,9 @@
 import { beforeEach, expect, test, vi } from 'vitest'
 import { pool } from '../../api/models/db.js'
-import { getMovieReviews } from '../../api/controllers/reviewController.js'
+import {
+  getMovieReviews,
+  saveMyReview,
+} from '../../api/controllers/reviewController.js'
 
 vi.mock('../../api/models/db.js', () => ({
   pool: {
@@ -92,4 +95,54 @@ test('returns an empty group_reviews list to anonymous users', async () => {
     expect.objectContaining({ group_reviews: [] })
   )
   expect(pool.query).toHaveBeenCalledTimes(2)
+})
+
+test('creates or updates a review with private group visibility', async () => {
+  const response = createResponse()
+  pool.query
+    .mockResolvedValueOnce({ rows: [{ 1: 1 }] })
+    .mockResolvedValueOnce({
+      rows: [{
+        id: 12,
+        rating: 4,
+        comment: 'Hyvä',
+        visibility: 'private',
+        created_at: 'date',
+        inserted: true,
+      }],
+    })
+
+  await saveMyReview(
+    {
+      params: { tmdbId: '123' },
+      user: { id: 7, username: 'matti' },
+      body: { rating: 4, comment: 'Hyvä', visibility: 'private' },
+    },
+    response,
+    vi.fn()
+  )
+
+  expect(response.status).toHaveBeenCalledWith(201)
+  expect(pool.query.mock.calls[1][1]).toEqual([7, 123, 4, 'Hyvä', 'private'])
+  expect(pool.query.mock.calls[1][0]).toContain('visibility = EXCLUDED.visibility')
+})
+
+test('rejects an invalid review visibility', async () => {
+  const response = createResponse()
+
+  await saveMyReview(
+    {
+      params: { tmdbId: '123' },
+      user: { id: 7, username: 'matti' },
+      body: { rating: 4, comment: '', visibility: 'secret' },
+    },
+    response,
+    vi.fn()
+  )
+
+  expect(response.status).toHaveBeenCalledWith(400)
+  expect(response.json).toHaveBeenCalledWith({
+    message: 'Virheellinen arvostelun näkyvyys',
+  })
+  expect(pool.query).not.toHaveBeenCalled()
 })

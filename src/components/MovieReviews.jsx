@@ -88,13 +88,13 @@ export default function MovieReviews({ movieId }) {
 	};
 
 	// Luo uusi tai päivitä oma arvostelu
-	const handleSave = async ({ rating, comment }) => {
+	const handleSave = async ({ rating, comment, visibility }) => {
 		try {
 			setSaving(true);
 			setFormError(null);
 			await axios.put(
 				`/api/reviews/movie/${movieId}`,
-				{ rating, comment },
+				{ rating, comment, visibility },
 				{ withCredentials: true },
 			);
 			setIsEditing(false);
@@ -155,6 +155,11 @@ export default function MovieReviews({ movieId }) {
 							Sinun arvostelusi
 						</span>
 					)}
+					{isOwn && review.visibility && (
+						<span className="text-[10px] px-2 py-0.5 rounded border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 shrink-0">
+							{review.visibility === "public" ? "Julkinen" : "Vain ryhmille"}
+						</span>
+					)}
 					{groupName && (
 						<span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 shrink-0">
 							<UsersIcon className="size-3" />
@@ -207,51 +212,6 @@ export default function MovieReviews({ movieId }) {
 
 	return (
 		<section className="mt-8" aria-labelledby="reviews-heading">
-			{user && (
-				<section className="mb-6" aria-labelledby="group-reviews-heading">
-					<h3 id="group-reviews-heading" className="text-xl font-bold mb-3">
-						Arvostelut ryhmistäsi
-					</h3>
-					{groupReviews.some((group) =>
-						group.reviews.some((review) => review.user_id !== user.id),
-					) ? (
-						<div className="space-y-4">
-							{groupReviews.map((group) => {
-								const otherReviews = group.reviews.filter(
-									(review) => review.user_id !== user.id,
-								);
-								if (otherReviews.length === 0) return null;
-
-								return (
-									<div
-										key={group.group_id}
-										className="rounded-xl border border-gray-200 dark:border-gray-700 p-4"
-									>
-										<h4 className="flex items-center gap-2 font-semibold mb-3">
-											<UsersIcon className="size-4 text-purple-500" />
-											{group.group_name}
-										</h4>
-										<ul className="space-y-3">
-											{otherReviews.map((review) =>
-												renderReview(
-													review,
-													false,
-													group.group_name,
-													`group-${group.group_id}`,
-												),
-											)}
-										</ul>
-									</div>
-								);
-							})}
-						</div>
-					) : (
-						<p className="text-sm text-gray-500 dark:text-gray-400">
-							Ei vielä arvosteluja ryhmistäsi.
-						</p>
-					)}
-				</section>
-			)}
 			{/* Otsikko ja yhteenveto */}
 			<div className="flex flex-wrap items-center justify-between gap-2 mb-4">
 				<h2 id="reviews-heading" className="text-2xl font-bold">
@@ -318,6 +278,7 @@ export default function MovieReviews({ movieId }) {
 											isEditing
 											initialRating={myReview.rating}
 											initialComment={myReview.comment || ""}
+											initialVisibility={myReview.visibility || "public"}
 											saving={saving}
 											error={formError}
 											onSubmit={handleSave}
@@ -391,6 +352,51 @@ export default function MovieReviews({ movieId }) {
 						</div>
 					</div>
 				</div>
+			)}
+			{user && (
+				<section className="mb-6 mt-6" aria-labelledby="group-reviews-heading">
+					<h3 id="group-reviews-heading" className="text-xl font-bold mb-3">
+						Arvostelut ryhmistäsi
+					</h3>
+					{groupReviews.some((group) =>
+						group.reviews.some((review) => review.user_id !== user.id),
+					) ? (
+						<div className="space-y-4">
+							{groupReviews.map((group) => {
+								const otherReviews = group.reviews.filter(
+									(review) => review.user_id !== user.id,
+								);
+								if (otherReviews.length === 0) return null;
+
+								return (
+									<div
+										key={group.group_id}
+										className="rounded-xl border border-gray-200 dark:border-gray-700 p-4"
+									>
+										<h4 className="flex items-center gap-2 font-semibold mb-3">
+											<UsersIcon className="size-4 text-purple-500" />
+											{group.group_name}
+										</h4>
+										<ul className="space-y-3">
+											{otherReviews.map((review) =>
+												renderReview(
+													review,
+													false,
+													group.group_name,
+													`group-${group.group_id}`,
+												),
+											)}
+										</ul>
+									</div>
+								);
+							})}
+						</div>
+					) : (
+						<p className="text-sm text-gray-500 dark:text-gray-400">
+							Ei vielä arvosteluja ryhmistäsi.
+						</p>
+					)}
+				</section>
 			)}
 		</section>
 	);
