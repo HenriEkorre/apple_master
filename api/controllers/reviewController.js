@@ -64,7 +64,10 @@ const fetchGroupMovieReviews = async (tmdbId, userId) => {
       AND gm_me.status = 'active'
       JOIN groups g ON g.id = gm_me.group_id
       WHERE r.tmdb_movie_id = $1
-        AND (r.visibility = 'public' OR r.user_id = $2)
+        AND (
+          r.visibility IN ('public', 'private', 'shared')
+          OR r.user_id = $2
+        )
     ) grouped_reviews
     WHERE review_rank <= $3
     ORDER BY group_name, created_at DESC, id DESC`,
@@ -77,7 +80,7 @@ const fetchMyReview = async (tmdbId, user) => {
 	if (!user) return null;
 
 	const result = await pool.query(
-		`SELECT id, rating, comment, created_at
+		`SELECT id, rating, comment, visibility, created_at
      FROM reviews
      WHERE tmdb_movie_id = $1 AND user_id = $2`,
 		[tmdbId, user.id],
@@ -160,11 +163,23 @@ export const saveMyReview = async (req, res, next) => {
 		}
 
 		const { rating } = req.body;
+		const visibility =
+			req.body.visibility === undefined
+				? "public"
+				: req.body.visibility === "shared"
+					? "private"
+					: req.body.visibility;
 
 		// Tähtiarvio: kokonaisluku 1–5
 		if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
 			return res.status(400).json({
 				message: "Tähtiarvion pitää olla kokonaisluku 1–5",
+			});
+		}
+
+		if (!["private", "public"].includes(visibility)) {
+			return res.status(400).json({
+				message: "Virheellinen arvostelun näkyvyys",
 			});
 		}
 
@@ -199,14 +214,16 @@ export const saveMyReview = async (req, res, next) => {
 		}
 
 		// uk_user_movie_review: sama kutsu luo uuden tai päivittää vanhan arvostelun.
-		// Näkyvyyttä (visibility) ei ylikirjoiteta päivityksessä.
 		const result = await pool.query(
 			`INSERT INTO reviews (user_id, tmdb_movie_id, rating, comment, visibility)
-       VALUES ($1, $2, $3, $4, 'public')
+       VALUES ($1, $2, $3, $4, $5)
        ON CONFLICT (user_id, tmdb_movie_id)
-       DO UPDATE SET rating = EXCLUDED.rating, comment = EXCLUDED.comment
-       RETURNING id, rating, comment, created_at, (xmax = 0) AS inserted`,
-			[userId, tmdbId, rating, comment],
+       DO UPDATE SET
+         rating = EXCLUDED.rating,
+         comment = EXCLUDED.comment,
+         visibility = EXCLUDED.visibility
+       RETURNING id, rating, comment, visibility, created_at, (xmax = 0) AS inserted`,
+			[userId, tmdbId, rating, comment, visibility],
 		);
 
 		const { inserted, ...review } = result.rows[0];
