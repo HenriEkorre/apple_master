@@ -166,6 +166,7 @@ export const changePassword = async (req, res, next) => {
 
 // 4. TILIN POISTO
 export const deleteAccount = async (req, res, next) => {
+  const client = await pool.connect()
   try {
     const userId = req.user?.id
     if (!userId) {
@@ -180,7 +181,7 @@ export const deleteAccount = async (req, res, next) => {
       })
     }
 
-    const result = await pool.query(
+    const result = await client.query(
       'SELECT id, password_hash FROM users WHERE id = $1',
       [userId],
     )
@@ -195,17 +196,90 @@ export const deleteAccount = async (req, res, next) => {
       return res.status(401).json({ error: 'Virheellinen salasana' })
     }
 
-    const deleteResult = await pool.query(
+    await client.query('BEGIN')
+
+    const adminGroupsResult = await client.query(
+      `SELECT
+         gm.group_id,
+         g.name,
+         (
+           SELECT COUNT(*)
+           FROM group_members other_gm
+           WHERE other_gm.group_id = gm.group_id
+             AND other_gm.user_id <> $1
+             AND other_gm.status = 'active'
+         )::int AS other_members,
+         (
+           SELECT COUNT(*)
+           FROM group_members other_admin
+           WHERE other_admin.group_id = gm.group_id
+             AND other_admin.user_id <> $1
+             AND other_admin.role = 'admin'
+             AND other_admin.status = 'active'
+         )::int AS other_admins,
+         (
+           SELECT other_admin.user_id
+           FROM group_members other_admin
+           WHERE other_admin.group_id = gm.group_id
+             AND other_admin.user_id <> $1
+             AND other_admin.role = 'admin'
+             AND other_admin.status = 'active'
+           ORDER BY other_admin.id ASC
+           LIMIT 1
+         ) AS fallback_admin_id
+       FROM group_members gm
+       JOIN groups g ON g.id = gm.group_id
+       WHERE gm.user_id = $1
+         AND gm.role = 'admin'
+         AND gm.status = 'active'`,
+      [userId],
+    )
+
+    const blockingGroups = adminGroupsResult.rows.filter(
+      (row) => row.other_members > 0 && row.other_admins === 0,
+    )
+
+    if (blockingGroups.length > 0) {
+      await client.query('ROLLBACK')
+      return res.status(409).json({
+        error:
+          'Nimeä ensin toinen ylläpitäjä ryhmiin, joissa olet ainoa ylläpitäjä, ennen tilin poistamista',
+        groups: blockingGroups.map((g) => ({ id: g.group_id, name: g.name })),
+      })
+    }
+
+    for (const row of adminGroupsResult.rows) {
+      if (row.other_members === 0) {
+        await client.query('DELETE FROM group_members WHERE group_id = $1', [
+          row.group_id,
+        ])
+        await client.query('DELETE FROM groups WHERE id = $1', [row.group_id])
+      } else if (row.fallback_admin_id) {
+        await client.query(
+          'UPDATE groups SET creator_id = $1 WHERE id = $2 AND creator_id = $3',
+          [row.fallback_admin_id, row.group_id, userId],
+        )
+      }
+    }
+
+    await client.query('DELETE FROM group_members WHERE user_id = $1', [userId])
+
+    const deleteResult = await client.query(
       'DELETE FROM users WHERE id = $1 RETURNING id',
       [userId],
     )
 
     if (deleteResult.rows.length === 0) {
+      await client.query('ROLLBACK')
       return res.status(404).json({ error: 'Käyttäjää ei löytynyt' })
     }
 
+    await client.query('COMMIT')
     return res.status(200).json({ message: 'Tili poistettu pysyvästi' })
   } catch (error) {
+    await client.query('ROLLBACK').catch(() => {})
     return next(error)
+  } finally {
+    client.release()
   }
 }
