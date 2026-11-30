@@ -69,10 +69,12 @@ export default function Profile() {
 
 	const user = Array.isArray(profile?.user) ? profile.user[0] : profile?.user;
 	const groups = profile?.groups || [];
+	const isOwnProfile =
+		Boolean(loggedInUser?.id) && String(profileId) === String(loggedInUser.id);
 
 	return (
 		<div className="mx-auto max-w-6xl space-y-8 p-1 text-gray-900 dark:text-white md:p-4">
-			<ProfileHeader user={user} />
+			<ProfileHeader user={user} isOwnProfile={isOwnProfile} />
 			<div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
 				<Reviews profileId={profileId} />
 				<Groups groups={groups} />
@@ -81,28 +83,39 @@ export default function Profile() {
 	);
 }
 
-function ProfileHeader({ user }) {
+function ProfileHeader({ user, isOwnProfile }) {
 	const memberYear = user?.created_at
 		? new Date(user.created_at).getFullYear()
 		: "—";
 
 	return (
 		<section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-gray-800 md:p-8">
-			<div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-				<div className="flex size-24 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-4xl font-bold text-white">
-					{getInitial(user)}
+			<div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+				<div className="flex min-w-0 flex-col gap-6 sm:flex-row sm:items-center">
+					<div className="flex size-24 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-4xl font-bold text-white">
+						{getInitial(user)}
+					</div>
+					<div className="min-w-0">
+						<p className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-400">
+							Profiili
+						</p>
+						<h1 className="truncate text-3xl font-bold">
+							{user?.username || "Movie lover"}
+						</h1>
+						<p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+							Jäsen vuodesta {memberYear}
+						</p>
+					</div>
 				</div>
-				<div className="min-w-0">
-					<p className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-400">
-						Profiili
-					</p>
-					<h1 className="truncate text-3xl font-bold">
-						{user?.username || "Movie lover"}
-					</h1>
-					<p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-						Jäsen vuodesta {memberYear}
-					</p>
-				</div>
+
+				{isOwnProfile && (
+					<Link
+						to="/settings"
+						className="inline-flex shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-gray-50 px-4 py-2 text-sm font-semibold text-gray-900 transition hover:border-indigo-500/60 dark:border-gray-700 dark:bg-gray-900/60 dark:text-white"
+					>
+						Asetukset
+					</Link>
+				)}
 			</div>
 		</section>
 	);
