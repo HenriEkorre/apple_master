@@ -32,6 +32,7 @@ Järjestelmä toteutetaan kolmikerroksisena kontitettuna verkkosovelluksena, jok
   - `bcrypt` (Salasanojen hajautus)
   - `jsonwebtoken` (JWT-pohjainen sessiohallinta)
   - `dotenv` (Ympäristömuuttujat)
+  - `nodemailer` (Sähköpostiviestien lähetys SMTP-palvelimen kautta)
 
 ### 2.3 Ympäristöt ja Infrastruktuuri
 
@@ -58,64 +59,74 @@ erDiagram
         timestamptz created_at
     }
 
+    password_reset_tokens {
+        int id PK
+        int user_id FK
+        varchar token_hash UK
+        timestamptz expires_at
+        timestamptz used_at
+        timestamptz created_at
+    }
+
     groups {
         int id PK
         varchar name
         text description
-        group_type_enum type "public | closed"
+        group_type_enum type
         int creator_id FK
         timestamptz created_at
     }
 
     group_members {
         int id PK
-        int group_id FK "unique together with user_id"
-        int user_id FK "unique together with group_id"
-        group_role_enum role "admin | member"
-        member_status_enum status "active | pending"
+        int group_id FK
+        int user_id FK
+        group_role_enum role
+        member_status_enum status
     }
 
     lists {
         int id PK
         varchar title
-        owner_type_enum owner_type "user | group"
-        int owner_id "polymorphic, no foreign key"
-        visibility_type_enum visibility "private | shared | public"
+        owner_type_enum owner_type
+        int owner_id
         boolean is_public_link
+        visibility_type_enum visibility
         timestamptz created_at
     }
 
     list_groups {
-        int list_id PK, FK "composite primary key with group_id"
-        int group_id PK, FK "composite primary key with list_id"
+        int list_id PK
+        int group_id PK
         timestamptz shared_at
     }
 
     list_movies {
         int id PK
-        int list_id FK "unique together with tmdb_movie_id"
-        int tmdb_movie_id "unique together with list_id"
+        int list_id FK
+        int tmdb_movie_id
         int added_by FK
         timestamptz added_at
     }
 
     reviews {
         int id PK
-        int user_id FK "unique together with tmdb_movie_id"
-        int tmdb_movie_id "unique together with user_id"
-        int rating "CHECK constraint 1-5"
+        int user_id FK
+        int tmdb_movie_id
+        decimal rating
         text comment
-        visibility_type_enum visibility "private | shared | public"
+        visibility_type_enum visibility
         timestamptz created_at
     }
 
+    users ||--o{ password_reset_tokens : "requests"
     users ||--o{ groups : "creates"
     users ||--o{ group_members : "joins"
     groups ||--o{ group_members : "contains"
-    users |o..o{ lists : "owns when owner_type=user"
-    groups |o..o{ lists : "owns when owner_type=group"
-    lists ||--o{ list_groups : "is shared with"
-    groups ||--o{ list_groups : "receives shared lists"
+    users |o..o{ lists : "owns_user"
+    groups |o..o{ lists : "owns_group"
+    lists ||--o{ list_groups : "shared_with"
+    groups ||--o{ list_groups : "receives_shared"
     lists ||--o{ list_movies : "contains"
     users ||--o{ list_movies : "adds"
     users ||--o{ reviews : "writes"
@@ -173,6 +184,7 @@ Käyttöliittymä toteutetaan yksisivuisena sovelluksena (Single Page Applicatio
   - `/groups/:id` - Ryhmäsivu (jäsenet, ryhmän yhteiset listat)
   - `/profile` - Käyttäjän omat tiedot, omat listat ja arvostelut
   - `/login` & `/register` - Autentikointisivut
+  - `/reset-password` - Salasanan palautus
 - **Kuvanlataus ja CDN-integraatio:**
   - Postereita ei ladata omalle palvelimelle, vaan selaimelle muodostetaan kuvaosoitteet TMDB:n CDN-pohjaosoitteen ja kantaan
 
@@ -187,6 +199,8 @@ Käyttöliittymä toteutetaan yksisivuisena sovelluksena (Single Page Applicatio
 - **Autentikointi:**
   - `POST /api/auth/register` - Rekisteröinti
   - `POST /api/auth/login` - Kirjautuminen (palauttaa JWT-tokenin)
+  - `POST /api/auth/forgot-password` - Salasanan palautuslinkin lähetys sähköpostiin
+  - `POST /api/auth/reset-password` - Uuden salasanan asettaminen tokenilla
 - **Elokuvat & Haku:**
   - `GET /api/movies/search?q=query` - Elokuvahaku (tarkistaa kannan, tarvittaessa tekee TMDB-kutsun ja tallentaa kantaan)
   - `GET /api/movies/:id` - Elokuvan yksityiskohdat
@@ -203,6 +217,10 @@ Käyttöliittymä toteutetaan yksisivuisena sovelluksena (Single Page Applicatio
 - **TMDB API (The Movie Database):**
   - Haetaan elokuvien perustiedot, hakutulokset ja teatteritiedot.
   - Backend tekee kutsut hyödyntäen `TMDB_API_KEY`-ympäristömuuttujaa.
+
+- **SMTP / Sähköpostipalvelu:**
+  - Käytetään transaktionaalisten sähköpostien (kuten salasanan palautuslinkkien) lähettämiseen Nodemailerilla.
+  - Yhteys- ja lähettäjätiedot (esim. SMTP-palvelin, portti, tunnukset ja lähettäjäosoite) määritetään ympäristömuuttujilla.
 
 ---
 

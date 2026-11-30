@@ -1,7 +1,7 @@
 # Vaatimusmäärittely: Elokuvasovellus
 
-**Versio:** 1.0
-**Päivämäärä:** 28.10.2026  
+**Versio:** 1.1
+**Päivämäärä:** 30.11.2026  
 **Laatija:** Projektiryhmä 14
 **Tila:** Ei hyväksytty
 
@@ -109,24 +109,25 @@ graph TD
 | FR-02 | Monipuolinen haku: haku elokuvan nimen, vuosikymmenen, tyylilajin, näyttelijän ja ohjaajan mukaan. | Must |
 | FR-03 | Elokuvien tiedoissa näytetään julisteet ja perustiedot. | Must |
 | FR-04 | Käyttäjä voi kirjautua sisään. Nimimerkki näytetään julkisesti, oikea nimi ja sähköposti pysyvät piilossa. | Must |
-| FR-05 | Käyttäjä voi luoda henkilökohtaisia toivelistoja (esim. "Katso yksin", "Katso ryhmässä"). | Must |
-| FR-06 | Käyttäjä voi perustaa julkisia tai suljettuja ryhmiä. Suljettuihin ryhmiin liittyminen vaatii ylläpitäjän hyväksynnän / kutsun. | Must |
-| FR-07 | Ryhmällä on oma profiilisivu, ryhmän jäsenmäärä näkyy haussa, ja ryhmällä on omat yhteiset elokuvalistat. | Must |
-| FR-08 | Kirjautunut käyttäjä voi antaa elokuvalle tähtiarvion (1–5) ja kirjoittaa tiiviin, lyhyen kommentin elokuvien yhteydessä. Arvosteluissa ei ole tykkäys- painikkeita. | Must |
-| FR-09 | Arvostelujen yhteydessä näytetään tuttujen kavereiden arviot erillään yleisistä keskiarvoista. | Must |
-| FR-10 | Arvostelun kirjoittaja voi päättää näkyvyyden: *Vain minä*, *Ryhmänsisäinen*, tai *Täysin julkinen*. | Must |
-| FR-11 | Ryhmän ylläpitäjä voi hyväksyä/hylätä liittymispyynnöt, poistaa jäseniä, muokata ryhmän listaa sekä poistaa epäasiallisia kommentteja. | Must |
-| FR-12 | Ryhmän perustaja voi jakaa ylläpitäjäoikeuksia muille ryhmän jäsenille. | Must |
-| FR-13 | Käyttäjä voi itse poistua ryhmästä milloin tahansa. | Must |
-| FR-14 | Käyttäjä voi jakaa omat toivelistansa suoralla linkillä, jonka voi avata myös kirjautumaton käyttäjä. | Should |
-| FR-15 | Käyttäjällä on oma profiilisivu, josta näkyy käyttäjän katseluhistoria, omat arvostelut, kommentit ja mihin muihin ryhmiin hän kuuluu. | Should |
-| FR-16 | Tilastot: Sovellus näyttää yhteenvetoja ja tilastoja siitä, mistä ihmiset tykkäävät (suosituimmat elokuvat, näyttelijät jne.). | Should |
-| FR-17 | "Voisit olla kiinnostunut tästä" -suositusmoottori ehdottaa samankaltaisia elokuvia, joita käyttäjä ei ole vielä katsonut. | Should |
-| FR-18 | Kaksivaiheinen todentaminen kirjautuessa, esim. sähköpostikoodi | Should |
-| FR-19 | Keskustelupalsta ryhmän henkilöiden välille | Should |
-| FR-20 | Kielivalinta: Käyttöliittymä aluksi suomeksi, laajennettavissa myös ruotsiksi ja englanniksi. | Could |
-| FR-21 | Kaupallistaminen ja tulevaisuus: maksulliset lisäpalvelut/yhteisöpalvelut, teatteriyhteistyö, affiliate-linkit ja mainokset ilmaisversiossa. | Could |
-| FR-22 | Tieto siitä, missä teatterissa tai striimauspalvelussa ne pyörivät (Suomen teatterit/alustat). | Could |
+| FR-05 | Käyttäjä voi tilata salasanan palautuslinkin rekisteröityyn sähköpostiosoitteeseensa ja asettaa uuden salasanan. | Must |
+| FR-06 | Käyttäjä voi luoda henkilökohtaisia toivelistoja (esim. "Katso yksin", "Katso ryhmässä"). | Must |
+| FR-07 | Käyttäjä voi perustaa julkisia tai suljettuja ryhmiä. Suljettuihin ryhmiin liittyminen vaatii ylläpitäjän hyväksynnän / kutsun. | Must |
+| FR-08 | Ryhmällä on oma profiilisivu, ryhmän jäsenmäärä näkyy haussa, ja ryhmällä on omat yhteiset elokuvalistat. | Must |
+| FR-09 | Kirjautunut käyttäjä voi antaa elokuvalle tähtiarvion (1–5) ja kirjoittaa tiiviin, lyhyen kommentin elokuvien yhteydessä. Arvosteluissa ei ole tykkäys- painikkeita. | Must |
+| FR-10 | Arvostelujen yhteydessä näytetään tuttujen kavereiden arviot erillään yleisistä keskiarvoista. | Must |
+| FR-11 | Arvostelun kirjoittaja voi päättää näkyvyyden: *Vain minä*, *Ryhmänsisäinen*, tai *Täysin julkinen*. | Must |
+| FR-12 | Ryhmän ylläpitäjä voi hyväksyä/hylätä liittymispyynnöt, poistaa jäseniä, muokata ryhmän listaa sekä poistaa epäasiallisia kommentteja. | Must |
+| FR-13 | Ryhmän perustaja voi jakaa ylläpitäjäoikeuksia muille ryhmän jäsenille. | Must |
+| FR-14 | Käyttäjä voi itse poistua ryhmästä milloin tahansa. | Must |
+| FR-15 | Käyttäjä voi jakaa omat toivelistansa suoralla linkillä, jonka voi avata myös kirjautumaton käyttäjä. | Should |
+| FR-16 | Käyttäjällä on oma profiilisivu, josta näkyy käyttäjän katseluhistoria, omat arvostelut, kommentit ja mihin muihin ryhmiin hän kuuluu. | Should |
+| FR-17 | Tilastot: Sovellus näyttää yhteenvetoja ja tilastoja siitä, mistä ihmiset tykkäävät (suosituimmat elokuvat, näyttelijät jne.). | Should |
+| FR-18 | "Voisit olla kiinnostunut tästä" -suositusmoottori ehdottaa samankaltaisia elokuvia, joita käyttäjä ei ole vielä katsonut. | Should |
+| FR-19 | Kaksivaiheinen todentaminen kirjautuessa, esim. sähköpostikoodi | Should |
+| FR-20 | Keskustelupalsta ryhmän henkilöiden välille | Should |
+| FR-21 | Kielivalinta: Käyttöliittymä aluksi suomeksi, laajennettavissa myös ruotsiksi ja englanniksi. | Could |
+| FR-22 | Kaupallistaminen ja tulevaisuus: maksulliset lisäpalvelut/yhteisöpalvelut, teatteriyhteistyö, affiliate-linkit ja mainokset ilmaisversiossa. | Could |
+| FR-23 | Tieto siitä, missä teatterissa tai striimauspalvelussa ne pyörivät (Suomen teatterit/alustat). | Could |
 
 
 ---
@@ -164,6 +165,7 @@ Sovellus tallentaa ja käsittelee vähintään seuraavat pääentiteetit:
 - Ryhmien perustaminen, haku (jäsenmäärineen) ja suljettujen ryhmien liittymishyväksyntä.
 - Tiiviit arvostelut (1–5 tähteä + kommentti) ilman tykkäysnappeja, julkisuudensäädöllä.
 - Responsiivinen mobiilikäyttöliittymä.
+- Käyttäjätunnusten hallinta: kirjautuminen ja salasanan palautus sähköpostilinkin kautta.
 
 **Jatkokehitys (MVP:n jälkeen):**
 - Monikielisyys (ruotsi, englanti).
