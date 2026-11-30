@@ -18,6 +18,7 @@ import ListDetail from './pages/ListDetail'
 import Profile from './pages/Profile'
 import MyReviews from './pages/MyReviews'
 import Settings from './pages/Settings'
+import ResetPasswordPage from './pages/ResetPasswordPage'
 import { useState } from 'react'
 
 function App() {
@@ -44,6 +45,7 @@ function App() {
             <Route path="/profile/:id" element={<Profile />} />
             <Route path="/reviews" element={<MyReviews />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/reset-password" element={<ResetPasswordPage />} />
             <Route
               path="/test"
               element={

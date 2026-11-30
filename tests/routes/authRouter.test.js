@@ -14,12 +14,20 @@ const loginUser = vi.fn((req, res) => {
   })
   res.json({ user: { id: 1, email: req.body.email } })
 })
+const requestPasswordReset = vi.fn((req, res) =>
+  res.status(200).json({ message: 'reset email sent' })
+)
+const resetPassword = vi.fn((req, res) =>
+  res.status(200).json({ message: 'password reset' })
+)
 const changePassword = vi.fn((req, res) => res.status(200).json({ message: 'password updated' }))
 const deleteAccount = vi.fn((req, res) => res.status(200).json({ message: 'account deleted' }))
 
 vi.mock('../../api/controllers/authController.js', () => ({
   registerUser,
   loginUser,
+  requestPasswordReset,
+  resetPassword,
   changePassword,
   deleteAccount,
 }))
@@ -58,6 +66,16 @@ describe('authRouter', () => {
     expect(response.headers['set-cookie'][0]).toMatch(/auth=test-token/)
     expect(response.headers['set-cookie'][0]).toMatch(/HttpOnly/)
     expect(response.headers['set-cookie'][0]).toMatch(/SameSite=Lax/)
+  })
+
+  test('POST /api/auth/forgot-password reaches the requestPasswordReset controller', async () => {
+    const response = await request(app)
+      .post('/api/auth/forgot-password')
+      .send({ email: 'alice@example.com' })
+
+    expect(response.status).toBe(200)
+    expect(response.body).toEqual({ message: 'reset email sent' })
+    expect(requestPasswordReset).toHaveBeenCalled()
   })
 
   test('GET /api/auth/me rejects a missing cookie', async () => {
