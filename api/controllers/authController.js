@@ -340,7 +340,7 @@ export const requestPasswordReset = async (req, res, next) => {
       [user.id, tokenHash, expiresAt],
     )
 
-    const baseUrl = process.env.APP_URL || 'http://localhost:5173'
+    const baseUrl = (process.env.APP_ORIGIN || process.env.APP_URL || 'http://localhost:5173').replace(/\/+$/, '')
     const resetUrl = `${baseUrl}/reset-password?token=${encodeURIComponent(rawToken)}`
 
     await sendPasswordResetEmail(user.email, resetUrl)
