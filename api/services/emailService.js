@@ -22,11 +22,17 @@ export async function sendPasswordResetEmail(toEmail, resetUrl) {
     return
   }
 
-  await transport.sendMail({
-    from: sender,
-    to: toEmail,
-    subject: 'Salasanan palautus',
-    text: `Aseta uusi salasana tästä linkistä: ${resetUrl}`,
-    category: 'Password Reset',
-  })
+  try {
+    const info = await transport.sendMail({
+      from: sender,
+      to: toEmail,
+      subject: 'Salasanan palautus',
+      text: `Aseta uusi salasana tästä linkistä: ${resetUrl}`,
+      category: 'Password Reset',
+    })
+    console.log('Mailtrap lähetetty:', info?.messageId || info)
+  } catch (err) {
+    console.error('Mailtrap lähetysvirhe:', err?.message || err)
+    throw err
+  }
 }
