@@ -3,6 +3,7 @@ import { pool } from '../../api/models/db.js'
 import {
   getMovieReviews,
   saveMyReview,
+  getUserReviews,
 } from '../../api/controllers/reviewController.js'
 
 vi.mock('../../api/models/db.js', () => ({
@@ -145,4 +146,25 @@ test('rejects an invalid review visibility', async () => {
     message: 'Virheellinen arvostelun näkyvyys',
   })
   expect(pool.query).not.toHaveBeenCalled()
+})
+
+test('profiles include public and shared group review visibility rules', async () => {
+  const response = createResponse()
+  pool.query.mockResolvedValueOnce({ rows: [] })
+
+  await getUserReviews(
+    {
+      params: { userId: '7' },
+      user: { id: 3 },
+    },
+    response,
+    vi.fn()
+  )
+
+  expect(response.status).toHaveBeenCalledWith(200)
+  expect(response.json).toHaveBeenCalledWith([])
+  const [query, parameters] = pool.query.mock.calls[0]
+  expect(query).toContain('r.visibility = \'public\'')
+  expect(query).toContain('r.visibility IN (\'private\', \'shared\')')
+  expect(parameters).toEqual([7, 3, 100])
 })
