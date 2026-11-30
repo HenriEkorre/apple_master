@@ -93,6 +93,14 @@ export default function Header({ onOpenAuth }) {
     setQuery('')
   }
 
+  const handleLogout = async () => {
+    try {
+      await logout()
+    } finally {
+      navigate('/', { replace: true })
+    }
+  }
+
   const hasSuggestions = movieSuggestions.length > 0 || peopleSuggestions.length > 0 || groupSuggestions.length > 0
 
   return (
@@ -287,7 +295,7 @@ export default function Header({ onOpenAuth }) {
         {user && (
           <button
             type="button"
-            onClick={logout}
+            onClick={handleLogout}
             aria-label="Kirjaudu ulos"
             title="Kirjaudu ulos"
             className="shrink-0 rounded-lg bg-gray-700 p-2 text-white hover:bg-gray-600 transition cursor-pointer md:px-3 md:py-2 md:text-sm"

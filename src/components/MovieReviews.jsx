@@ -131,7 +131,15 @@ export default function MovieReviews({ movieId }) {
 	const groupReviews = data?.group_reviews || [];
 	const summary = data?.summary;
 	const reviewCount = summary?.review_count ?? 0;
-	const averageRating = summary?.average_rating;
+
+	const rawAverage = summary?.average_rating;
+	const numericAverage =
+		rawAverage !== null && rawAverage !== undefined ? Number(rawAverage) : null;
+	const hasValidAverage =
+		reviewCount > 0 && numericAverage !== null && Number.isFinite(numericAverage);
+	const halfRoundedAverage = hasValidAverage
+		? Math.round(numericAverage * 2) / 2
+		: 0;
 
 	const renderReview = (
 		review,
@@ -218,11 +226,11 @@ export default function MovieReviews({ movieId }) {
 					Yleiset arvostelut
 				</h2>
 
-				{reviewCount > 0 && typeof averageRating === "number" && (
+				{hasValidAverage && (
 					<div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
-						<StarRating value={Math.round(averageRating)} size="sm" />
+						<StarRating value={halfRoundedAverage} size="sm" />
 						<span>
-							<strong>{averageRating.toFixed(1)}</strong> / 5 ·{" "}
+							<strong>{numericAverage.toFixed(1)}</strong> / 5 ·{" "}
 							{reviewCount === 1 ? "1 arvostelu" : `${reviewCount} arvostelua`}
 						</span>
 					</div>
