@@ -1,7 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const { queryMock } = vi.hoisted(() => ({
+const { queryMock, axiosGetMock } = vi.hoisted(() => ({
   queryMock: vi.fn(),
+  axiosGetMock: vi.fn(),
+}))
+
+vi.mock('axios', () => ({
+  default: {
+    get: axiosGetMock,
+  },
 }))
 
 vi.mock('../../api/models/db.js', () => ({
@@ -16,6 +23,7 @@ const {
   getGroupSuggestions,
   getSuggestion,
   deleteSuggestion,
+  updateSuggestion,
 } = await import('../../api/controllers/suggestionController.js')
 
 describe('group suggestions API', () => {
@@ -25,6 +33,7 @@ describe('group suggestions API', () => {
 
   beforeEach(() => {
     queryMock.mockReset()
+    axiosGetMock.mockReset()
     req = {
       user: null,
       params: {},
@@ -48,21 +57,38 @@ describe('group suggestions API', () => {
       .mockResolvedValueOnce({
         rows: [{
           id: 4,
-          title: 'Arrival',
+          tmdb_movie_id: 123,
           created_at: new Date('2026-11-30T12:00:00.000Z'),
           interest_count: 2,
           interested_by_me: false,
         }],
       })
+    axiosGetMock.mockResolvedValue({
+      data: { id: 123, title: 'Arrival' },
+    })
 
     await getGroupSuggestions(req, res, next)
 
     expect(res.status).toHaveBeenCalledWith(200)
     expect(res.json).toHaveBeenCalledWith({
-      items: [expect.objectContaining({ title: 'Arrival' })],
+      items: [
+        expect.objectContaining({
+          tmdb_movie_id: 123,
+          movie: { id: 123, title: 'Arrival' },
+        }),
+      ],
       next_cursor: null,
     })
     expect(queryMock.mock.calls[1][0]).toContain('ORDER BY s.created_at DESC, s.id DESC')
+    expect(axiosGetMock).toHaveBeenCalledWith(
+      'https://api.themoviedb.org/3/movie/123',
+      expect.objectContaining({
+        params: {
+          api_key: process.env.TMDB_API_KEY,
+          language: 'fi-FI',
+        },
+      }),
+    )
     expect(next).not.toHaveBeenCalled()
   })
 
@@ -82,7 +108,7 @@ describe('group suggestions API', () => {
   it('rejects suggestion creation by a non-member of a public group', async () => {
     req.params.groupId = '9'
     req.body = {
-      title: 'Arrival',
+      tmdb_movie_id: 123,
       description_md: 'A thoughtful science-fiction film.',
     }
     req.user = { id: 3 }
@@ -97,13 +123,11 @@ describe('group suggestions API', () => {
     expect(next).not.toHaveBeenCalled()
   })
 
-  it('stores raw Markdown for an active group member', async () => {
+  it('stores a TMDB movie id and raw Markdown for an active group member', async () => {
     req.params.groupId = '9'
     req.user = { id: 3 }
     req.body = {
-      title: 'Arrival',
-      year: 2016,
-      url: 'https://example.com/arrival',
+      tmdb_movie_id: 123,
       description_md: '**Great** film.',
     }
     queryMock
@@ -119,7 +143,7 @@ describe('group suggestions API', () => {
           id: 4,
           group_id: 9,
           author_id: 3,
-          title: 'Arrival',
+          tmdb_movie_id: 123,
           description_md: '**Great** film.',
         }],
       })
@@ -130,9 +154,7 @@ describe('group suggestions API', () => {
     expect(queryMock.mock.calls[1][1]).toEqual([
       9,
       3,
-      'Arrival',
-      2016,
-      'https://example.com/arrival',
+      123,
       '**Great** film.',
     ])
     expect(res.status).toHaveBeenCalledWith(201)
@@ -143,6 +165,36 @@ describe('group suggestions API', () => {
         interested_by_me: false,
       }),
     )
+    expect(next).not.toHaveBeenCalled()
+  })
+
+  it('lets the suggestion author update the TMDB movie id', async () => {
+    req.params.suggestionId = '4'
+    req.user = { id: 3 }
+    req.body = { tmdb_movie_id: 456 }
+    queryMock
+      .mockResolvedValueOnce({
+        rows: [{
+          id: 4,
+          group_id: 9,
+          author_id: 3,
+          group_type: 'public',
+          membership_status: 'active',
+        }],
+      })
+      .mockResolvedValueOnce({
+        rows: [{ id: 4, tmdb_movie_id: 456 }],
+      })
+
+    await updateSuggestion(req, res, next)
+
+    expect(queryMock.mock.calls[1][0]).toContain('tmdb_movie_id = $1')
+    expect(queryMock.mock.calls[1][1]).toEqual([456, 4])
+    expect(res.status).toHaveBeenCalledWith(200)
+    expect(res.json).toHaveBeenCalledWith({
+      id: 4,
+      tmdb_movie_id: 456,
+    })
     expect(next).not.toHaveBeenCalled()
   })
 
@@ -187,7 +239,7 @@ describe('group suggestions API', () => {
         }],
       })
       .mockResolvedValueOnce({
-        rows: [{ id: 4, title: 'Arrival', interest_count: 0 }],
+        rows: [{ id: 4, tmdb_movie_id: 123, interest_count: 0 }],
       })
       .mockResolvedValueOnce({
         rows: [
@@ -203,6 +255,9 @@ describe('group suggestions API', () => {
           },
         ],
       })
+    axiosGetMock.mockResolvedValue({
+      data: { id: 123, title: 'Arrival' },
+    })
 
     await getSuggestion(req, res, next)
 
@@ -211,7 +266,10 @@ describe('group suggestions API', () => {
     )
     expect(res.status).toHaveBeenCalledWith(200)
     expect(res.json).toHaveBeenCalledWith({
-      suggestion: expect.objectContaining({ title: 'Arrival' }),
+      suggestion: expect.objectContaining({
+        tmdb_movie_id: 123,
+        movie: { id: 123, title: 'Arrival' },
+      }),
       replies: [expect.objectContaining({ body_md: 'First' })],
       next_reply_cursor: expect.any(String),
     })
@@ -265,13 +323,12 @@ describe('group suggestions API', () => {
     expect(next).not.toHaveBeenCalled()
   })
 
-  it('rejects unsafe URL schemes', async () => {
+  it('rejects an invalid TMDB movie id', async () => {
     req.params.groupId = '9'
     req.user = { id: 3 }
     req.body = {
-      title: 'Arrival',
+      tmdb_movie_id: -1,
       description_md: '',
-      url: 'javascript:alert(1)',
     }
 
     await createSuggestion(req, res, next)

@@ -1,9 +1,9 @@
+import axios from 'axios'
 import { pool } from '../models/db.js'
 
 const DEFAULT_PAGE_SIZE = 20
 const MAX_PAGE_SIZE = 50
 const MAX_MARKDOWN_LENGTH = 5000
-const MAX_TITLE_LENGTH = 200
 
 const parseId = (value) => {
   const id = Number(value)
@@ -61,64 +61,22 @@ const normalizeMarkdown = (value, { allowEmpty = false } = {}) => {
   return value
 }
 
-const normalizeUrl = (value) => {
-  if (value === undefined || value === null || value === '') return null
-  if (typeof value !== 'string' || value.length > 2048) return undefined
-
-  const trimmedUrl = value.trim()
-  if (!trimmedUrl) return null
-
-  try {
-    const parsedUrl = new URL(trimmedUrl)
-    if (!['http:', 'https:'].includes(parsedUrl.protocol)) return undefined
-    return trimmedUrl
-  } catch {
-    return undefined
-  }
-}
-
 const validateSuggestionFields = (body, { partial = false } = {}) => {
   if (!isRecord(body)) {
     return { error: 'Pyynnön sisältö ei kelpaa' }
   }
 
-  const allowedFields = ['title', 'year', 'url', 'description_md']
+  const allowedFields = ['tmdb_movie_id', 'description_md']
   if (Object.keys(body).some((key) => !allowedFields.includes(key))) {
     return { error: 'Pyynnössä on tuntemattomia kenttiä' }
   }
 
   const values = {}
 
-  if (!partial || Object.hasOwn(body, 'title')) {
-    if (typeof body.title !== 'string' || !body.title.trim()) {
-      return { error: 'Ehdotuksen nimi on pakollinen' }
-    }
-    values.title = body.title.trim()
-    if ([...values.title].length > MAX_TITLE_LENGTH) {
-      return { error: `Nimi voi olla enintään ${MAX_TITLE_LENGTH} merkkiä` }
-    }
-  }
-
-  if (!partial || Object.hasOwn(body, 'year')) {
-    if (body.year === undefined || body.year === null || body.year === '') {
-      values.year = null
-    } else {
-      const currentYear = new Date().getFullYear()
-      if (
-        !Number.isInteger(body.year) ||
-        body.year < 1888 ||
-        body.year > currentYear + 5
-      ) {
-        return { error: `Julkaisuvuoden pitää olla välillä 1888–${currentYear + 5}` }
-      }
-      values.year = body.year
-    }
-  }
-
-  if (!partial || Object.hasOwn(body, 'url')) {
-    values.url = normalizeUrl(body.url)
-    if (values.url === undefined) {
-      return { error: 'Linkin pitää olla kelvollinen http- tai https-osoite' }
+  if (!partial || Object.hasOwn(body, 'tmdb_movie_id')) {
+    values.tmdb_movie_id = parseId(body.tmdb_movie_id)
+    if (!values.tmdb_movie_id) {
+      return { error: 'Virheellinen TMDB-elokuvan tunnus' }
     }
   }
 
@@ -234,6 +192,21 @@ const getSuggestionSummaryQuery = `
   FROM suggestions s
 `
 
+const addMovieDetails = async (suggestion) => {
+  const response = await axios.get(
+    `https://api.themoviedb.org/3/movie/${suggestion.tmdb_movie_id}`,
+    {
+      params: {
+        api_key: process.env.TMDB_API_KEY,
+        language: 'fi-FI',
+      },
+      timeout: 8000,
+    },
+  )
+
+  return { ...suggestion, movie: response.data }
+}
+
 export const getGroupSuggestions = async (req, res, next) => {
   try {
     const groupId = validateGroupId(req, res)
@@ -267,8 +240,12 @@ export const getGroupSuggestions = async (req, res, next) => {
     const hasMore = result.rows.length > page.limit
     const items = result.rows.slice(0, page.limit)
     const nextCursor = hasMore ? encodeCursor(items[items.length - 1]) : null
+    const itemsWithMovies = await Promise.all(items.map(addMovieDetails))
 
-    return res.status(200).json({ items, next_cursor: nextCursor })
+    return res.status(200).json({
+      items: itemsWithMovies,
+      next_cursor: nextCursor,
+    })
   } catch (error) {
     return next(error)
   }
@@ -289,16 +266,14 @@ export const createSuggestion = async (req, res, next) => {
 
     const result = await pool.query(
       `INSERT INTO suggestions (
-         group_id, author_id, title, year, url, description_md
+         group_id, author_id, tmdb_movie_id, description_md
        )
-       VALUES ($1, $2, $3, $4, $5, $6)
+       VALUES ($1, $2, $3, $4)
        RETURNING *`,
       [
         groupId,
         userId,
-        values.title,
-        values.year,
-        values.url,
+        values.tmdb_movie_id,
         values.description_md,
       ],
     )
@@ -337,6 +312,7 @@ export const getSuggestion = async (req, res, next) => {
     if (!suggestion) {
       return res.status(404).json({ message: 'Ehdotusta ei löytynyt' })
     }
+    const suggestionWithMovie = await addMovieDetails(suggestion)
 
     const values = [suggestionId, page.limit + 1]
     let cursorClause = ''
@@ -364,7 +340,7 @@ export const getSuggestion = async (req, res, next) => {
       : null
 
     return res.status(200).json({
-      suggestion,
+      suggestion: suggestionWithMovie,
       replies,
       next_reply_cursor: nextReplyCursor,
     })
@@ -428,9 +404,7 @@ export const updateSuggestion = async (req, res, next) => {
     }
 
     const columns = {
-      title: 'title',
-      year: 'year',
-      url: 'url',
+      tmdb_movie_id: 'tmdb_movie_id',
       description_md: 'description_md',
     }
     const updates = []
