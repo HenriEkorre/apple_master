@@ -13,7 +13,11 @@ import {
   updateMemberRole,
   searchGroups
 } from '../controllers/groupController.js'
-import { protect } from '../middleware/authMiddleware.js'
+import { optionalAuth, protect } from '../middleware/authMiddleware.js'
+import {
+  createSuggestion,
+  getGroupSuggestions,
+} from '../controllers/suggestionController.js'
 
 const router = express.Router()
 
@@ -22,6 +26,8 @@ router.get('/my', protect, getMyGroups)
 router.get('/browse', getAllGroups)
 router.get('/search', protect, searchGroups) 
 router.get('/invitations', protect, getMyInvitations)
+router.get('/:groupId/suggestions', optionalAuth, getGroupSuggestions)
+router.post('/:groupId/suggestions', protect, createSuggestion)
 
 // Parametrireitti vasta näiden jälkeen
 router.get('/:groupId', protect, getGroupById)
