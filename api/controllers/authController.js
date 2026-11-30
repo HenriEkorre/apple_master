@@ -93,3 +93,119 @@ export const loginUser = async (req, res, next) => {
     next(error)
   }
 }
+
+const MIN_PASSWORD_LENGTH = 8
+const MAX_PASSWORD_LENGTH = 128
+
+// 3. SALASANAN VAIHTO
+export const changePassword = async (req, res, next) => {
+  try {
+    const userId = req.user?.id
+    if (!userId) {
+      return res.status(401).json({ error: 'Kirjautuminen vaaditaan' })
+    }
+
+    const { currentPassword, newPassword } = req.body
+
+    if (
+      typeof currentPassword !== 'string' ||
+      typeof newPassword !== 'string' ||
+      !currentPassword ||
+      !newPassword
+    ) {
+      return res.status(400).json({
+        error: 'Nykyinen ja uusi salasana vaaditaan',
+      })
+    }
+
+    if (
+      newPassword.length < MIN_PASSWORD_LENGTH ||
+      newPassword.length > MAX_PASSWORD_LENGTH
+    ) {
+      return res.status(400).json({
+        error: `Uuden salasanan on oltava ${MIN_PASSWORD_LENGTH}–${MAX_PASSWORD_LENGTH} merkkiä pitkä`,
+      })
+    }
+
+    if (newPassword === currentPassword) {
+      return res.status(400).json({
+        error: 'Uusi salasana ei voi olla sama kuin nykyinen',
+      })
+    }
+
+    const result = await pool.query(
+      'SELECT id, password_hash FROM users WHERE id = $1',
+      [userId],
+    )
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: 'Käyttäjää ei löytynyt' })
+    }
+
+    const isMatch = await argon2.verify(
+      result.rows[0].password_hash,
+      currentPassword,
+    )
+
+    if (!isMatch) {
+      return res.status(401).json({ error: 'Nykyinen salasana on virheellinen' })
+    }
+
+    const newPasswordHash = await argon2.hash(newPassword)
+
+    await pool.query(
+      'UPDATE users SET password_hash = $1 WHERE id = $2',
+      [newPasswordHash, userId],
+    )
+
+    return res.status(200).json({ message: 'Salasana vaihdettu onnistuneesti' })
+  } catch (error) {
+    return next(error)
+  }
+}
+
+// 4. TILIN POISTO
+export const deleteAccount = async (req, res, next) => {
+  try {
+    const userId = req.user?.id
+    if (!userId) {
+      return res.status(401).json({ error: 'Kirjautuminen vaaditaan' })
+    }
+
+    const password = req.body?.password
+
+    if (typeof password !== 'string' || !password) {
+      return res.status(400).json({
+        error: 'Nykyinen salasana vaaditaan tilin poistamiseen',
+      })
+    }
+
+    const result = await pool.query(
+      'SELECT id, password_hash FROM users WHERE id = $1',
+      [userId],
+    )
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: 'Käyttäjää ei löytynyt' })
+    }
+
+    const isMatch = await argon2.verify(result.rows[0].password_hash, password)
+
+    if (!isMatch) {
+      return res.status(401).json({ error: 'Virheellinen salasana' })
+    }
+
+    const deleteResult = await pool.query(
+      'DELETE FROM users WHERE id = $1 RETURNING id',
+      [userId],
+    )
+
+    if (deleteResult.rows.length === 0) {
+      return res.status(404).json({ error: 'Käyttäjää ei löytynyt' })
+    }
+
+    return res.status(200).json({ message: 'Tili poistettu pysyvästi' })
+  } catch (error) {
+    return next(error)
+  }
+}
