@@ -170,10 +170,20 @@ export const saveMyReview = async (req, res, next) => {
 					? "private"
 					: req.body.visibility;
 
-		// Tähtiarvio: kokonaisluku 1–5
-		if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+		// Tähtiarvio: 0.5–5 puolen askelin välein (esim. 1.5, 2.0, 4.5)
+		const numericRating = Number(rating);
+		const isValidHalfStepRating =
+			rating !== null &&
+			rating !== "" &&
+			typeof rating !== "boolean" &&
+			Number.isFinite(numericRating) &&
+			numericRating >= 0.5 &&
+			numericRating <= 5 &&
+			Number.isInteger(numericRating * 2);
+
+		if (!isValidHalfStepRating) {
 			return res.status(400).json({
-				message: "Tähtiarvion pitää olla kokonaisluku 1–5",
+				message: "Tähtiarvion pitää olla välillä 0,5–5 puolen askelin välein",
 			});
 		}
 
@@ -223,7 +233,7 @@ export const saveMyReview = async (req, res, next) => {
          comment = EXCLUDED.comment,
          visibility = EXCLUDED.visibility
        RETURNING id, rating, comment, visibility, created_at, (xmax = 0) AS inserted`,
-			[userId, tmdbId, rating, comment, visibility],
+			[userId, tmdbId, numericRating, comment, visibility],
 		);
 
 		const { inserted, ...review } = result.rows[0];
