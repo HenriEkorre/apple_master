@@ -1,55 +1,12 @@
 import axios from 'axios'
 import { pool } from '../models/db.js'
 
-const DEFAULT_PAGE_SIZE = 20
-const MAX_PAGE_SIZE = 50
 const MAX_MARKDOWN_LENGTH = 5000
 
 const parseId = (value) => {
   const id = Number(value)
   return Number.isSafeInteger(id) && id > 0 ? id : null
 }
-
-const parsePageSize = (value) => {
-  if (value === undefined) return DEFAULT_PAGE_SIZE
-  if (typeof value !== 'string' || !/^\d+$/.test(value)) return null
-
-  const size = Number(value)
-  if (!Number.isSafeInteger(size) || size < 1) return null
-  return Math.min(size, MAX_PAGE_SIZE)
-}
-
-const decodeCursor = (value) => {
-  if (value === undefined) return undefined
-  if (typeof value !== 'string' || !/^[A-Za-z0-9_-]+$/.test(value)) return null
-
-  try {
-    const cursor = JSON.parse(Buffer.from(value, 'base64url').toString('utf8'))
-    const timestamp = cursor?.createdAt
-    const id = parseId(cursor?.id)
-
-    if (
-      typeof timestamp !== 'string' ||
-      Number.isNaN(Date.parse(timestamp)) ||
-      new Date(timestamp).toISOString() !== timestamp ||
-      !id
-    ) {
-      return null
-    }
-
-    return { createdAt: timestamp, id }
-  } catch {
-    return null
-  }
-}
-
-const encodeCursor = (row) =>
-  Buffer.from(
-    JSON.stringify({
-      createdAt: new Date(row.created_at).toISOString(),
-      id: row.id,
-    }),
-  ).toString('base64url')
 
 const isRecord = (value) =>
   value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -167,18 +124,6 @@ const validateSuggestionId = (req, res) => {
   return suggestionId
 }
 
-const getPageOptions = (req, res, cursorName = 'cursor', sizeName = 'limit') => {
-  const limit = parsePageSize(req.query[sizeName])
-  const cursor = decodeCursor(req.query[cursorName])
-
-  if (!limit || cursor === null) {
-    res.status(400).json({ message: 'Virheellinen sivutusparametri' })
-    return null
-  }
-
-  return { limit, cursor }
-}
-
 const getSuggestionSummaryQuery = `
   SELECT s.*,
     (SELECT COUNT(*)::int
@@ -212,40 +157,22 @@ export const getGroupSuggestions = async (req, res, next) => {
     const groupId = validateGroupId(req, res)
     if (!groupId) return
 
-    const page = getPageOptions(req, res)
-    if (!page) return
-
     const userId = req.user?.id ?? null
     const group = await getGroupContext(groupId, userId)
     if (!group) return res.status(404).json({ message: 'Ryhmää ei löytynyt' })
     if (!canRead(group)) return denyRead(res, group)
 
-    const values = [groupId, userId, page.limit + 1]
-    let cursorClause = ''
-    if (page.cursor) {
-      values.push(page.cursor.createdAt, page.cursor.id)
-      cursorClause = 'AND (s.created_at, s.id) < ($4::timestamptz, $5::integer)'
-    }
-
     const result = await pool.query(
       `${getSuggestionSummaryQuery}
        WHERE s.group_id = $1
          AND s.deleted_at IS NULL
-         ${cursorClause}
-       ORDER BY s.created_at DESC, s.id DESC
-       LIMIT $3`,
-      values,
+       ORDER BY s.created_at DESC, s.id DESC`,
+      [groupId, userId],
     )
 
-    const hasMore = result.rows.length > page.limit
-    const items = result.rows.slice(0, page.limit)
-    const nextCursor = hasMore ? encodeCursor(items[items.length - 1]) : null
-    const itemsWithMovies = await Promise.all(items.map(addMovieDetails))
+    const itemsWithMovies = await Promise.all(result.rows.map(addMovieDetails))
 
-    return res.status(200).json({
-      items: itemsWithMovies,
-      next_cursor: nextCursor,
-    })
+    return res.status(200).json(itemsWithMovies)
   } catch (error) {
     return next(error)
   }
@@ -293,9 +220,6 @@ export const getSuggestion = async (req, res, next) => {
     const suggestionId = validateSuggestionId(req, res)
     if (!suggestionId) return
 
-    const page = getPageOptions(req, res, 'reply_cursor', 'reply_limit')
-    if (!page) return
-
     const userId = req.user?.id ?? null
     const context = await getSuggestionContext(suggestionId, userId)
     if (!context || context.deleted_at) {
@@ -314,35 +238,18 @@ export const getSuggestion = async (req, res, next) => {
     }
     const suggestionWithMovie = await addMovieDetails(suggestion)
 
-    const values = [suggestionId, page.limit + 1]
-    let cursorClause = ''
-    if (page.cursor) {
-      values.push(page.cursor.createdAt, page.cursor.id)
-      cursorClause =
-        'AND (created_at, id) > ($3::timestamptz, $4::integer)'
-    }
-
     const repliesResult = await pool.query(
       `SELECT id, suggestion_id, author_id, body_md, created_at, updated_at
        FROM suggestion_replies
        WHERE suggestion_id = $1
          AND deleted_at IS NULL
-         ${cursorClause}
-       ORDER BY created_at ASC, id ASC
-       LIMIT $2`,
-      values,
+       ORDER BY created_at ASC, id ASC`,
+      [suggestionId],
     )
-
-    const hasMore = repliesResult.rows.length > page.limit
-    const replies = repliesResult.rows.slice(0, page.limit)
-    const nextReplyCursor = hasMore
-      ? encodeCursor(replies[replies.length - 1])
-      : null
 
     return res.status(200).json({
       suggestion: suggestionWithMovie,
-      replies,
-      next_reply_cursor: nextReplyCursor,
+      replies: repliesResult.rows,
     })
   } catch (error) {
     return next(error)

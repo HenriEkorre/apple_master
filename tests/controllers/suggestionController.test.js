@@ -70,16 +70,16 @@ describe('group suggestions API', () => {
     await getGroupSuggestions(req, res, next)
 
     expect(res.status).toHaveBeenCalledWith(200)
-    expect(res.json).toHaveBeenCalledWith({
-      items: [
-        expect.objectContaining({
-          tmdb_movie_id: 123,
-          movie: { id: 123, title: 'Arrival' },
-        }),
-      ],
-      next_cursor: null,
-    })
-    expect(queryMock.mock.calls[1][0]).toContain('ORDER BY s.created_at DESC, s.id DESC')
+    expect(res.json).toHaveBeenCalledWith([
+      expect.objectContaining({
+        tmdb_movie_id: 123,
+        movie: { id: 123, title: 'Arrival' },
+      }),
+    ])
+    expect(queryMock.mock.calls[1][0]).toContain(
+      'ORDER BY s.created_at DESC, s.id DESC',
+    )
+    expect(queryMock.mock.calls[1][0]).not.toContain('LIMIT')
     expect(axiosGetMock).toHaveBeenCalledWith(
       'https://api.themoviedb.org/3/movie/123',
       expect.objectContaining({
@@ -224,9 +224,8 @@ describe('group suggestions API', () => {
     expect(next).not.toHaveBeenCalled()
   })
 
-  it('paginates replies in a stable chronological order', async () => {
+  it('returns all replies in chronological order', async () => {
     req.params.suggestionId = '4'
-    req.query.reply_limit = '1'
     queryMock
       .mockResolvedValueOnce({
         rows: [{
@@ -261,17 +260,18 @@ describe('group suggestions API', () => {
 
     await getSuggestion(req, res, next)
 
-    expect(queryMock.mock.calls[2][0]).toContain(
-      'ORDER BY created_at ASC, id ASC',
-    )
+    expect(queryMock.mock.calls[2][0]).toContain('ORDER BY created_at ASC, id ASC')
+    expect(queryMock.mock.calls[2][0]).not.toContain('LIMIT')
     expect(res.status).toHaveBeenCalledWith(200)
     expect(res.json).toHaveBeenCalledWith({
       suggestion: expect.objectContaining({
         tmdb_movie_id: 123,
         movie: { id: 123, title: 'Arrival' },
       }),
-      replies: [expect.objectContaining({ body_md: 'First' })],
-      next_reply_cursor: expect.any(String),
+      replies: [
+        expect.objectContaining({ body_md: 'First' }),
+        expect.objectContaining({ body_md: 'Second' }),
+      ],
     })
     expect(next).not.toHaveBeenCalled()
   })
