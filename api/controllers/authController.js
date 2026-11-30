@@ -1,6 +1,24 @@
 import argon2 from 'argon2'
+import crypto from 'crypto'
 import { issueCookie } from '../middleware/authMiddleware.js'
 import { pool } from '../models/db.js'
+import { sendPasswordResetEmail } from '../services/emailservice.js'
+
+
+const RESET_TOKEN_TTL_MINUTES = 30
+
+function hashResetToken(rawToken) {
+  return crypto.createHash('sha256').update(rawToken).digest('hex')
+}
+
+function createResetToken() {
+  const rawToken = crypto.randomBytes(32).toString('hex')
+  const tokenHash = hashResetToken(rawToken)
+  const expiresAt = new Date(Date.now() + RESET_TOKEN_TTL_MINUTES * 60 * 1000)
+
+  return { rawToken, tokenHash, expiresAt }
+}
+
 
 // 1. REKISTERÖITYMINEN
 export const registerUser = async (req, res, next) => {
@@ -281,5 +299,108 @@ export const deleteAccount = async (req, res, next) => {
     return next(error)
   } finally {
     client.release()
+  }
+}
+
+// 5. SALASANAN PALAUTUSPYYNTÖ 
+export const requestPasswordReset = async (req, res, next) => {
+  const genericMessage =
+    'Jos sähköpostiosoite on rekisteröity, lähetimme ohjeet salasanan vaihtamiseen.'
+
+  try {
+    const rawEmail = req.body?.email
+    if (typeof rawEmail !== 'string' || !rawEmail.trim()) {
+      return res.status(400).json({ error: 'Sähköposti vaaditaan' })
+    }
+
+    const normalizedEmail = rawEmail.trim().toLowerCase()
+
+    const userResult = await pool.query(
+      'SELECT id, email FROM users WHERE LOWER(email) = $1',
+      [normalizedEmail],
+    )
+
+    if (userResult.rows.length === 0) {
+      return res.status(200).json({ message: genericMessage })
+    }
+
+    const user = userResult.rows[0]
+    const { rawToken, tokenHash, expiresAt } = createResetToken()
+
+    await pool.query(
+      `UPDATE password_reset_tokens
+       SET used_at = NOW()
+       WHERE user_id = $1 AND used_at IS NULL`,
+      [user.id],
+    )
+
+    await pool.query(
+      `INSERT INTO password_reset_tokens (user_id, token_hash, expires_at)
+       VALUES ($1, $2, $3)`,
+      [user.id, tokenHash, expiresAt],
+    )
+
+    const baseUrl = process.env.APP_URL || 'http://localhost:5173'
+    const resetUrl = `${baseUrl}/reset-password?token=${encodeURIComponent(rawToken)}`
+
+    await sendPasswordResetEmail(user.email, resetUrl)
+
+    return res.status(200).json({ message: genericMessage })
+  } catch (error) {
+    return next(error)
+  }
+}
+
+export const resetPassword = async (req, res, next) => {
+  try {
+    const { token, newPassword } = req.body
+
+    if (typeof token !== 'string' || !token.trim()) {
+      return res.status(400).json({ error: 'Palautuslinkin tunniste puuttuu' })
+    }
+
+    if (
+      typeof newPassword !== 'string' ||
+      newPassword.length < MIN_PASSWORD_LENGTH ||
+      newPassword.length > MAX_PASSWORD_LENGTH
+    ) {
+      return res.status(400).json({
+        error: `Uuden salasanan on oltava ${MIN_PASSWORD_LENGTH}–${MAX_PASSWORD_LENGTH} merkkiä pitkä`,
+      })
+    }
+
+    const tokenHash = hashResetToken(token.trim())
+
+    const tokenResult = await pool.query(
+      `SELECT id, user_id
+       FROM password_reset_tokens
+       WHERE token_hash = $1
+         AND used_at IS NULL
+         AND expires_at > NOW()`,
+      [tokenHash],
+    )
+
+    if (tokenResult.rows.length === 0) {
+      return res
+        .status(400)
+        .json({ error: 'Linkki on virheellinen, jo käytetty tai vanhentunut' })
+    }
+
+    const { id: tokenId, user_id: userId } = tokenResult.rows[0]
+    const newPasswordHash = await argon2.hash(newPassword)
+
+    await pool.query('UPDATE users SET password_hash = $1 WHERE id = $2', [
+      newPasswordHash,
+      userId,
+    ])
+
+    await pool.query(
+      'UPDATE password_reset_tokens SET used_at = NOW() WHERE id = $1',
+      [tokenId],
+    )
+
+    return res.status(200).json({ message: 'Salasana vaihdettu onnistuneesti' })
+  } catch (error) {
+    return next(error)
   }
 }
