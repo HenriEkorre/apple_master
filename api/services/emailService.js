@@ -1,20 +1,17 @@
 import nodemailer from 'nodemailer'
-import { MailtrapTransport } from 'mailtrap'
 
-const token = process.env.MAILTRAP_TOKEN
-
-const transport = token
-  ? nodemailer.createTransport(
-      MailtrapTransport({
-        token,
+const transport =
+  process.env.SMTP_USER && process.env.SMTP_PASS
+    ? nodemailer.createTransport({
+        host: 'smtp-relay.brevo.com',
+        port: 587,
+        secure: false,
+        auth: {
+          user: process.env.SMTP_USER,
+          pass: process.env.SMTP_PASS,
+        },
       })
-    )
-  : null
-
-const sender = {
-  address: 'hello@demomailtrap.co',
-  name: 'Elokuvasovellus',
-}
+    : null
 
 export async function sendPasswordResetEmail(toEmail, resetUrl) {
   if (!transport) {
@@ -23,10 +20,9 @@ export async function sendPasswordResetEmail(toEmail, resetUrl) {
   }
 
   await transport.sendMail({
-    from: sender,
+    from: `"Elokuvasovellus" <${process.env.SMTP_FROM}>`,
     to: toEmail,
     subject: 'Salasanan palautus',
     text: `Aseta uusi salasana tästä linkistä: ${resetUrl}`,
-    category: 'Password Reset',
   })
 }
