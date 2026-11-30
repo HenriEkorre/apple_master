@@ -2,7 +2,7 @@ import argon2 from 'argon2'
 import crypto from 'crypto'
 import { issueCookie } from '../middleware/authMiddleware.js'
 import { pool } from '../models/db.js'
-import { sendPasswordResetEmail } from '../services/emailservice.js'
+import { sendPasswordResetEmail } from '../services/emailservice.js' 
 
 
 const RESET_TOKEN_TTL_MINUTES = 30
