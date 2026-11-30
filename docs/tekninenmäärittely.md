@@ -72,50 +72,50 @@ erDiagram
         int id PK
         varchar name
         text description
-        group_type_enum type "public | closed"
+        group_type_enum type
         int creator_id FK
         timestamptz created_at
     }
 
     group_members {
         int id PK
-        int group_id FK "unique together with user_id"
-        int user_id FK "unique together with group_id"
-        group_role_enum role "admin | member"
-        member_status_enum status "active | pending"
+        int group_id FK
+        int user_id FK
+        group_role_enum role
+        member_status_enum status
     }
 
     lists {
         int id PK
         varchar title
-        owner_type_enum owner_type "user | group"
-        int owner_id "polymorphic, no foreign key"
+        owner_type_enum owner_type
+        int owner_id
         boolean is_public_link
-        visibility_type_enum visibility "private | shared | public"
-        created_at
+        visibility_type_enum visibility
+        timestamptz created_at
     }
 
     list_groups {
-        int list_id PK, FK "composite primary key with group_id"
-        int group_id PK, FK "composite primary key with list_id"
+        int list_id PK
+        int group_id PK
         timestamptz shared_at
     }
 
     list_movies {
         int id PK
-        int list_id FK "unique together with tmdb_movie_id"
-        int tmdb_movie_id "unique together with list_id"
+        int list_id FK
+        int tmdb_movie_id
         int added_by FK
         timestamptz added_at
     }
 
     reviews {
         int id PK
-        int user_id FK "unique together with tmdb_movie_id"
-        int tmdb_movie_id "unique together with user_id"
-        decimal rating "CHECK constraint 0.5-5"
+        int user_id FK
+        int tmdb_movie_id
+        decimal rating
         text comment
-        visibility_type_enum visibility "private | shared | public"
+        visibility_type_enum visibility
         timestamptz created_at
     }
 
@@ -123,10 +123,10 @@ erDiagram
     users ||--o{ groups : "creates"
     users ||--o{ group_members : "joins"
     groups ||--o{ group_members : "contains"
-    users |o..o{ lists : "owns when owner_type=user"
-    groups |o..o{ lists : "owns when owner_type=group"
-    lists ||--o{ list_groups : "is shared with"
-    groups ||--o{ list_groups : "receives shared lists"
+    users |o..o{ lists : "owns_user"
+    groups |o..o{ lists : "owns_group"
+    lists ||--o{ list_groups : "shared_with"
+    groups ||--o{ list_groups : "receives_shared"
     lists ||--o{ list_movies : "contains"
     users ||--o{ list_movies : "adds"
     users ||--o{ reviews : "writes"
