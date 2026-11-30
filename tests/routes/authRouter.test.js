@@ -14,10 +14,14 @@ const loginUser = vi.fn((req, res) => {
   })
   res.json({ user: { id: 1, email: req.body.email } })
 })
+const changePassword = vi.fn((req, res) => res.status(200).json({ message: 'password updated' }))
+const deleteAccount = vi.fn((req, res) => res.status(200).json({ message: 'account deleted' }))
 
 vi.mock('../../api/controllers/authController.js', () => ({
   registerUser,
   loginUser,
+  changePassword,
+  deleteAccount,
 }))
 vi.mock('../../api/models/db.js', () => ({ pool: { query } }))
 
