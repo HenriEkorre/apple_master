@@ -32,6 +32,7 @@ Järjestelmä toteutetaan kolmikerroksisena kontitettuna verkkosovelluksena, jok
   - `bcrypt` (Salasanojen hajautus)
   - `jsonwebtoken` (JWT-pohjainen sessiohallinta)
   - `dotenv` (Ympäristömuuttujat)
+  - `nodemailer` (Sähköpostiviestien lähetys SMTP-palvelimen kautta)
 
 ### 2.3 Ympäristöt ja Infrastruktuuri
 
@@ -58,6 +59,15 @@ erDiagram
         timestamptz created_at
     }
 
+    password_reset_tokens {
+        int id PK
+        int user_id FK
+        varchar token_hash UK
+        timestamptz expires_at
+        timestamptz used_at
+        timestamptz created_at
+    }
+
     groups {
         int id PK
         varchar name
@@ -80,9 +90,9 @@ erDiagram
         varchar title
         owner_type_enum owner_type "user | group"
         int owner_id "polymorphic, no foreign key"
-        visibility_type_enum visibility "private | shared | public"
         boolean is_public_link
-        timestamptz created_at
+        visibility_type_enum visibility "private | shared | public"
+        created_at
     }
 
     list_groups {
@@ -103,12 +113,13 @@ erDiagram
         int id PK
         int user_id FK "unique together with tmdb_movie_id"
         int tmdb_movie_id "unique together with user_id"
-        int rating "CHECK constraint 1-5"
+        decimal rating "CHECK constraint 0.5-5"
         text comment
         visibility_type_enum visibility "private | shared | public"
         timestamptz created_at
     }
 
+    users ||--o{ password_reset_tokens : "requests"
     users ||--o{ groups : "creates"
     users ||--o{ group_members : "joins"
     groups ||--o{ group_members : "contains"
@@ -173,6 +184,7 @@ Käyttöliittymä toteutetaan yksisivuisena sovelluksena (Single Page Applicatio
   - `/groups/:id` - Ryhmäsivu (jäsenet, ryhmän yhteiset listat)
   - `/profile` - Käyttäjän omat tiedot, omat listat ja arvostelut
   - `/login` & `/register` - Autentikointisivut
+  - `/reset-password` - Salasanan palautus
 - **Kuvanlataus ja CDN-integraatio:**
   - Postereita ei ladata omalle palvelimelle, vaan selaimelle muodostetaan kuvaosoitteet TMDB:n CDN-pohjaosoitteen ja kantaan
 
@@ -187,6 +199,8 @@ Käyttöliittymä toteutetaan yksisivuisena sovelluksena (Single Page Applicatio
 - **Autentikointi:**
   - `POST /api/auth/register` - Rekisteröinti
   - `POST /api/auth/login` - Kirjautuminen (palauttaa JWT-tokenin)
+  - `POST /api/auth/forgot-password` - Salasanan palautuslinkin lähetys sähköpostiin
+  - `POST /api/auth/reset-password` - Uuden salasanan asettaminen tokenilla
 - **Elokuvat & Haku:**
   - `GET /api/movies/search?q=query` - Elokuvahaku (tarkistaa kannan, tarvittaessa tekee TMDB-kutsun ja tallentaa kantaan)
   - `GET /api/movies/:id` - Elokuvan yksityiskohdat
@@ -203,6 +217,10 @@ Käyttöliittymä toteutetaan yksisivuisena sovelluksena (Single Page Applicatio
 - **TMDB API (The Movie Database):**
   - Haetaan elokuvien perustiedot, hakutulokset ja teatteritiedot.
   - Backend tekee kutsut hyödyntäen `TMDB_API_KEY`-ympäristömuuttujaa.
+
+- **SMTP / Sähköpostipalvelu:**
+  - Käytetään transaktionaalisten sähköpostien (kuten salasanan palautuslinkkien) lähettämiseen Nodemailerilla.
+  - Yhteys- ja lähettäjätiedot (esim. SMTP-palvelin, portti, tunnukset ja lähettäjäosoite) määritetään ympäristömuuttujilla.
 
 ---
 
