@@ -3,7 +3,6 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useAuth } from "../AuthProvider";
 import CreateGroupListModal from "../components/CreateGroupListModal";
-import CreateSuggestionModal from "../components/CreateSuggestionModal";
 import SuggestionDetail from "../components/SuggestionDetail";
 
 export default function GroupDetail() {
@@ -46,7 +45,6 @@ export default function GroupDetail() {
 	const [suggestionsLoading, setSuggestionsLoading] = useState(false);
 	const [suggestionsError, setSuggestionsError] = useState(null);
 	const [selectedSuggestionId, setSelectedSuggestionId] = useState(null);
-	const [isSuggestionModalOpen, setIsSuggestionModalOpen] = useState(false);
 
 	const fetchGroupSuggestions = useCallback(
 		async (canViewSuggestions) => {
@@ -83,7 +81,6 @@ export default function GroupDetail() {
 				if (showSpinner) {
 					setLoading(true);
 					setSelectedSuggestionId(null);
-					setIsSuggestionModalOpen(false);
 				}
 				setError(null);
 				const response = await axios.get(`/api/groups/${id}`, {
@@ -359,14 +356,6 @@ export default function GroupDetail() {
 	const canViewSuggestions = group.type === "public" || group.isMember;
 	const isSuggestionOpen = Boolean(selectedSuggestionId);
 
-	const handleSuggestionCreated = async (suggestion) => {
-		setIsSuggestionModalOpen(false);
-		if (suggestion?.id) {
-			await fetchGroupSuggestions(canViewSuggestions);
-			setSelectedSuggestionId(suggestion.id);
-		}
-	};
-
 	// Suljetun ryhmän jäsenlista näytetään vain jäsenille (backend palauttaa muille null)
 	const membersHidden = group.members === null || group.members === undefined;
 	const members = group.members || [];
@@ -393,9 +382,7 @@ export default function GroupDetail() {
 		return (
 			<li
 				key={member.id}
-				className={`text-sm text-gray-700 dark:text-gray-300 flex gap-2 bg-gray-100 dark:bg-gray-900/40 p-2.5 rounded-lg border border-gray-200 dark:border-gray-700/50 ${
-					isSuggestionOpen ? "items-stretch" : "justify-between items-center"
-				}`}
+				className="text-sm text-gray-700 dark:text-gray-300 flex justify-between items-center gap-2 bg-gray-100 dark:bg-gray-900/40 p-2.5 rounded-lg border border-gray-200 dark:border-gray-700/50"
 			>
 				<span className="font-medium truncate min-w-0">
 					{member.username}
@@ -445,16 +432,14 @@ export default function GroupDetail() {
 	};
 
 	// Otsikkokortin oikean reunan toiminto riippuu käyttäjän tilasta
-	const renderHeaderAction = (compact = false) => {
+	const renderHeaderAction = () => {
 		if (group.isMember) {
 			return (
 				<button
 					onClick={openLeaveModal}
-					className={`px-4 py-2 rounded-lg text-sm font-semibold bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/30 hover:bg-red-500/30 transition shrink-0 cursor-pointer ${
-						compact ? "hidden" : ""
-					}`}
+					className="px-4 py-2 rounded-lg text-sm font-semibold bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/30 hover:bg-red-500/30 transition shrink-0 cursor-pointer"
 				>
-					{compact ? "-" : "Poistu ryhmästä"}
+					Poistu ryhmästä
 				</button>
 			);
 		}
@@ -495,57 +480,49 @@ export default function GroupDetail() {
 			<button
 				onClick={handleJoinGroup}
 				disabled={joining}
-				aria-label={compact ? "Liity ryhmään" : undefined}
-				title={compact ? "Liity ryhmään" : undefined}
-				className={`rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow transition shrink-0 cursor-pointer disabled:opacity-50 ${
-					compact ? "hidden" : "px-4 py-2"
-				}`}
+				className="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow transition shrink-0 cursor-pointer disabled:opacity-50"
 			>
-				{compact ? "+" : joining ? "Liitytään..." : "Liity ryhmään"}
+				{joining ? "Liitytään..." : "Liity ryhmään"}
 			</button>
 		);
 	};
 
-	const renderGroupHeader = (compact = false) => (
-		<div
-			className={`bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl flex gap-4 ${
-				compact
-					? "items-start justify-between p-4"
-					: "mb-6 flex-col justify-between p-6 md:flex-row md:items-center"
-			}`}
-		>
-			<div className="min-w-0">
-				<div className="flex flex-wrap items-center gap-2 mb-2">
-					<h1
-						className={`${compact ? "text-xl" : "text-2xl"} font-bold break-words`}
-					>
-						{group.name}
-					</h1>
-					<span
-						className={`text-[10px] uppercase font-bold px-2.5 py-1 rounded ${
-							group.type === "public"
-								? "bg-emerald-500/20 text-emerald-700 dark:text-emerald-400"
-								: "bg-amber-500/20 text-amber-700 dark:text-amber-400"
-						}`}
-					>
-						{group.type}
-					</span>
-				</div>
-				<p
-					className={`text-gray-700 dark:text-gray-300 text-sm break-words ${compact ? "hidden" : ""}`}
+	const renderGroupHeader = () => {
+		return (
+			<>
+				<div
+					className={`bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl flex gap-4 mb-6 flex-col justify-between p-6 md:flex-row md:items-center`}
 				>
-					{group.description || "Ei kuvausta"}
-				</p>
-				{myStatus === "pending" && (
-					<p className="text-xs text-indigo-700 dark:text-indigo-300 mt-2">
-						Sinut on kutsuttu tähän ryhmään.
-					</p>
-				)}
-			</div>
+					<div className="min-w-0 ">
+						<div className="flex flex-wrap items-center gap-2 mb-2">
+							<h1 className="text-2xl font-bold break-words">{group.name}</h1>
+							<span
+								className={`text-[10px] uppercase font-bold px-2.5 py-1 rounded ${
+									group.type === "public"
+										? "bg-emerald-500/20 text-emerald-700 dark:text-emerald-400"
+										: "bg-amber-500/20 text-amber-700 dark:text-amber-400"
+								}`}
+							>
+								{group.type}
+							</span>
+						</div>
+						<p
+							className={`text-gray-700 dark:text-gray-300 text-sm break-words`}
+						>
+							{group.description || "Ei kuvausta"}
+						</p>
+						{myStatus === "pending" && (
+							<p className="text-xs text-indigo-700 dark:text-indigo-300 mt-2">
+								Sinut on kutsuttu tähän ryhmään.
+							</p>
+						)}
+					</div>
 
-			{renderHeaderAction(compact)}
-		</div>
-	);
+					{renderHeaderAction()}
+				</div>
+			</>
+		);
+	};
 
 	const renderMembersPanel = () => (
 		<section className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-5">
@@ -624,7 +601,7 @@ export default function GroupDetail() {
 	);
 
 	return (
-		<div className="max-w-4xl mx-auto p-4 md:p-6 text-gray-900 dark:text-white relative">
+		<div className="mx-auto max-w-4xl p-4 md:p-6 text-gray-900 dark:text-white relative">
 			<button
 				onClick={() => navigate(-1)}
 				className="text-sm bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-indigo-600 dark:text-indigo-400 font-semibold transition mb-6 inline-flex items-center gap-2 cursor-pointer"
@@ -633,16 +610,12 @@ export default function GroupDetail() {
 			</button>
 
 			{isSuggestionOpen ? (
-				<div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)]">
-					<aside className="space-y-5">
-						{renderGroupHeader(true)}
-						{actionError && (
-							<div className="rounded-xl border border-red-500/50 bg-red-500/20 p-3 text-xs text-red-700 dark:text-red-300">
-								{actionError}
-							</div>
-						)}
-						{renderMembersPanel()}
-					</aside>
+				<div className="">
+					{actionError && (
+						<div className="rounded-xl border border-red-500/50 bg-red-500/20 p-3 text-xs text-red-700 dark:text-red-300">
+							{actionError}
+						</div>
+					)}
 					<SuggestionDetail
 						suggestionId={selectedSuggestionId}
 						userId={user?.id}
@@ -669,7 +642,7 @@ export default function GroupDetail() {
 								{isGroupMember && (
 									<button
 										type="button"
-										onClick={() => setIsSuggestionModalOpen(true)}
+										onClick={() => navigate(`/groups/${id}/suggestions/new`)}
 										className="shrink-0 cursor-pointer rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow transition hover:bg-indigo-700"
 									>
 										Luo ehdotus
@@ -885,13 +858,6 @@ export default function GroupDetail() {
 				onClose={() => setIsGroupListModalOpen(false)}
 				onListCreated={handleGroupListCreated}
 			/>
-			{isSuggestionModalOpen && (
-				<CreateSuggestionModal
-					groupId={id}
-					onClose={() => setIsSuggestionModalOpen(false)}
-					onCreated={handleSuggestionCreated}
-				/>
-			)}
 		</div>
 	);
 }

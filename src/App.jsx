@@ -18,6 +18,7 @@ import ListDetail from './pages/ListDetail'
 import Profile from './pages/Profile'
 import MyReviews from './pages/MyReviews'
 import Settings from './pages/Settings'
+import CreateSuggestionPage from './pages/CreateSuggestionPage'
 import { useState } from 'react'
 
 function App() {
@@ -36,6 +37,14 @@ function App() {
             <Route path="/movie/:id" element={<MovieDetails />} />
             <Route path="/person/:id" element={<PersonDetails />} />
             <Route path="/groups" element={<Groups />} />
+            <Route
+              path="/groups/:id/suggestions/new"
+              element={
+                <ProtectedRoute>
+                  <CreateSuggestionPage />
+                </ProtectedRoute>
+              }
+            />
             <Route path="/groups/:id" element={<GroupDetail />} />
             <Route path="/groups/browse" element={<BrowseGroups />} />
             <Route path="/lists" element={<Lists />} />
