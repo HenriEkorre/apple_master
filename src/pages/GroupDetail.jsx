@@ -382,14 +382,14 @@ export default function GroupDetail() {
 		return (
 			<li
 				key={member.id}
-				className="text-sm text-gray-700 dark:text-gray-300 flex justify-between items-center gap-2 bg-gray-100 dark:bg-gray-900/40 p-2.5 rounded-lg border border-gray-200 dark:border-gray-700/50"
+				className="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-gray-200 bg-gray-100 p-2.5 text-sm text-gray-700 dark:border-gray-700/50 dark:bg-gray-900/40 dark:text-gray-300"
 			>
 				<span className="font-medium truncate min-w-0">
 					{member.username}
 					{isSelf && " (sinä)"}
 				</span>
 
-				<div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+				<div className="flex min-w-0 shrink-0 flex-wrap items-center justify-end gap-2">
 					<span className="text-xs px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-indigo-700 dark:text-indigo-300 uppercase font-semibold">
 						{isInvited ? "kutsuttu" : member.role}
 					</span>
@@ -525,7 +525,7 @@ export default function GroupDetail() {
 	};
 
 	const renderMembersPanel = () => (
-		<section className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-5">
+		<section className="min-w-0 rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800">
 			<h3 className="font-bold text-lg mb-3">Jäsenet</h3>
 
 			{memberError && (
@@ -633,10 +633,10 @@ export default function GroupDetail() {
 						</div>
 					)}
 
-					<div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+					<div className="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
 						{renderMembersPanel()}
 
-						<section className="rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800">
+						<section className="min-w-0 rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800">
 							<div className="mb-3 flex items-center justify-between gap-3">
 								<h3 className="font-bold text-lg">Ehdotukset</h3>
 								{isGroupMember && (
@@ -667,7 +667,7 @@ export default function GroupDetail() {
 									Ryhmällä ei ole vielä elokuvaehdotuksia.
 								</p>
 							) : (
-								<ul className="space-y-3">
+								<ul className="min-w-0 max-h-[32rem] space-y-3 overflow-y-auto pr-2">
 									{suggestions.map((suggestion) => {
 										const movie = suggestion.movie;
 										const posterUrl = movie?.poster_path
@@ -677,7 +677,7 @@ export default function GroupDetail() {
 										return (
 											<li
 												key={suggestion.id}
-												className="flex gap-3 rounded-lg border border-gray-200 bg-gray-100 p-3 dark:border-gray-700/50 dark:bg-gray-900/40"
+												className="flex min-w-0 gap-3 rounded-lg border border-gray-200 bg-gray-100 p-3 dark:border-gray-700/50 dark:bg-gray-900/40"
 											>
 												<Link
 													to={`/movie/${suggestion.tmdb_movie_id}`}
@@ -695,13 +695,13 @@ export default function GroupDetail() {
 													)}
 												</Link>
 
-												<div className="min-w-0">
+												<div className="min-w-0 flex-1">
 													<button
 														type="button"
 														onClick={() =>
 															setSelectedSuggestionId(suggestion.id)
 														}
-														className="cursor-pointer text-left font-semibold hover:text-indigo-600 dark:hover:text-indigo-400"
+														className="block max-w-full cursor-pointer break-words text-left font-semibold hover:text-indigo-600 dark:hover:text-indigo-400"
 													>
 														{movie?.title || "Tuntematon elokuva"}
 													</button>

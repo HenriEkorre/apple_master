@@ -14,6 +14,11 @@ function formatTimestamp(value) {
 	}).format(date);
 }
 
+async function fetchUser(id) {
+	if (!id) return "Ryhmän jäsen";
+	const response = await axios.get(`/api/profile/${id}`);
+	return response.data.username;
+}
 function ChatBubble({ author, children, movie, opening = false, createdAt }) {
 	const timestamp = formatTimestamp(createdAt);
 
@@ -21,8 +26,8 @@ function ChatBubble({ author, children, movie, opening = false, createdAt }) {
 		return (
 			<article className="w-full rounded-xl border border-gray-200 bg-gray-50 p-4 text-gray-900 dark:border-gray-700 dark:bg-gray-900/60 dark:text-gray-100">
 				<div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(110px,0.65fr)_minmax(0,2fr)_minmax(180px,220px)]">
-					<div className="flex items-start gap-2 border-b border-gray-200 pb-3 md:h-full md:flex-col md:items-end md:border-b-0 md:border-r md:pb-0 md:pr-4 dark:border-gray-700">
-						<span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-900 dark:text-indigo-200">
+					<div className="flex items-start gap-2 border-b border-gray-200 pb-3 md:h-full md:flex-col md:items-start md:border-b-0 md:border-r md:pb-0 md:pr-4 dark:border-gray-700">
+						<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700 dark:bg-indigo-900 dark:text-indigo-200">
 							{author.slice(0, 1)}
 						</span>
 						<div className="md:text-left">
@@ -43,11 +48,6 @@ function ChatBubble({ author, children, movie, opening = false, createdAt }) {
 							</p>
 						)}
 					</div>
-					{movie && (
-						<div className="self-center">
-							<MovieCard movie={movie} compact />
-						</div>
-					)}
 				</div>
 			</article>
 		);
@@ -190,11 +190,16 @@ export default function SuggestionDetail({
 						<h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
 							{movie?.title || "Tuntematon elokuva"}
 						</h1>
+						{movie && (
+							<div className="self-center mt-4">
+								<MovieCard movie={movie} compact />
+							</div>
+						)}
 						<div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-500 dark:text-gray-400">
 							<span className="font-medium text-indigo-600 dark:text-indigo-400">
 								{Number(suggestion?.author_id) === Number(userId)
 									? "Sinä"
-									: "Ryhmän jäsen"}
+									: "k"}
 							</span>
 							{formatTimestamp(suggestion?.created_at) && (
 								<>
@@ -229,7 +234,7 @@ export default function SuggestionDetail({
 								author={
 									Number(suggestion.author_id) === Number(userId)
 										? "Sinä"
-										: "Ryhmän jäsen"
+										: suggestion.username
 								}
 								createdAt={suggestion.created_at}
 								movie={movie}
@@ -261,7 +266,7 @@ export default function SuggestionDetail({
 										return (
 											<li key={item.id}>
 												<ChatBubble
-													author={isCurrentUser ? "Sinä" : "Ryhmän jäsen"}
+													author={isCurrentUser ? "Sinä" : suggestion.username}
 													createdAt={item.created_at}
 												>
 													{item.body_md}
