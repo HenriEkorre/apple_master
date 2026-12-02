@@ -4,6 +4,7 @@ import { pool } from '../models/db.js'
 const DEFAULT_LIMIT = 10
 const MAX_LIMIT = 50
 const RECOMMENDATION_SEED_LIMIT = 10
+const MAX_COMBINED_SEEDS = 20
 const TMDB_TIMEOUT_MS = 5000
 
 // Suosituspyynnöissä käytettävä virhetyyppi
@@ -100,10 +101,10 @@ const toDto = (movie) => ({
 })
 
 // Suodattaa, järjestää ja rajaa suositukset
-const buildRecommendations = (payloads, watchedIds, limit) => {
+const buildRecommendations = (weightedPayloads, excludedIds, limit) => {
   const recommendations = new Map()
 
-  for (const payload of payloads) {
+  for (const { payload, weight } of weightedPayloads) {
     // Sama elokuva lasketaan vain kerran yhden lähtöelokuvan suosituksista
     const seenInPayload = new Set()
     const results = Array.isArray(payload?.results) ? payload.results : []
@@ -113,7 +114,7 @@ const buildRecommendations = (payloads, watchedIds, limit) => {
         !movie ||
         typeof movie !== 'object' ||
         !isValidTmdbId(movie.id) ||
-        watchedIds.has(movie.id) ||
+        excludedIds.has(movie.id) ||
         !movie.title ||
         seenInPayload.has(movie.id)
       ) {
@@ -124,7 +125,7 @@ const buildRecommendations = (payloads, watchedIds, limit) => {
       const previous = recommendations.get(movie.id)
 
       if (previous) {
-        previous.recommendationCount += 1
+        previous.recommendationCount += weight
 
         if (
           getVoteAverage(movie) >
@@ -135,7 +136,7 @@ const buildRecommendations = (payloads, watchedIds, limit) => {
       } else {
         recommendations.set(movie.id, {
           movie,
-          recommendationCount: 1,
+          recommendationCount: weight,
         })
       }
     }
@@ -152,77 +153,100 @@ const buildRecommendations = (payloads, watchedIds, limit) => {
     .map(({ movie }) => toDto(movie))
 }
 
-// Palauttaa käyttäjälle katseluhistorian perusteella muodostetut suositukset
+// Lisää lähtöelokuvan painon ja yhdistää saman elokuvan eri lähteistä
+const addSeed = (seeds, value, weight) => {
+  const tmdbId = Number(value)
+  if (!isValidTmdbId(tmdbId)) return
+  seeds.set(tmdbId, (seeds.get(tmdbId) ?? 0) + weight)
+}
+
+const normalizeRows = (result) =>
+  Array.isArray(result?.rows)
+    ? result.rows.filter((row) => row && typeof row === 'object')
+    : []
+
+// Muodostaa suositukset käyttäjän omien listojen ja hyvien arvioiden perusteella
 export const getRecommendationsForUser = async (userId, limit) => {
-  const user = await pool.query(
-    'SELECT id FROM users WHERE id = $1',
-    [userId],
-  )
+  const user = await pool.query('SELECT id FROM users WHERE id = $1', [userId])
 
   if (!user || user.rowCount !== 1) {
-    throw new RecommendationError(
-      'USER_NOT_FOUND',
-      'User was not found.',
-      404,
-    )
+    throw new RecommendationError('USER_NOT_FOUND', 'User was not found.', 404)
   }
 
-  // Hakee kaikki katsotut tunnukset suodatusta varten ja uusimmat lähtöelokuvat
-  const [watchedResult, seedResult] = await Promise.all([
+  const [knownResult, listResult, reviewResult] = await Promise.all([
     pool.query(
-      `SELECT DISTINCT movie_id
-       FROM watch_history
-       WHERE user_id = $1`,
+      `SELECT lm.tmdb_movie_id
+       FROM list_movies lm
+       JOIN lists l ON l.id = lm.list_id
+       WHERE l.owner_type = 'user' AND l.owner_id = $1
+       UNION
+       SELECT tmdb_movie_id FROM reviews WHERE user_id = $1`,
       [userId],
     ),
     pool.query(
-      `SELECT movie_id
-       FROM watch_history
-       WHERE user_id = $1
-       ORDER BY watched_at DESC
+      `SELECT tmdb_movie_id
+       FROM (
+         SELECT lm.tmdb_movie_id, MAX(lm.added_at) AS latest_added_at
+         FROM list_movies lm
+         JOIN lists l ON l.id = lm.list_id
+         WHERE l.owner_type = 'user' AND l.owner_id = $1
+         GROUP BY lm.tmdb_movie_id
+       ) user_list_movies
+       ORDER BY latest_added_at DESC
+       LIMIT $2`,
+      [userId, RECOMMENDATION_SEED_LIMIT],
+    ),
+    pool.query(
+      `SELECT tmdb_movie_id, rating
+       FROM reviews
+       WHERE user_id = $1 AND rating >= 4
+       ORDER BY rating DESC, created_at DESC
        LIMIT $2`,
       [userId, RECOMMENDATION_SEED_LIMIT],
     ),
   ])
 
-  const watchedRows = Array.isArray(watchedResult?.rows)
-    ? watchedResult.rows
-    : []
-  const seedRows = Array.isArray(seedResult?.rows)
-    ? seedResult.rows
-    : []
-
-  const watchedIds = new Set(
-    watchedRows
-      .filter((row) => row && typeof row === 'object')
-      .map((row) => Number(row.movie_id))
+  const excludedIds = new Set(
+    normalizeRows(knownResult)
+      .map((row) => Number(row.tmdb_movie_id))
       .filter(isValidTmdbId),
   )
-  const seedIds = [...new Set(
-    seedRows
-      .filter((row) => row && typeof row === 'object')
-      .map((row) => Number(row.movie_id))
-      .filter(isValidTmdbId),
-  )]
+  const seeds = new Map()
 
-  // Ilman katseluhistoriaa käytetään TMDB:n suosittuja elokuvia fallbackina
-  if (seedIds.length === 0) {
+  for (const row of normalizeRows(listResult)) {
+    addSeed(seeds, row.tmdb_movie_id, 1)
+  }
+
+  for (const row of normalizeRows(reviewResult)) {
+    const rating = Number(row.rating)
+    addSeed(seeds, row.tmdb_movie_id, rating >= 4.5 ? 3 : 2)
+  }
+
+  const weightedSeeds = [...seeds.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0] - b[0])
+    .slice(0, MAX_COMBINED_SEEDS)
+
+  if (weightedSeeds.length === 0) {
     const popular = await tmdbFetch('/movie/popular', {
       language: 'fi-FI',
       page: '1',
     })
-
-    return buildRecommendations([popular], watchedIds, limit)
+    return buildRecommendations(
+      [{ payload: popular, weight: 1 }],
+      excludedIds,
+      limit,
+    )
   }
 
-  const payloads = await Promise.all(
-    seedIds.map((tmdbId) =>
-      tmdbFetch(`/movie/${tmdbId}/recommendations`, {
+  const weightedPayloads = await Promise.all(
+    weightedSeeds.map(async ([tmdbId, weight]) => ({
+      payload: await tmdbFetch(`/movie/${tmdbId}/recommendations`, {
         language: 'fi-FI',
         page: '1',
       }),
-    ),
+      weight,
+    })),
   )
 
-  return buildRecommendations(payloads, watchedIds, limit)
+  return buildRecommendations(weightedPayloads, excludedIds, limit)
 }

@@ -4,19 +4,6 @@ import { getUserRecommendations } from '../controllers/recommendationsController
 
 const router = Router()
 
-router.get(
-  '/:id/recommendations',
-  (req, res, next) => {
-    console.log('Suositusreitti saavutettiin:', {
-      id: req.params.id,
-      limit: req.query.limit,
-    })
-
-    next()
-  },
-  getUserRecommendations
-)
-
 // Palauttaa valitulle käyttäjälle suositellut elokuvat
 router.get('/:id/recommendations', getUserRecommendations)
 

@@ -40,7 +40,15 @@ export default function Recommendations() {
       )
 
       if (!recommendationsResponse.ok) {
-        throw new Error('Suositusten haku epäonnistui')
+        const errorData = await recommendationsResponse
+          .json()
+          .catch(() => null)
+
+        const message =
+          errorData?.error?.message ||
+          `Suositusten haku epäonnistui (${recommendationsResponse.status})`
+
+        throw new Error(message)
       }
 
       const data = await recommendationsResponse.json()
@@ -74,9 +82,9 @@ export default function Recommendations() {
   }
 
   return (
-    <section aria-label="Voisit olla kiinnostunut tästä">
+    <section aria-label="Voisit olla kiinnostunut näistä">
       <MovieRow
-        title="Voisit olla kiinnostunut tästä"
+        title="Voisit olla kiinnostunut näistä"
         movies={recommendations}
         loading={loading}
         error={null}
