@@ -3,15 +3,15 @@ import axios from 'axios'
 import { useAuth } from '../AuthProvider'
 
 function getErrorMessage(requestError) {
-  if (!axios.isAxiosError(requestError)) return 'Toiminto epäonnistui'
-
+  if (!axios.isAxiosError(requestError)) {
+    return 'Kirjautumisessa tai tilin luonnissa ilmeni ongelma. Yritä uudelleen.'
+  }
   const data = requestError.response?.data
   const error = data?.error
-  if (typeof data?.message === 'string') return data.message
   if (typeof error === 'string') return error
   if (error && typeof error.message === 'string') return error.message
-
-  return 'Toiminto epäonnistui'
+  if (typeof data?.message === 'string') return data.message
+  return 'Kirjautuminen epäonnistui. Tarkista käyttäjätunnus ja salasana ja yritä uudelleen.'
 }
 
 export default function AuthOverlay({ onClose }) {

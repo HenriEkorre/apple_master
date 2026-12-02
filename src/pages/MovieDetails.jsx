@@ -5,6 +5,8 @@ import MovieDetailsSkeleton from '../components/MovieDetailsSkeleton'
 import AddToListButton from '../components/AddToListButton'
 import { CalendarIcon, ClockIcon, StarIcon } from '../components/Icons'
 import MovieReviews from '../components/MovieReviews'
+import WatchProviders from '../components/WatchProviders'
+import NowPlayingStatus from '../components/NowPlayingStatus'
 
 export default function MovieDetails() {
   // Nappaa elokuvan ID URL-osoitteesta 
@@ -112,13 +114,17 @@ export default function MovieDetails() {
             </p>
           </div>
 
-          {/* Lisää listalle */}
+          {/* Lisää listalle ja teatteritila */}
           <div className="mt-6">
             <AddToListButton movieId={movie.id} />
+            <NowPlayingStatus movieId={movie.id} />
           </div>
         </div>
       </div>
 
+      {/* Striimauspalvelut */}
+      <WatchProviders movieId={movie.id} />
+      
       {/* Arvostelut */}
       <MovieReviews movieId={movie.id} />
 
