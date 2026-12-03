@@ -15,7 +15,7 @@ export default function Home() {
     ])
       .then(async ([popularRes, topRatedRes]) => {
         if (!popularRes.ok || !topRatedRes.ok) {
-          throw new Error('Elokuvien haku backendistä epäonnistui')
+          throw new Error('Elokuvatietoja ei saatu haettua juuri nyt. Päivitä sivu ja yritä uudelleen')
         }
 
         const [popularData, topRatedData] = await Promise.all([

@@ -54,11 +54,24 @@ export default function MovieCard({ movie, compact = false }) {
     ? movie.friends_average.toFixed(1)
     : '-'
 
+  const isInTheaters = Boolean(movie.theatres?.in_theaters)
+
+  const allStreamingProviders = [
+    ...(movie.streaming?.providers?.flatrate || []),
+    ...(movie.streaming?.providers?.rent || []),
+    ...(movie.streaming?.providers?.buy || []),
+  ]
+  const uniqueProviders = Array.from(
+    new Map(
+      allStreamingProviders.map((provider) => [provider.provider_id, provider]),
+    ).values(),
+  ).slice(0, 5)
+
   return (
-  // Koko kortti toimii linkkinä reitille /movie/:id
+    // Koko kortti toimii linkkinä reitille /movie/:id
     <Link
       to={`/movie/${movie.id}`}
-      className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden shadow-lg border border-gray-700/60 hover:border-indigo-500 transition-all duration-300 flex flex-col group block"
+      className="h-full bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden shadow-lg border border-gray-700/60 hover:border-indigo-500 transition-all duration-300 flex flex-col group block"
     >
       {/* Elokuvan juliste / Kuva */}
       <div className="relative aspect-[2/3] overflow-hidden bg-gray-900">
@@ -68,6 +81,13 @@ export default function MovieCard({ movie, compact = false }) {
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
         />
+
+        {isInTheaters && (
+          <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-600/95 text-white text-[11px] font-semibold shadow-md">
+            <span className="w-2 h-2 rounded-full bg-white" />
+            Teattereissa nyt
+          </span>
+        )}
       </div>
 
       {/* Tiedot */}
@@ -106,6 +126,25 @@ export default function MovieCard({ movie, compact = false }) {
                 {friendsRating} / 5
               </span>
             </div>
+          </div>
+
+          {/* Striimauspalveluiden logot (aina yksi rivi tasaisen korkeuden vuoksi) */}
+          <div
+            className="mt-3 h-6 flex items-center gap-1.5 flex-nowrap overflow-hidden"
+            aria-label="Saatavilla palveluissa"
+          >
+            {uniqueProviders.map((provider) =>
+              provider.logo_url ? (
+                <img
+                  key={provider.provider_id}
+                  src={provider.logo_url}
+                  alt={provider.provider_name}
+                  title={provider.provider_name}
+                  className="w-6 h-6 rounded-md object-cover border border-gray-200 dark:border-gray-700 shrink-0"
+                  loading="lazy"
+                />
+              ) : null,
+            )}
           </div>
         </div>
 

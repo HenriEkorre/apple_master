@@ -33,7 +33,14 @@ export default function MyReviews() {
         if (!cancelled) setReviews(response.data)
       } catch (err) {
         console.error('Virhe omien arvostelujen haussa:', err)
-        if (!cancelled) setError('Arvostelujen lataaminen epäonnistui.')
+        const status = err?.response?.status ?? err?.status
+        if (!cancelled) {
+          setError(
+            status === 401
+              ? 'Kirjaudu sisään nähdäksesi omat arvostelusi.'
+              : 'Omien arvostelujen lataaminen ei onnistunut juuri nyt. Yritä hetken kuluttua uudelleen.'
+          )
+        }
       } finally {
         if (!cancelled) setLoading(false)
       }
@@ -73,6 +80,8 @@ export default function MyReviews() {
       ? reviews.reduce((sum, r) => sum + Number(r.rating), 0) / reviews.length
       : null
 
+  const isAuthError = error?.includes('Kirjaudu sisään')
+
   return (
     <div className="max-w-4xl mx-auto p-4 md:p-6 text-gray-900 dark:text-white">
       {/* Otsikko ja yhteenveto */}
@@ -82,15 +91,17 @@ export default function MyReviews() {
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
             {loading
               ? 'Ladataan...'
-              : reviews.length === 0
-                ? 'Et ole vielä arvostellut yhtään elokuvaa'
-                : `${reviews.length === 1 ? '1 arvostelu' : `${reviews.length} arvostelua`} · keskiarvosi ${averageRating
-                    .toFixed(1)
-                    .replace('.', ',')} / 5`}
+              : error
+                ? 'Arvosteluja ei voitu näyttää'
+                : reviews.length === 0
+                  ? 'Et ole vielä arvostellut yhtään elokuvaa'
+                  : `${reviews.length === 1 ? '1 arvostelu' : `${reviews.length} arvostelua`} · keskiarvosi ${averageRating
+                      .toFixed(1)
+                      .replace('.', ',')} / 5`}
           </p>
         </div>
 
-        {reviews.length > 1 && (
+        {!error && reviews.length > 1 && (
           <div>
             <label htmlFor="review-sort" className="sr-only">
               Järjestys
@@ -112,8 +123,16 @@ export default function MyReviews() {
       </div>
 
       {error && (
-        <div className="mb-4 p-3 bg-red-500/20 border border-red-500/50 text-red-700 dark:text-red-300 text-xs rounded-xl">
-          {error}
+        <div
+          role="alert"
+          className="mb-4 p-3.5 bg-red-500/15 border border-red-500/40 text-red-700 dark:text-red-300 text-xs rounded-xl"
+        >
+          <p className="font-medium">{error}</p>
+          {isAuthError && (
+            <p className="mt-1 text-gray-600 dark:text-gray-400">
+              Avaa kirjautuminen ylä- tai sivupalkin Kirjaudu-painikkeesta.
+            </p>
+          )}
         </div>
       )}
 
@@ -124,18 +143,16 @@ export default function MyReviews() {
             <div key={n} className="h-32 rounded-xl bg-gray-200 dark:bg-gray-700" />
           ))}
         </div>
-      ) : reviews.length === 0 ? (
-        !error && (
-          <div className="text-center py-12 bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700/50 rounded-xl text-gray-500 dark:text-gray-400 text-sm">
-            <p className="mb-3">Arvostele elokuvia, niin ne ilmestyvät tänne.</p>
-            <Link
-              to="/"
-              className="text-sm bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-indigo-600 dark:text-indigo-400 font-semibold transition"
-            >
-              Selaa elokuvia →
-            </Link>
-          </div>
-        )
+      ) : error ? null : reviews.length === 0 ? (
+        <div className="text-center py-12 bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700/50 rounded-xl text-gray-500 dark:text-gray-400 text-sm">
+          <p className="mb-3">Arvostele elokuvia, niin ne ilmestyvät tänne.</p>
+          <Link
+            to="/"
+            className="text-sm bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-indigo-600 dark:text-indigo-400 font-semibold transition"
+          >
+            Selaa elokuvia →
+          </Link>
+        </div>
       ) : (
         <ul className="space-y-3">
           {sortedReviews.map((review) => {
