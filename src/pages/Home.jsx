@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import MovieRow from '../components/MovieRow'
+import Recommendations from '../components/Recommendations'
 
 export default function Home() {
   const [popularMovies, setPopularMovies] = useState([])
@@ -35,6 +36,8 @@ export default function Home() {
 
   return (
     <div className="space-y-8 pb-20 md:pb-8">
+      <Recommendations />
+
       <MovieRow
         title="Suositut elokuvat"
         movies={popularMovies}

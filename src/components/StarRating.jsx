@@ -109,12 +109,12 @@ export default function StarRating({ value = 0, onChange, size = 'md', disabled 
 
   const calcRatingFromClientX = (clientX) => {
     const el = containerRef.current
-    if (!el) return numericValue || 0.5
+    if (!el) return numericValue || 1
 
     const rect = el.getBoundingClientRect()
     const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width))
     const rawSteps = Math.ceil(ratio * 10)
-    return Math.max(0.5, Math.min(5, rawSteps / 2))
+    return Math.max(1, Math.min(5, rawSteps / 2))
   }
 
   const handlePointerDown = (e) => {
@@ -163,13 +163,13 @@ export default function StarRating({ value = 0, onChange, size = 'md', disabled 
 
     if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
       e.preventDefault()
-      onChange(numericValue === 0 ? 0.5 : Math.min(5, numericValue + 0.5))
+      onChange(numericValue < 1 ? 1 : Math.min(5, numericValue + 0.5))
     } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
       e.preventDefault()
-      onChange(numericValue <= 0.5 ? 0.5 : Math.max(0.5, numericValue - 0.5))
+      onChange(numericValue <= 1 ? 1 : Math.max(1, numericValue - 0.5))
     } else if (e.key === 'Home') {
       e.preventDefault()
-      onChange(0.5)
+      onChange(1)
     } else if (e.key === 'End') {
       e.preventDefault()
       onChange(5)
@@ -185,7 +185,7 @@ export default function StarRating({ value = 0, onChange, size = 'md', disabled 
       role="slider"
       tabIndex={disabled ? -1 : 0}
       aria-label="Omenaarvio"
-      aria-valuemin={0.5}
+      aria-valuemin={1}
       aria-valuemax={5}
       aria-valuenow={numericValue || 0}
       aria-valuetext={numericValue ? `${numericValue} / 5 omenaa` : 'Ei arviota'}
