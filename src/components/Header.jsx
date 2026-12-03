@@ -94,11 +94,12 @@ export default function Header({ onOpenAuth }) {
   }
 
   const handleLogout = async () => {
-    try {
-      await logout()
-    } finally {
-      navigate('/', { replace: true })
-    }
+  try {
+    await logout()
+    window.dispatchEvent(new Event('auth-change'))
+      } finally {
+    navigate('/', { replace: true })
+      }
   }
 
   const hasSuggestions = movieSuggestions.length > 0 || peopleSuggestions.length > 0 || groupSuggestions.length > 0

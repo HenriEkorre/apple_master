@@ -42,9 +42,11 @@ export default function AuthOverlay({ onClose }) {
     try {
       if (mode === 'login') {
         await login(email, password)
+        window.dispatchEvent(new Event('auth-change'))
         onClose()
       } else if (mode === 'register') {
         await register(username, email, password)
+        window.dispatchEvent(new Event('auth-change'))
         onClose()
       } else {
         await axios.post(

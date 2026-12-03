@@ -20,7 +20,7 @@ export async function sendPasswordResetEmail(toEmail, resetUrl) {
   }
 
   await transport.sendMail({
-    from: `"Elokuvasovellus" <${process.env.SMTP_FROM}>`,
+    from: `"apple_master" <${process.env.SMTP_FROM}>`,
     to: toEmail,
     subject: 'Salasanan palautus',
     text: `Aseta uusi salasana tästä linkistä: ${resetUrl}`,

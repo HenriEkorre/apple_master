@@ -74,6 +74,15 @@ export default function Recommendations() {
 
   useEffect(() => {
     fetchRecommendations()
+
+    const handleAuthChange = () => {
+      fetchRecommendations()
+    }
+
+    window.addEventListener('auth-change', handleAuthChange)
+    return () => {
+      window.removeEventListener('auth-change', handleAuthChange)
+    }
   }, [fetchRecommendations])
 
   // Henkilökohtainen osio piilotetaan, jos käyttäjä ei ole kirjautunut
