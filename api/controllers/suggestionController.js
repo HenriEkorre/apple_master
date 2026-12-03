@@ -120,16 +120,11 @@ const validateSuggestionId = (req, res) => {
 const getSuggestionSummaryQuery = `
   SELECT s.*,
     u.username,
-    (SELECT COUNT(*)::int
-     FROM suggestion_interests si
-     WHERE si.suggestion_id = s.id) AS interest_count,
-    EXISTS (
-      SELECT 1
-      FROM suggestion_interests si
-      WHERE si.suggestion_id = s.id AND si.user_id = $2
-    ) AS interested_by_me
+    COUNT(si.user_id)::int AS interest_count,
+    COUNT(si.user_id) FILTER (WHERE si.user_id = $2) > 0 AS interested_by_me
   FROM suggestions s
   INNER JOIN users u ON s.author_id = u.id
+  LEFT JOIN suggestion_interests si ON si.suggestion_id = s.id
 `;
 
 const addMovieDetails = async (suggestion) => {
@@ -161,6 +156,7 @@ export const getGroupSuggestions = async (req, res, next) => {
 			`${getSuggestionSummaryQuery}
        WHERE s.group_id = $1
          AND s.deleted_at IS NULL
+       GROUP BY s.id, u.username
        ORDER BY s.created_at DESC, s.id DESC`,
 			[groupId, userId],
 		);
@@ -219,7 +215,8 @@ export const getSuggestion = async (req, res, next) => {
 
 		const suggestionResult = await pool.query(
 			`${getSuggestionSummaryQuery}
-       WHERE s.id = $1 AND s.deleted_at IS NULL`,
+       WHERE s.id = $1 AND s.deleted_at IS NULL
+       GROUP BY s.id, u.username`,
 			[suggestionId, userId],
 		);
 		const suggestion = suggestionResult.rows[0];

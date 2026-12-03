@@ -81,6 +81,9 @@ describe("group suggestions API", () => {
 		expect(queryMock.mock.calls[1][0]).toContain(
 			"ORDER BY s.created_at DESC, s.id DESC",
 		);
+		expect(queryMock.mock.calls[1][0].indexOf("WHERE s.group_id = $1")).toBeLessThan(
+			queryMock.mock.calls[1][0].indexOf("GROUP BY s.id, u.username"),
+		);
 		expect(queryMock.mock.calls[1][0]).not.toContain("LIMIT");
 		expect(axiosGetMock).toHaveBeenCalledWith(
 			"https://api.themoviedb.org/3/movie/123",
@@ -270,6 +273,9 @@ describe("group suggestions API", () => {
 
 		await getSuggestion(req, res, next);
 
+		expect(queryMock.mock.calls[1][0].indexOf("WHERE s.id = $1")).toBeLessThan(
+			queryMock.mock.calls[1][0].indexOf("GROUP BY s.id, u.username"),
+		);
 		expect(queryMock.mock.calls[2][0]).toContain(
 			"ORDER BY sr.created_at ASC, sr.id ASC",
 		);

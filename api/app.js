@@ -13,7 +13,7 @@ import historyRouter from "./routes/historyRouter.js";
 import reviewRouter from "./routes/reviewRouter.js";
 import commentRouter from "./routes/commentRouter.js";
 import profileRouter from "./routes/profileRouter.js";
-import suggestionRouter from './routes/suggestionRouter.js'
+import suggestionRouter from "./routes/suggestionRouter.js";
 const app = express();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -43,7 +43,6 @@ app.use((req, res, next) => {
 	if (!["POST", "PUT", "PATCH", "DELETE"].includes(req.method)) return next();
 
 	const origin = req.get("origin");
-	console.log("Origin:", origin);
 
 	// Tarkista, että origin on oikea.
 	if (origin && !allowedOrigins.includes(origin))
