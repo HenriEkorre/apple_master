@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "mailtrap": "^6.2.1",
+    "nodemailer": "^10.6.2"
+  }
+}

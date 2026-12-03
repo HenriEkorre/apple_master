@@ -406,16 +406,49 @@ export const getGroupById = async (req, res, next) => {
   }
 }
 
-// Hae kaikki ryhmät selaamista varten
+// Hae ryhmät selaamista varten (sivutettu ja hakusanalla)
+// GET /api/groups/browse?q=hakusana&page=1&limit=12
 export const getAllGroups = async (req, res, next) => {
   try {
-    const result = await pool.query(
-      `SELECT g.*, 
-        (SELECT COUNT(*) FROM group_members gm WHERE gm.group_id = g.id AND gm.status = 'active') AS member_count
-       FROM groups g 
-       ORDER BY g.created_at DESC`,
+    const q =
+      typeof req.query.q === 'string' ? req.query.q.trim().slice(0, 100) : ''
+
+    // Sivunumero (vähintään 1) ja sivun koko (1–50, oletus 12)
+    const page = Math.min(Math.max(parseInt(req.query.page, 10) || 1, 1), 10000)
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 12, 1), 50)
+    const offset = (page - 1) * limit
+
+    // jotta esim. "%" tai "_" haetaan kirjaimellisesti
+    const pattern = `%${q.replace(/[\\%_]/g, '\\$&')}%`
+
+    // Yhteensä-määrä (tarvitaan "Näytä lisää" -napin näyttämiseen)
+    const countResult = await pool.query(
+      `SELECT COUNT(*)::int AS total
+       FROM groups g
+       WHERE ($1 = '' OR g.name ILIKE $2 OR g.description ILIKE $2)`,
+      [q, pattern]
     )
-    res.status(200).json(result.rows)
+    const total = countResult.rows[0].total
+
+    // Järjestyksen pitää olla yksiselitteinen (id mukana), jotta sivut eivät mene päällekkäin
+    const result = await pool.query(
+      `SELECT g.*,
+        (SELECT COUNT(*) FROM group_members gm
+         WHERE gm.group_id = g.id AND gm.status = 'active')::int AS member_count
+       FROM groups g
+       WHERE ($1 = '' OR g.name ILIKE $2 OR g.description ILIKE $2)
+       ORDER BY g.created_at DESC, g.id DESC
+       LIMIT $3 OFFSET $4`,
+      [q, pattern, limit, offset]
+    )
+
+    res.status(200).json({
+      groups: result.rows,
+      total,
+      page,
+      limit,
+      hasMore: offset + result.rows.length < total,
+    })
   } catch (error) {
     next(error)
   }
