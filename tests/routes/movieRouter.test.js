@@ -1,11 +1,11 @@
 import express from 'express'
 import request from 'supertest'
-import axios from '../../api/node_modules/axios/index.js'
+import axios from 'axios'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { pool } from '../../api/models/db.js'
 import movieRouter from '../../api/routes/movieRouter.js'
 
-vi.mock('../../api/node_modules/axios/index.js')
+vi.mock('axios')
 vi.mock('../../api/models/db.js', () => ({
   pool: {
     query: vi.fn(),
