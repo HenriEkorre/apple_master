@@ -317,7 +317,7 @@ export default function ListDetail() {
   return (
     <div className="max-w-5xl mx-auto p-4 md:p-6 text-gray-900 dark:text-white">
       <Link
-      to="/lists"
+      to={-1}
       className="text-sm bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-indigo-600 dark:text-indigo-400 font-semibold transition mb-6 inline-flex items-center gap-2"
     >
       ← Takaisin
