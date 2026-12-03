@@ -26,7 +26,7 @@ export default function MovieCard({ movie }) {
     typeof movie.friends_average === 'number'
   const friendsRating = hasFriendReviews
     ? movie.friends_average.toFixed(1)
-    : 'Ei arvioita'
+    : '-'
 
   return (
   // Koko kortti toimii linkkinä reitille /movie/:id
