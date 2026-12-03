@@ -14,6 +14,22 @@ vi.mock('../../api/models/db.js', () => ({
   },
 }))
 
+const defaultAvailability = {
+  streaming: {
+    available: false,
+    link: null,
+    providers: {
+      flatrate: [],
+      rent: [],
+      buy: [],
+    },
+  },
+  theatres: {
+    in_theaters: false,
+    region: 'FI',
+  },
+}
+
 const createResponse = () => ({
   status: vi.fn().mockReturnThis(),
   json: vi.fn(),
@@ -52,6 +68,7 @@ describe('movieController unit tests', () => {
         global_review_count: 2,
         friends_average: 4,
         friends_review_count: 1,
+        ...defaultAvailability,
       },
     ])
     expect(pool.query).toHaveBeenCalledWith(
@@ -81,6 +98,7 @@ describe('movieController unit tests', () => {
         global_review_count: 0,
         friends_average: null,
         friends_review_count: 0,
+        ...defaultAvailability,
       },
     ])
   })
@@ -130,7 +148,11 @@ describe('movieController unit tests', () => {
     await getMovieDetails({ params: { id: '550' } }, response, vi.fn())
 
     expect(response.status).toHaveBeenCalledWith(200)
-    expect(response.json).toHaveBeenCalledWith({ ...movie, trailer: null })
+    expect(response.json).toHaveBeenCalledWith({
+      ...movie,
+      ...defaultAvailability,
+      trailer: null,
+    })
     expect(axios.get).toHaveBeenCalledWith(
       'https://api.themoviedb.org/3/movie/550',
       {

@@ -1,11 +1,11 @@
 import express from 'express'
 import request from 'supertest'
-import axios from 'axios'
+import axios from '../../api/node_modules/axios/index.js'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { pool } from '../../api/models/db.js'
-import movieRouter from '../../../api/routes/movieRouter.js'
+import movieRouter from '../../api/routes/movieRouter.js'
 
-vi.mock('axios')
+vi.mock('../../api/node_modules/axios/index.js')
 vi.mock('../../api/models/db.js', () => ({
   pool: {
     query: vi.fn(),
@@ -19,10 +19,22 @@ describe('movieRouter', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     pool.query.mockResolvedValue({ rows: [] })
+    axios.get.mockResolvedValue({ data: { results: [] } })
   })
 
   test('routes popular movies to the popular controller', async () => {
-    axios.get.mockResolvedValueOnce({ data: { results: [{ id: 1 }] } })
+    axios.get.mockImplementation((url) => {
+      if (url.includes('/movie/popular')) {
+        return Promise.resolve({ data: { results: [{ id: 1 }] } })
+      }
+      if (url.includes('/watch/providers')) {
+        return Promise.resolve({ data: { results: {} } })
+      }
+      if (url.includes('/movie/now_playing')) {
+        return Promise.resolve({ data: { results: [] } })
+      }
+      return Promise.resolve({ data: { results: [] } })
+    })
 
     const response = await request(app).get('/api/movies/popular')
 
@@ -34,6 +46,15 @@ describe('movieRouter', () => {
         global_review_count: 0,
         friends_average: null,
         friends_review_count: 0,
+        streaming: {
+          available: false,
+          link: null,
+          providers: { flatrate: [], rent: [], buy: [] },
+        },
+        theatres: {
+          in_theaters: false,
+          region: 'FI',
+        },
       },
     ])
     expect(axios.get).toHaveBeenCalledWith(
@@ -62,12 +83,38 @@ describe('movieRouter', () => {
   })
 
   test('routes movie IDs to the details controller', async () => {
-    axios.get.mockResolvedValueOnce({ data: { id: 550, title: 'Fight Club' } })
-    axios.get.mockResolvedValueOnce({ data: { results: [] } })
+    axios.get.mockImplementation((url) => {
+      if (url.includes('/movie/550/videos')) {
+        return Promise.resolve({ data: { results: [] } })
+      }
+      if (url.includes('/movie/550/watch/providers')) {
+        return Promise.resolve({ data: { results: {} } })
+      }
+      if (url.includes('/movie/now_playing')) {
+        return Promise.resolve({ data: { results: [] } })
+      }
+      if (url.includes('/movie/550')) {
+        return Promise.resolve({ data: { id: 550, title: 'Fight Club' } })
+      }
+      return Promise.resolve({ data: { results: [] } })
+    })
 
     const response = await request(app).get('/api/movies/550')
 
     expect(response.status).toBe(200)
-    expect(response.body).toEqual({ id: 550, title: 'Fight Club', trailer: null })
+    expect(response.body).toEqual({
+      id: 550,
+      title: 'Fight Club',
+      trailer: null,
+      streaming: {
+        available: false,
+        link: null,
+        providers: { flatrate: [], rent: [], buy: [] },
+      },
+      theatres: {
+        in_theaters: false,
+        region: 'FI',
+      },
+    })
   })
 })
