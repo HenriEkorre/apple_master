@@ -28,6 +28,7 @@ export default function ListDetail() {
   const [isSharingModalOpen, setIsSharingModalOpen] = useState(false)
 
   // Elokuvan poisto listalta
+  const [movieToRemove, setMovieToRemove] = useState(null)
   const [removingId, setRemovingId] = useState(null)
   const [actionError, setActionError] = useState(null)
 
@@ -51,6 +52,7 @@ export default function ListDetail() {
         setIsRenaming(false)
         setIsDeleteModalOpen(false)
         setIsSharingModalOpen(false)
+        setMovieToRemove(null)
         const response = await axios.get(`/api/lists/${id}`, {
           withCredentials: true,
         })
@@ -109,19 +111,24 @@ export default function ListDetail() {
     }
   }, [query])
 
-  // Poistovahvistuksen sulkeminen Escape-näppäimellä (ei kesken poiston)
+  // Poistovahvistusten sulkeminen Escape-näppäimellä (ei kesken poiston)
   useEffect(() => {
-    if (!isDeleteModalOpen) return
+    if (!isDeleteModalOpen && !movieToRemove) return
 
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && !deleting) {
+      if (e.key !== 'Escape') return
+
+      if (isDeleteModalOpen && !deleting) {
         setIsDeleteModalOpen(false)
         setDeleteError(null)
+      } else if (movieToRemove && !removingId) {
+        setMovieToRemove(null)
+        setActionError(null)
       }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isDeleteModalOpen, deleting])
+  }, [isDeleteModalOpen, deleting, movieToRemove, removingId])
 
   // --- Nimen vaihto ---
 
@@ -199,9 +206,10 @@ export default function ListDetail() {
     try {
       setDeleting(true)
       setDeleteError(null)
-      const deleteUrl = list.owner_type === 'group'
-        ? `/api/lists/groups/lists/${id}`
-        : `/api/lists/${id}`
+      const deleteUrl =
+        list.owner_type === 'group'
+          ? `/api/lists/groups/lists/${id}`
+          : `/api/lists/${id}`
       await axios.delete(deleteUrl, {
         withCredentials: true,
       })
@@ -242,9 +250,20 @@ export default function ListDetail() {
   }
 
   // Poista elokuva listalta
-  const handleRemoveMovie = async (movie) => {
-    const name = movie.title || 'tämä elokuva'
-    if (!window.confirm(`Poistetaanko "${name}" listalta?`)) return
+  const openRemoveMovieModal = (movie) => {
+    setActionError(null)
+    setMovieToRemove(movie)
+  }
+
+  const closeRemoveMovieModal = () => {
+    if (removingId) return
+    setMovieToRemove(null)
+    setActionError(null)
+  }
+
+  const confirmRemoveMovie = async () => {
+    if (!movieToRemove) return
+    const movie = movieToRemove
 
     try {
       setRemovingId(movie.id)
@@ -261,6 +280,7 @@ export default function ListDetail() {
         ...prev,
         movies: prev.movies.filter((m) => m.id !== movie.id),
       }))
+      setMovieToRemove(null)
     } catch (err) {
       console.error('Virhe elokuvan poistossa:', err)
       setActionError(err.response?.data?.message || 'Elokuvan poisto epäonnistui')
@@ -499,7 +519,7 @@ export default function ListDetail() {
         </div>
       )}
 
-      {actionError && (
+      {actionError && !movieToRemove && (
         <div className="mb-4 p-3 bg-red-500/20 border border-red-500/50 text-red-700 dark:text-red-300 text-xs rounded-xl">
           {actionError}
         </div>
@@ -525,18 +545,73 @@ export default function ListDetail() {
               {list.can_manage && (
                 <button
                   type="button"
-                  onClick={() => handleRemoveMovie(movie)}
+                  onClick={() => openRemoveMovieModal(movie)}
                   disabled={removingId === movie.id}
                   aria-label={`Poista ${movie.title || 'elokuva'} listalta`}
                   className="absolute top-2 right-2 z-10 px-2 py-1 rounded-lg text-xs font-semibold bg-black/70 hover:bg-red-600 text-white transition cursor-pointer disabled:opacity-50"
                 >
-                  {removingId === movie.id
-                    ? '...'
-                    : <><CloseIcon className="inline size-3.5 mr-1" /> Poista</>}
+                  {removingId === movie.id ? (
+                    '...'
+                  ) : (
+                    <>
+                      <CloseIcon className="inline size-3.5 mr-1" /> Poista
+                    </>
+                  )}
                 </button>
               )}
             </div>
           ))}
+        </div>
+      )}
+
+      {/* Elokuvan poiston vahvistus */}
+      {movieToRemove && (
+        <div
+          className="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget && !removingId) closeRemoveMovieModal()
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="remove-movie-title"
+            className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 w-full max-w-sm shadow-2xl text-gray-900 dark:text-white"
+          >
+            <h2 id="remove-movie-title" className="text-lg font-bold mb-2">
+              Poistetaanko elokuva?
+            </h2>
+            <p className="text-sm text-gray-700 dark:text-gray-300 mb-5">
+              Poistetaanko elokuva{' '}
+              <strong>{movieToRemove.title || 'tämä elokuva'}</strong> listalta{' '}
+              <strong>{list.title}</strong>?
+            </p>
+
+            {actionError && (
+              <div className="mb-4 p-3 bg-red-500/20 border border-red-500/50 text-red-700 dark:text-red-300 text-xs rounded-xl">
+                {actionError}
+              </div>
+            )}
+
+            <div className="flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={closeRemoveMovieModal}
+                disabled={Boolean(removingId)}
+                className="px-4 py-2 rounded-xl text-sm font-semibold bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-900 dark:text-white transition cursor-pointer disabled:opacity-50"
+              >
+                Peruuta
+              </button>
+              <button
+                type="button"
+                onClick={confirmRemoveMovie}
+                disabled={Boolean(removingId)}
+                className="px-4 py-2 rounded-xl text-sm font-semibold bg-red-600 hover:bg-red-700 text-white transition cursor-pointer disabled:opacity-50"
+              >
+                {removingId === movieToRemove.id ? 'Poistetaan...' : 'Poista'}
+              </button>
+            </div>
+          </div>
         </div>
       )}
 
