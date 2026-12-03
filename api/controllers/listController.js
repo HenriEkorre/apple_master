@@ -1129,26 +1129,40 @@ export const getSharedLists = async (req, res, next) => {
   try {
     const userId = req.user.id
 
+    let movieId = null
+    if (req.query.movieId !== undefined) {
+      movieId = parseId(req.query.movieId)
+      if (!movieId) {
+        return res
+          .status(400)
+          .json({ message: 'Virheellinen elokuvan tunnus' })
+      }
+    }
+
     const result = await pool.query(
       `
       SELECT *
       FROM (
-        /*
-         * Ryhmän omistamat listat.
-         *
-         * Lista näkyy käyttäjälle, kun käyttäjä on omistajaryhmän
-         * aktiivinen jäsen.
-         */
         SELECT
           l.*,
           g.name AS group_name,
           NULL::varchar AS owner_name,
           true AS is_group_owned,
+          (gm.role = 'admin') AS can_manage,
           (
             SELECT COUNT(*)
             FROM list_movies lm
             WHERE lm.list_id = l.id
-          )::int AS movie_count
+          )::int AS movie_count,
+          CASE
+            WHEN $2::int IS NULL THEN false
+            ELSE EXISTS (
+              SELECT 1
+              FROM list_movies lm2
+              WHERE lm2.list_id = l.id
+                AND lm2.tmdb_movie_id = $2::int
+            )
+          END AS contains_movie
         FROM lists l
         JOIN groups g
           ON g.id = l.owner_id
@@ -1160,12 +1174,6 @@ export const getSharedLists = async (req, res, next) => {
 
         UNION ALL
 
-        /*
-         * Käyttäjien omistamat shared-listat.
-         *
-         * Lista näkyy käyttäjälle, kun se on jaettu vähintään
-         * yhteen ryhmään, jossa käyttäjä on aktiivinen jäsen.
-         */
         SELECT
           l.*,
           STRING_AGG(
@@ -1175,11 +1183,21 @@ export const getSharedLists = async (req, res, next) => {
           ) AS group_name,
           u.username AS owner_name,
           false AS is_group_owned,
+          false AS can_manage,
           (
             SELECT COUNT(*)
             FROM list_movies lm
             WHERE lm.list_id = l.id
-          )::int AS movie_count
+          )::int AS movie_count,
+          CASE
+            WHEN $2::int IS NULL THEN false
+            ELSE EXISTS (
+              SELECT 1
+              FROM list_movies lm2
+              WHERE lm2.list_id = l.id
+                AND lm2.tmdb_movie_id = $2::int
+            )
+          END AS contains_movie
         FROM lists l
         JOIN users u
           ON u.id = l.owner_id
@@ -1202,7 +1220,7 @@ export const getSharedLists = async (req, res, next) => {
         shared_lists.created_at ASC,
         shared_lists.id ASC
       `,
-      [userId],
+      [userId, movieId],
     )
 
     return res.status(200).json(result.rows)
@@ -1246,3 +1264,5 @@ export const getGroupLists = async (req, res, next) => {
     next(error)
   }
 }
+
+
