@@ -1,12 +1,38 @@
 import { Link } from 'react-router-dom'
 import { StarIcon } from './Icons'
 
-export default function MovieCard({ movie }) {
+export default function MovieCard({ movie, compact = false }) {
   const imageUrl = movie.poster_path?.startsWith('http')
     ? movie.poster_path
     : movie.poster_path
       ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
       : 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=500&q=80'
+
+  if (compact) {
+    return (
+      <Link
+        to={`/movie/${movie.id}`}
+        className="flex h-[60px] w-full items-center gap-2 overflow-hidden rounded-lg border border-gray-200 bg-white transition hover:border-indigo-500 dark:border-gray-700 dark:bg-gray-800"
+      >
+        <img
+          src={imageUrl}
+          alt=""
+          className="h-[60px] w-10 shrink-0 object-cover"
+          loading="lazy"
+        />
+        <span className="min-w-0 px-2">
+          <span className="block line-clamp-2 text-sm font-semibold text-gray-900 dark:text-white">
+            {movie.title || movie.name}
+          </span>
+          {movie.release_date && (
+            <span className="block text-xs text-gray-500 dark:text-gray-400">
+              {movie.release_date.split('-')[0]}
+            </span>
+          )}
+        </span>
+      </Link>
+    )
+  }
 
   const hasGlobalReviews =
     movie.global_review_count > 0 &&

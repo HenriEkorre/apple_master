@@ -14,6 +14,7 @@ Kaveriporukoille ja elokuvaharrastajille elokuvat ovat yhteinen harrastus, mutta
 **Tavoite:** Luoda yhteisöllinen elokuvasovellus pienille kaveriporukoille, jossa keskustelu, toivelistat ja ehdotukset pidetään samassa paikassa. Sovelluksessa ei esitetä itse elokuvia, vaan se toimii suositus- ja koordinointialustana yhteiselle ja yksittäiselle katselulle.
 
 **Onnistumisen mittarit:**
+
 - Käyttäjä voi selailla elokuvia, teatteriesityksiä ja julkisia/linkitettyjä listoja heti ilman rekisteröitymistä/kirjautumista.
 - WhatsApp-viestittelyn korvaaminen selkeällä, ryhmäkohtaisella elokuvalistalla.
 - Ryhmän jäsenet voivat helposti lisätä elokuvaehdotuksia yhteisille listoille.
@@ -24,11 +25,11 @@ Kaveriporukoille ja elokuvaharrastajille elokuvat ovat yhteinen harrastus, mutta
 
 ## 2. Käyttäjät ja roolit
 
-| Rooli | Tarve | Oikeudet |
-|---|---|---|
-| Kirjautumaton kävijä | Selailla elokuvia, teatteriesityksiä ja tarkastella jaettuja listoja | Hakea elokuvia, tarkastella julkisia profiileja, lukemaan julkisia arvosteluja sekä katsoa jaettuja listoja suoralla linkillä. |
-| Rekisteröitynyt käyttäjä | Hallinnoida omia listoja, luoda ja hakea ryhmiä sekä kirjoittaa tiiviitä arvosteluja | Luo ja hallinnoi omia toivelistoja, hakee ryhmiä ja pyytää pääsyä, liittyy ryhmiin, kirjoittaa arvosteluja ja säätää niiden julkisuutta, näkee kavereiden muut ryhmät. Voit myös poistua ryhmästä itse. |
-| Ryhmän ylläpitäjä / perustaja | Hallinnoida ryhmän jäseniä, listoja ja sisältöä | Jäsenen oikeuksien lisäksi hyväksyy uudet jäsenet ryhmään, voi poistaa jäseniä, poistaa epäasiallisia arvosteluja, muokata ryhmän toivelistoja ja myöntää ylläpitäjäoikeuksia muille. |
+| Rooli                         | Tarve                                                                                | Oikeudet                                                                                                                                                                                                |
+| ----------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kirjautumaton kävijä          | Selailla elokuvia, teatteriesityksiä ja tarkastella jaettuja listoja                 | Hakea elokuvia, tarkastella julkisia profiileja, lukemaan julkisia arvosteluja sekä katsoa jaettuja listoja suoralla linkillä.                                                                          |
+| Rekisteröitynyt käyttäjä      | Hallinnoida omia listoja, luoda ja hakea ryhmiä sekä kirjoittaa tiiviitä arvosteluja | Luo ja hallinnoi omia toivelistoja, hakee ryhmiä ja pyytää pääsyä, liittyy ryhmiin, kirjoittaa arvosteluja ja säätää niiden julkisuutta, näkee kavereiden muut ryhmät. Voit myös poistua ryhmästä itse. |
+| Ryhmän ylläpitäjä / perustaja | Hallinnoida ryhmän jäseniä, listoja ja sisältöä                                      | Jäsenen oikeuksien lisäksi hyväksyy uudet jäsenet ryhmään, voi poistaa jäseniä, poistaa epäasiallisia arvosteluja, muokata ryhmän toivelistoja ja myöntää ylläpitäjäoikeuksia muille.                   |
 
 ---
 
@@ -69,6 +70,13 @@ graph TD
         ParticipateGroup[Tarkastele ryhmälle jaettuja listoja]
         ReviewMovie[Anna tähtiä ja arvostelu]
         ManageOwnMembership[Poistu ryhmästä]
+        ViewSuggestions[Tarkastele ryhmän leffaehdotuksia]
+        ViewSuggestionThread[Tarkastele ehdotuksen keskustelua]
+        CreateSuggestion[Luo leffaehdotus]
+        EditOwnSuggestion[Muokkaa omaa ehdotusta]
+        DeleteSuggestion[Poista ehdotus tai vastaus]
+        ReplyToSuggestion[Vastaa ehdotukseen ja muokkaa vastausta]
+        ManageInterest[SMerkitse tai poista kiinnostus]
 
         AdminActions[Kutsu ihmisiä ryhmään tai poista ryhmästä]
         AdminContent[Muokkaa ryhmän listoja]
@@ -95,11 +103,20 @@ graph TD
     User --> ParticipateGroup
     User --> ReviewMovie
     User --> ManageOwnMembership
+    Visitor --> ViewSuggestions
+    Visitor --> ViewSuggestionThread
+    User --> ViewSuggestions
+    User --> ViewSuggestionThread
+    User --> CreateSuggestion
+    User --> EditOwnSuggestion
+    User --> DeleteSuggestion
+    User --> ReplyToSuggestion
+    User --> ManageInterest
     Admin --> AdminActions
     Admin --> AdminContent
     Admin --> AdminRights
+    Admin --> DeleteSuggestion
 ```
----
 
 ## 5. Toiminnalliset vaatimukset
 
@@ -134,14 +151,14 @@ graph TD
 
 ## 6. Ei-toiminnalliset vaatimukset
 
-| ID | Vaatimus | Todentaminen |
-|---|---|---|
-| NFR-01 | Asiallinen ja selkeä ulkoasu, joka toimii viiveettömästi ja saumattomasti myös mobiililaitteilla. | Käyttöliittymätestaus eri päätelaitteilla |
-| NFR-02 | Visuaalisuus: Korkealaatuiset julisteet ja selkeä asiallinen ilme ilman turhaa tilanvientiä. | Visuaalinen katselmus |
-| NFR-03 | Tietoturva & Yksityisyys: Käyttäjän oikeaa nimeä tai sähköpostia ei paljasteta julkisesti. Tukee vahvaa tunnistautumista (2FA). | Tietoturvakatselmus & testaus |
-| NFR-04 | TMDB API -integraatio ja suorituskyky: Hakutulokset latautuvat nopeasti ilman viivettä. | Suorituskykytesti |
-| NFR-05 | Tietokantamalli & Yhteisöllisyys: Rakennettu pienille ryhmille skaalautuvaksi (käyttäjät, ryhmät, listat, arvostelut). | Arkkitehtuurikatselmus |
-| NFR-06 | Käyttöehdot ja GDPR -selitteet | Tietosuoja |
+| ID     | Vaatimus                                                                                                                        | Todentaminen                              |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| NFR-01 | Asiallinen ja selkeä ulkoasu, joka toimii viiveettömästi ja saumattomasti myös mobiililaitteilla.                               | Käyttöliittymätestaus eri päätelaitteilla |
+| NFR-02 | Visuaalisuus: Korkealaatuiset julisteet ja selkeä asiallinen ilme ilman turhaa tilanvientiä.                                    | Visuaalinen katselmus                     |
+| NFR-03 | Tietoturva & Yksityisyys: Käyttäjän oikeaa nimeä tai sähköpostia ei paljasteta julkisesti. Tukee vahvaa tunnistautumista (2FA). | Tietoturvakatselmus & testaus             |
+| NFR-04 | TMDB API -integraatio ja suorituskyky: Hakutulokset latautuvat nopeasti ilman viivettä.                                         | Suorituskykytesti                         |
+| NFR-05 | Tietokantamalli & Yhteisöllisyys: Rakennettu pienille ryhmille skaalautuvaksi (käyttäjät, ryhmät, listat, arvostelut).          | Arkkitehtuurikatselmus                    |
+| NFR-06 | Käyttöehdot ja GDPR -selitteet                                                                                                  | Tietosuoja                                |
 
 ---
 
@@ -153,12 +170,16 @@ Sovellus tallentaa ja käsittelee vähintään seuraavat pääentiteetit:
 - **Ryhmä (Groups):** Tunniste, nimi, kuvaus, tyyppi (julkinen/suljettu-hyväksyttävä), luoja, ylläpitäjät, jäsenmäärä ja jäsenet.
 - **Lista (Lists):** Tunniste, nimi, omistaja (käyttäjä tai ryhmä), julkisuusasetus (linkillä jaettava), sisältämät elokuvat (TMDB ID:t).
 - **Arvostelu & Kommentti (Reviews):** Tunniste, elokuvan TMDB ID, kirjoittaja (nimimerkki), arvosana (1–5 tähteä), tiivis kommentti, julkisuusasetus (Vain minä / Ryhmä / Julkinen), luontiaika.
+- **Leffaehdotus (Suggestions):** Tunniste, ryhmä, ehdotuksen tekijä, TMDB-elokuvan tunniste, Markdown-kuvaus, luonti- ja muokkausaika sekä pehmeän poiston tiedot.
+- **Ehdotusvastaus (Suggestion replies):** Tunniste, ehdotus, vastauksen tekijä, Markdown-sisältö, luonti- ja muokkausaika sekä pehmeän poiston tiedot.
+- **Kiinnostusmerkintä (Suggestion interests):** Ehdotuksen ja käyttäjän muodostama yhdistelmäavain sekä merkinnän luontiaika. Yhdistelmäavain estää saman käyttäjän päällekkäiset merkinnät.
 
 ---
 
 ## 8. Projektin rajaus
 
 **Ensimmäiseen julkaisuun (MVP) sisältyvät:**
+
 - TMDB API -haku monipuolisilla suodattimilla (esim. vuosikymmen, näyttelijät).
 - Selaus, teatteritiedot ja jaettujen linkkien katselu ilman kirjautumista.
 - Henkilökohtaiset toivelistat ja ryhmäkohtaiset yhteiset listat.
@@ -168,9 +189,9 @@ Sovellus tallentaa ja käsittelee vähintään seuraavat pääentiteetit:
 - Käyttäjätunnusten hallinta: kirjautuminen ja salasanan palautus sähköpostilinkin kautta.
 
 **Jatkokehitys (MVP:n jälkeen):**
+
 - Monikielisyys (ruotsi, englanti).
 - Suositusalgoritmit ja tilastot.
 - Kaupallistaminen ja teatteriyhteistyö.
 
 ---
-

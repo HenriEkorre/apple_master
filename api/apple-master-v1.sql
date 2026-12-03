@@ -98,6 +98,47 @@ CREATE TABLE reviews (
     CONSTRAINT uk_user_movie_review UNIQUE (user_id, tmdb_movie_id)
 );
 
+CREATE TABLE suggestions (
+    id SERIAL PRIMARY KEY,
+    group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+    author_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    tmdb_movie_id INTEGER NOT NULL,
+    description_md TEXT NOT NULL CHECK (char_length(description_md) <= 5000),
+    created_at TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMPTZ(3),
+    deleted_by INTEGER REFERENCES users(id) ON DELETE SET NULL
+);
+
+CREATE INDEX idx_suggestions_group_created
+    ON suggestions (group_id, created_at DESC, id DESC)
+    WHERE deleted_at IS NULL;
+
+CREATE TABLE suggestion_replies (
+    id SERIAL PRIMARY KEY,
+    suggestion_id INTEGER NOT NULL REFERENCES suggestions(id) ON DELETE CASCADE,
+    author_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    body_md TEXT NOT NULL CHECK (
+        char_length(btrim(body_md)) BETWEEN 1 AND 5000
+    ),
+    created_at TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMPTZ(3),
+    deleted_by INTEGER REFERENCES users(id) ON DELETE SET NULL
+);
+
+CREATE INDEX idx_suggestion_replies_suggestion_created
+    ON suggestion_replies (suggestion_id, created_at, id)
+    WHERE deleted_at IS NULL;
+
+CREATE TABLE suggestion_interests (
+    suggestion_id INTEGER NOT NULL REFERENCES suggestions(id) ON DELETE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT pk_suggestion_interests PRIMARY KEY (suggestion_id, user_id)
+);
+
+
 CREATE INDEX idx_password_reset_tokens_user_id ON password_reset_tokens(user_id);
 CREATE INDEX idx_groups_creator_id ON groups(creator_id);
 CREATE INDEX idx_group_members_group_id ON group_members(group_id);
