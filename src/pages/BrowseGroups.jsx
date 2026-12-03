@@ -52,7 +52,7 @@ export default function BrowseGroups() {
         <div className="flex items-center gap-4">
           <button 
             onClick={() => setIsCreateModalOpen(true)}
-            className="bg-indigo-600 hover:bg-indigo-700 text-sm font-semibold px-4 py-2 rounded-lg transition shadow cursor-pointer"
+            className="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition shadow cursor-pointer"
           >
             + Luo ryhmä
           </button>
