@@ -2,57 +2,72 @@ import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import axios from 'axios'
 import { useAuth } from '../AuthProvider'
-import { CheckIcon } from './Icons'
+import { CheckIcon, CloseIcon } from './Icons'
 
-function ListRow({ list, subtitle = null, addingId, justAddedId, onAdd }) {
+function ListRow({
+  list,
+  subtitle = null,
+  busyKey,
+  justAddedKey,
+  onAdd,
+  onRemove,
+}) {
   const rowKey = `${list.owner_type}-${list.id}`
-  const isAdding = addingId === rowKey
-  const isJustAdded = justAddedId === rowKey
-
-  if (list.contains_movie) {
-    return (
-      <li className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm bg-emerald-50/40 dark:bg-emerald-950/20">
-        <div className="min-w-0">
-          <p className="font-medium text-gray-900 dark:text-white truncate">
-            {list.title}
-          </p>
-          {subtitle && (
-            <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
-              {subtitle}
-            </p>
-          )}
-        </div>
-        <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400 shrink-0">
-          {isJustAdded ? 'Lisätty' : 'Listalla'}
-          <CheckIcon />
-        </span>
-      </li>
-    )
-  }
+  const isBusy = busyKey === rowKey
+  const isJustAdded = justAddedKey === rowKey
 
   return (
-    <li>
-      <button
-        type="button"
-        onClick={() => onAdd(list)}
-        disabled={isAdding}
-        className="group w-full flex items-center justify-between gap-3 px-4 py-2.5 text-left text-sm hover:bg-indigo-50/70 dark:hover:bg-gray-700/70 transition cursor-pointer disabled:opacity-50"
-      >
-        <div className="min-w-0">
-          <p className="font-medium text-gray-900 dark:text-white group-hover:text-indigo-700 dark:group-hover:text-indigo-300 truncate transition-colors">
-            {list.title}
+    <li
+      className={`flex items-center justify-between gap-3 px-4 py-2.5 text-sm transition-colors ${
+        list.contains_movie
+          ? 'bg-emerald-50/40 dark:bg-emerald-950/20'
+          : 'hover:bg-gray-50/80 dark:hover:bg-gray-700/40'
+      }`}
+    >
+      <div className="min-w-0">
+        <p className="font-medium text-gray-900 dark:text-white truncate">
+          {list.title}
+        </p>
+        {subtitle && (
+          <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
+            {subtitle}
           </p>
-          {subtitle && (
-            <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
-              {subtitle}
-            </p>
-          )}
-        </div>
+        )}
+      </div>
 
-        <span className="text-xs font-medium text-gray-500 dark:text-gray-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-300 shrink-0 transition-colors">
-          {isAdding ? 'Lisätään...' : `${list.movie_count} elok.`}
-        </span>
-      </button>
+      {list.contains_movie ? (
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+            {isJustAdded ? 'Lisätty' : 'Listalla'}
+            <CheckIcon />
+          </span>
+          <button
+            type="button"
+            onClick={() => onRemove(list)}
+            disabled={isBusy}
+            aria-label={`Poista elokuva listalta ${list.title}`}
+            title="Poista listalta"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-gray-600 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-500/10 transition cursor-pointer disabled:opacity-50"
+          >
+            <CloseIcon className="size-3.5" />
+            <span>{isBusy ? 'Poistetaan...' : 'Poista'}</span>
+          </button>
+        </div>
+      ) : (
+        <div className="flex items-center gap-2.5 shrink-0">
+          <span className="text-xs text-gray-500 dark:text-gray-400">
+            {list.movie_count} elok.
+          </span>
+          <button
+            type="button"
+            onClick={() => onAdd(list)}
+            disabled={isBusy}
+            className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer disabled:opacity-50"
+          >
+            {isBusy ? 'Lisätään...' : '+ Lisää'}
+          </button>
+        </div>
+      )}
     </li>
   )
 }
@@ -65,8 +80,8 @@ export default function AddToListButton({ movieId }) {
   const [filterQuery, setFilterQuery] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
-  const [addingId, setAddingId] = useState(null)
-  const [justAddedId, setJustAddedId] = useState(null)
+  const [busyKey, setBusyKey] = useState(null)
+  const [justAddedKey, setJustAddedKey] = useState(null)
   const containerRef = useRef(null)
 
   // Suljetaan valikko ja tyhjennetään tila, kun elokuva vaihtuu
@@ -75,7 +90,7 @@ export default function AddToListButton({ movieId }) {
     setLists([])
     setFilterQuery('')
     setError(null)
-    setJustAddedId(null)
+    setJustAddedKey(null)
   }, [movieId])
 
   // Valikko sulkeutuu ulkopuolista klikatessa ja Escape-näppäimellä
@@ -142,7 +157,7 @@ export default function AddToListButton({ movieId }) {
     }
     setIsOpen(true)
     setFilterQuery('')
-    setJustAddedId(null)
+    setJustAddedKey(null)
     fetchLists()
   }
 
@@ -151,7 +166,7 @@ export default function AddToListButton({ movieId }) {
     const rowKey = `${list.owner_type}-${list.id}`
 
     try {
-      setAddingId(rowKey)
+      setBusyKey(rowKey)
       setError(null)
 
       const addUrl =
@@ -176,7 +191,7 @@ export default function AddToListButton({ movieId }) {
             : item,
         ),
       )
-      setJustAddedId(rowKey)
+      setJustAddedKey(rowKey)
       window.dispatchEvent(new Event('lists-changed'))
     } catch (err) {
       console.error('Virhe elokuvan lisäyksessä listalle:', err)
@@ -192,7 +207,47 @@ export default function AddToListButton({ movieId }) {
       }
       setError(err.response?.data?.message || 'Elokuvan lisäys epäonnistui')
     } finally {
-      setAddingId(null)
+      setBusyKey(null)
+    }
+  }
+
+  // Poista elokuva valitulta omalta tai ryhmän listalta
+  const handleRemove = async (list) => {
+    const rowKey = `${list.owner_type}-${list.id}`
+
+    try {
+      setBusyKey(rowKey)
+      setError(null)
+
+      const removeUrl =
+        list.owner_type === 'group'
+          ? `/api/lists/groups/lists/${list.id}/movies/${movieId}`
+          : `/api/lists/${list.id}/movies/${movieId}`
+
+      await axios.delete(removeUrl, {
+        withCredentials: true,
+      })
+
+      setLists((prev) =>
+        prev.map((item) =>
+          item.owner_type === list.owner_type && item.id === list.id
+            ? {
+                ...item,
+                contains_movie: false,
+                movie_count: Math.max(0, item.movie_count - 1),
+              }
+            : item,
+        ),
+      )
+      if (justAddedKey === rowKey) {
+        setJustAddedKey(null)
+      }
+      window.dispatchEvent(new Event('lists-changed'))
+    } catch (err) {
+      console.error('Virhe elokuvan poistossa listalta:', err)
+      setError(err.response?.data?.message || 'Elokuvan poisto epäonnistui')
+    } finally {
+      setBusyKey(null)
     }
   }
 
@@ -238,10 +293,9 @@ export default function AddToListButton({ movieId }) {
 
       {isOpen && (
         <div className="absolute left-0 mt-2 w-80 max-w-[calc(100vw-2rem)] z-20 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-2xl overflow-hidden text-gray-900 dark:text-white">
-          {/* Yläpalkki ja nopea suodatus, jos listoja on yli 5 */}
           <div className="px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-b border-gray-200 dark:border-gray-700">
             <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-              Valitse lista
+              Hallitse listoilla
             </p>
             {lists.length > 5 && (
               <input
@@ -291,9 +345,10 @@ export default function AddToListButton({ movieId }) {
                       <ListRow
                         key={`user-${list.id}`}
                         list={list}
-                        addingId={addingId}
-                        justAddedId={justAddedId}
+                        busyKey={busyKey}
+                        justAddedKey={justAddedKey}
                         onAdd={handleAdd}
+                        onRemove={handleRemove}
                       />
                     ))}
                   </ul>
@@ -313,9 +368,10 @@ export default function AddToListButton({ movieId }) {
                         subtitle={
                           list.group_name ? `Ryhmä: ${list.group_name}` : null
                         }
-                        addingId={addingId}
-                        justAddedId={justAddedId}
+                        busyKey={busyKey}
+                        justAddedKey={justAddedKey}
                         onAdd={handleAdd}
+                        onRemove={handleRemove}
                       />
                     ))}
                   </ul>

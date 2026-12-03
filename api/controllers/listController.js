@@ -1130,7 +1130,7 @@ export const getSharedLists = async (req, res, next) => {
     const userId = req.user.id
 
     let movieId = null
-    if (req.query.movieId !== undefined) {
+    if (req.query?.movieId !== undefined) {
       movieId = parseId(req.query.movieId)
       if (!movieId) {
         return res
@@ -1139,8 +1139,7 @@ export const getSharedLists = async (req, res, next) => {
       }
     }
 
-    const result = await pool.query(
-      `
+    const queryText = `
       SELECT *
       FROM (
         SELECT
@@ -1153,16 +1152,18 @@ export const getSharedLists = async (req, res, next) => {
             SELECT COUNT(*)
             FROM list_movies lm
             WHERE lm.list_id = l.id
-          )::int AS movie_count,
-          CASE
-            WHEN $2::int IS NULL THEN false
-            ELSE EXISTS (
-              SELECT 1
-              FROM list_movies lm2
-              WHERE lm2.list_id = l.id
-                AND lm2.tmdb_movie_id = $2::int
-            )
-          END AS contains_movie
+          )::int AS movie_count
+          ${
+            movieId !== null
+              ? `,
+          EXISTS (
+            SELECT 1
+            FROM list_movies lm2
+            WHERE lm2.list_id = l.id
+              AND lm2.tmdb_movie_id = $2::int
+          ) AS contains_movie`
+              : ''
+          }
         FROM lists l
         JOIN groups g
           ON g.id = l.owner_id
@@ -1188,16 +1189,18 @@ export const getSharedLists = async (req, res, next) => {
             SELECT COUNT(*)
             FROM list_movies lm
             WHERE lm.list_id = l.id
-          )::int AS movie_count,
-          CASE
-            WHEN $2::int IS NULL THEN false
-            ELSE EXISTS (
-              SELECT 1
-              FROM list_movies lm2
-              WHERE lm2.list_id = l.id
-                AND lm2.tmdb_movie_id = $2::int
-            )
-          END AS contains_movie
+          )::int AS movie_count
+          ${
+            movieId !== null
+              ? `,
+          EXISTS (
+            SELECT 1
+            FROM list_movies lm2
+            WHERE lm2.list_id = l.id
+              AND lm2.tmdb_movie_id = $2::int
+          ) AS contains_movie`
+              : ''
+          }
         FROM lists l
         JOIN users u
           ON u.id = l.owner_id
@@ -1219,9 +1222,10 @@ export const getSharedLists = async (req, res, next) => {
       ORDER BY
         shared_lists.created_at ASC,
         shared_lists.id ASC
-      `,
-      [userId, movieId],
-    )
+    `
+
+    const params = movieId !== null ? [userId, movieId] : [userId]
+    const result = await pool.query(queryText, params)
 
     return res.status(200).json(result.rows)
   } catch (error) {
