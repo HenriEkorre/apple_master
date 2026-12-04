@@ -60,6 +60,7 @@ export default function Recommendations() {
         poster_path: movie.posterPath,
         release_date: movie.releaseDate,
         vote_average: movie.voteAverage,
+        streaming: movie.streaming ?? null,
       }))
 
       setRecommendations(movies)
