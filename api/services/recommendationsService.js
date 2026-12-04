@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { pool } from '../models/db.js'
+import { buildAvailabilityFields } from './availabilityService.js'
 
 const DEFAULT_LIMIT = 10
 const MAX_LIMIT = 50
@@ -222,21 +223,58 @@ export const getRecommendationsForUser = async (userId, limit) => {
     addSeed(seeds, row.tmdb_movie_id, rating >= 4.5 ? 3 : 2)
   }
 
-  const weightedSeeds = [...seeds.entries()]
+const weightedSeeds = [...seeds.entries()]
     .sort((a, b) => b[1] - a[1] || a[0] - b[0])
     .slice(0, MAX_COMBINED_SEEDS)
 
-  if (weightedSeeds.length === 0) {
-    const popular = await tmdbFetch('/movie/popular', {
-      language: 'fi-FI',
-      page: '1',
-    })
-    return buildRecommendations(
-      [{ payload: popular, weight: 1 }],
-      excludedIds,
-      limit,
-    )
+  const baseRecommendations =
+    weightedSeeds.length === 0
+      ? buildRecommendations(
+          [
+            {
+              payload: await tmdbFetch('/movie/popular', {
+                language: 'fi-FI',
+                page: '1',
+              }),
+              weight: 1,
+            },
+          ],
+          excludedIds,
+          limit,
+        )
+      : buildRecommendations(
+          await Promise.all(
+            weightedSeeds.map(async ([tmdbId, weight]) => ({
+              payload: await tmdbFetch(`/movie/${tmdbId}/recommendations`, {
+                language: 'fi-FI',
+                page: '1',
+              }),
+              weight,
+            })),
+          ),
+          excludedIds,
+          limit,
+        )
+
+  const apiKey = process.env.TMDB_API_KEY
+  if (!apiKey) {
+    return baseRecommendations
   }
+
+  return Promise.all(
+    baseRecommendations.map(async (item) => {
+      const { streaming } = await buildAvailabilityFields(
+        apiKey,
+        item.tmdbId,
+        new Set(),
+      )
+
+      return {
+        ...item,
+        streaming,
+      }
+    }),
+  )
 
   const weightedPayloads = await Promise.all(
     weightedSeeds.map(async ([tmdbId, weight]) => ({
