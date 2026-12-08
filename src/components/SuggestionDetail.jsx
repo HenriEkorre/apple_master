@@ -199,7 +199,7 @@ export default function SuggestionDetail({
 							<span className="font-medium text-indigo-600 dark:text-indigo-400">
 								{Number(suggestion?.author_id) === Number(userId)
 									? "Sinä"
-									: "k"}
+									: suggestion.username}
 							</span>
 							{formatTimestamp(suggestion?.created_at) && (
 								<>
@@ -266,7 +266,7 @@ export default function SuggestionDetail({
 										return (
 											<li key={item.id}>
 												<ChatBubble
-													author={isCurrentUser ? "Sinä" : suggestion.username}
+													author={isCurrentUser ? "Sinä" : item.username}
 													createdAt={item.created_at}
 												>
 													{item.body_md}
