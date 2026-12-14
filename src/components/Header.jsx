@@ -299,7 +299,7 @@ export default function Header({ onOpenAuth }) {
             onClick={handleLogout}
             aria-label="Kirjaudu ulos"
             title="Kirjaudu ulos"
-            className="shrink-0 rounded-lg bg-[#F3EEEB] p-2 text-[#F5F1EE] hover:bg-[#5F565A] transition cursor-pointer md:px-3 md:py-2 md:text-sm"
+            className="shrink-0 rounded-lg bg-[#D62839] p-2 text-[#F5F1EE] transition hover:bg-[#C41F31] active:bg-[#A81A2A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D62839] cursor-pointer md:px-3 md:py-2 md:text-sm"
           >
             {/* Mobiili: vain kuvake */}
             <svg
