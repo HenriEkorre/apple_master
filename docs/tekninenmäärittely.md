@@ -169,18 +169,17 @@ erDiagram
 
 ### Ryhmäehdotusten taulut
 
-| Taulu | Kentät | Rajoitteet ja toiminta |
-|---|---|---|
-| `suggestions` | `id`, `group_id`, `author_id`, `tmdb_movie_id`, `description_md`, `created_at`, `updated_at`, `deleted_at`, `deleted_by` | `id` on pääavain. Ryhmä- ja tekijäviitteet viittaavat `groups`- ja `users`-tauluihin. Kuvaus on enintään 5000 merkkiä. Poisto on pehmeä; `deleted_at` ja `deleted_by` tallentavat poistoajan ja poistajan. Listausta varten on osittainen indeksi `(group_id, created_at DESC, id DESC)` vain poistamattomille ehdotuksille. |
-| `suggestion_replies` | `id`, `suggestion_id`, `author_id`, `body_md`, `created_at`, `updated_at`, `deleted_at`, `deleted_by` | Ehdotus- ja tekijäviitteet viittaavat `suggestions`- ja `users`-tauluihin. Vastauksen tekstin reunavälilyönnit poistettuna pituuden tulee olla 1–5000 merkkiä. Poisto on pehmeä. Vastaukset haetaan indeksillä `(suggestion_id, created_at, id)`, joka kattaa poistamattomat rivit. |
-| `suggestion_interests` | `suggestion_id`, `user_id`, `created_at` | `(suggestion_id, user_id)` on yhdistelmäpääavain ja molemmat kentät ovat viiteavaimia. Yhdistelmäavain takaa enintään yhden kiinnostusmerkinnän käyttäjältä yhtä ehdotusta kohden. Kiinnostuneiden määrä lasketaan kyselyssä eikä sitä tallenneta erillisenä laskurina. |
+| Taulu                  | Kentät                                                                                                                   | Rajoitteet ja toiminta                                                                                                                                                                                                                                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `suggestions`          | `id`, `group_id`, `author_id`, `tmdb_movie_id`, `description_md`, `created_at`, `updated_at`, `deleted_at`, `deleted_by` | `id` on pääavain. Ryhmä- ja tekijäviitteet viittaavat `groups`- ja `users`-tauluihin. Kuvaus on enintään 5000 merkkiä. Poisto on pehmeä; `deleted_at` ja `deleted_by` tallentavat poistoajan ja poistajan. Listausta varten on osittainen indeksi `(group_id, created_at DESC, id DESC)` vain poistamattomille ehdotuksille. |
+| `suggestion_replies`   | `id`, `suggestion_id`, `author_id`, `body_md`, `created_at`, `updated_at`, `deleted_at`, `deleted_by`                    | Ehdotus- ja tekijäviitteet viittaavat `suggestions`- ja `users`-tauluihin. Vastauksen tekstin reunavälilyönnit poistettuna pituuden tulee olla 1–5000 merkkiä. Poisto on pehmeä. Vastaukset haetaan indeksillä `(suggestion_id, created_at, id)`, joka kattaa poistamattomat rivit.                                          |
+| `suggestion_interests` | `suggestion_id`, `user_id`, `created_at`                                                                                 | `(suggestion_id, user_id)` on yhdistelmäpääavain ja molemmat kentät ovat viiteavaimia. Yhdistelmäavain takaa enintään yhden kiinnostusmerkinnän käyttäjältä yhtä ehdotusta kohden. Kiinnostuneiden määrä lasketaan kyselyssä eikä sitä tallenneta erillisenä laskurina.                                                      |
 
 Ehdotukseen liittyvät vastaukset ja kiinnostusmerkinnät poistuvat tietokannasta,
 jos ehdotus poistetaan pysyvästi viiteavaimen `ON DELETE CASCADE` -toiminnon
 seurauksena. Sovelluksen tavallinen poisto on kuitenkin pehmeä, joten sisältö
 suodatetaan tavallisista hauista `deleted_at`-kentän perusteella. TMDB-elokuvan
 tietoja ei kopioida näihin tauluihin, vaan ne haetaan TMDB-rajapinnasta.
-
 
 ### Listan näkyvyyden CHECK-rajoite
 
@@ -216,7 +215,6 @@ Rajoite estää ryhmän omistamaa listaa käyttämästä `shared`-näkyvyysarvoa
 
 `list_groups`-taulua käytetään vain silloin, kun käyttäjän omistama lista jaetaan yhdelle tai useammalle ryhmälle. Ryhmän omistaman listan ryhmä määritetään edelleen `lists.owner_id`-kentässä.
 
-
 ---
 
 ## 4. Käyttöliittymäsuunnittelu Teknisellä Tasolla
@@ -238,8 +236,8 @@ Käyttöliittymä toteutetaan yksisivuisena sovelluksena (Single Page Applicatio
   - Postereita ei ladata omalle palvelimelle, vaan selaimelle muodostetaan kuvaosoitteet TMDB:n CDN-pohjaosoitteen ja kantaan
 
 ### Käyttöliittymäsuunnitelma
-![Kaavio](KäyttöliittymäMalli.drawio.svg)
----
+
+## ![Kaavio](KäyttöliittymäMalli.drawio.svg)
 
 ## 5. Rajapinnat (API:t) ja Integraatiot
 
@@ -319,9 +317,6 @@ Käyttöliittymä toteutetaan yksisivuisena sovelluksena (Single Page Applicatio
 
 ## 8. Suorituskykyvaatimukset ja -ratkaisut
 
-- **Kyselyiden Optimointi & Caching:**
-  - Read-Through Cache -malli suoraan tietokannassa pienentää ulkoisten verkkoviiveiden määrää ja estää TMDB API-kutsurajojen ylittymisen.
-  - Suosituimmat hakuindeksit (kuten `tmdb_id`, `user_id`, `group_id`) mahdollistavat nopeat haut myös tietokannan kasvaessa.
 - **Kuvien Suorituskyky (CDN):**
   - Postereiden ja median lataaminen ulkoistetaan täysin TMDB:n maailmanlaajuiselle CDN-verkolle, mikä pitää oman palvelimen kaistanleveyden minimaalisena.
 - **Konttien Skaalautuvuus:**

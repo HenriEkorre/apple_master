@@ -1,7 +1,7 @@
 # Vaatimusmäärittely: Elokuvasovellus
 
-**Versio:** 1.1
-**Päivämäärä:** 30.11.2026  
+**Versio:** 1.2
+**Päivämäärä:** 14.12.2026  
 **Laatija:** Projektiryhmä 14
 **Tila:** Ei hyväksytty
 
@@ -120,45 +120,42 @@ graph TD
 
 ## 5. Toiminnalliset vaatimukset
 
-| ID | Vaatimus | Prioriteetti |
-|---|---|---|
-| FR-01 | Kirjautumaton käyttäjä voi selailla etusivun mielenkiintoisia elokuvia, teatteriesityksiä ja hakea elokuvia TMDB API:n kautta. | Must |
-| FR-02 | Monipuolinen haku: haku elokuvan nimen, vuosikymmenen, tyylilajin, näyttelijän ja ohjaajan mukaan. | Must |
-| FR-03 | Elokuvien tiedoissa näytetään julisteet ja perustiedot. | Must |
-| FR-04 | Käyttäjä voi kirjautua sisään. Nimimerkki näytetään julkisesti, oikea nimi ja sähköposti pysyvät piilossa. | Must |
-| FR-05 | Käyttäjä voi tilata salasanan palautuslinkin rekisteröityyn sähköpostiosoitteeseensa ja asettaa uuden salasanan. | Must |
-| FR-06 | Käyttäjä voi luoda henkilökohtaisia toivelistoja (esim. "Katso yksin", "Katso ryhmässä"). | Must |
-| FR-07 | Käyttäjä voi perustaa julkisia tai suljettuja ryhmiä. Suljettuihin ryhmiin liittyminen vaatii ylläpitäjän hyväksynnän / kutsun. | Must |
-| FR-08 | Ryhmällä on oma profiilisivu, ryhmän jäsenmäärä näkyy haussa, ja ryhmällä on omat yhteiset elokuvalistat. | Must |
-| FR-09 | Kirjautunut käyttäjä voi antaa elokuvalle tähtiarvion (1–5) ja kirjoittaa tiiviin, lyhyen kommentin elokuvien yhteydessä. Arvosteluissa ei ole tykkäys- painikkeita. | Must |
-| FR-10 | Arvostelujen yhteydessä näytetään tuttujen kavereiden arviot erillään yleisistä keskiarvoista. | Must |
-| FR-11 | Arvostelun kirjoittaja voi päättää näkyvyyden: *Vain minä*, *Ryhmänsisäinen*, tai *Täysin julkinen*. | Must |
-| FR-12 | Ryhmän ylläpitäjä voi hyväksyä/hylätä liittymispyynnöt, poistaa jäseniä, muokata ryhmän listaa sekä poistaa epäasiallisia kommentteja. | Must |
-| FR-13 | Ryhmän perustaja voi jakaa ylläpitäjäoikeuksia muille ryhmän jäsenille. | Must |
-| FR-14 | Käyttäjä voi itse poistua ryhmästä milloin tahansa. | Must |
-| FR-15 | Käyttäjä voi jakaa omat toivelistansa suoralla linkillä, jonka voi avata myös kirjautumaton käyttäjä. | Should |
-| FR-16 | Käyttäjällä on oma profiilisivu, josta näkyy käyttäjän katseluhistoria, omat arvostelut, kommentit ja mihin muihin ryhmiin hän kuuluu. | Should |
-| FR-17 | Tilastot: Sovellus näyttää yhteenvetoja ja tilastoja siitä, mistä ihmiset tykkäävät (suosituimmat elokuvat, näyttelijät jne.). | Should |
-| FR-18 | "Voisit olla kiinnostunut tästä" -suositusmoottori ehdottaa samankaltaisia elokuvia, joita käyttäjä ei ole vielä katsonut. | Should |
-| FR-19 | Kaksivaiheinen todentaminen kirjautuessa, esim. sähköpostikoodi | Should |
-| FR-20 | Keskustelupalsta ryhmän henkilöiden välille | Should |
-| FR-21 | Kielivalinta: Käyttöliittymä aluksi suomeksi, laajennettavissa myös ruotsiksi ja englanniksi. | Could |
-| FR-22 | Kaupallistaminen ja tulevaisuus: maksulliset lisäpalvelut/yhteisöpalvelut, teatteriyhteistyö, affiliate-linkit ja mainokset ilmaisversiossa. | Could |
-| FR-23 | Tieto siitä, missä teatterissa tai striimauspalvelussa ne pyörivät (Suomen teatterit/alustat). | Could |
-
+| ID    | Vaatimus                                                                                                                                                             | Prioriteetti |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| FR-01 | Kirjautumaton käyttäjä voi selailla etusivun mielenkiintoisia elokuvia, teatteriesityksiä ja hakea elokuvia TMDB API:n kautta.                                       | Must         |
+| FR-02 | Monipuolinen haku: haku elokuvan nimen, vuosikymmenen, tyylilajin, näyttelijän ja ohjaajan mukaan.                                                                   | Must         |
+| FR-03 | Elokuvien tiedoissa näytetään julisteet ja perustiedot.                                                                                                              | Must         |
+| FR-04 | Käyttäjä voi kirjautua sisään. Nimimerkki näytetään julkisesti, oikea nimi ja sähköposti pysyvät piilossa.                                                           | Must         |
+| FR-05 | Käyttäjä voi tilata salasanan palautuslinkin rekisteröityyn sähköpostiosoitteeseensa ja asettaa uuden salasanan.                                                     | Must         |
+| FR-06 | Käyttäjä voi luoda henkilökohtaisia toivelistoja (esim. "Katso yksin", "Katso ryhmässä").                                                                            | Must         |
+| FR-07 | Käyttäjä voi perustaa julkisia tai suljettuja ryhmiä. Suljettuihin ryhmiin liittyminen vaatii ylläpitäjän hyväksynnän / kutsun.                                      | Must         |
+| FR-08 | Ryhmällä on oma profiilisivu, ryhmän jäsenmäärä näkyy haussa, ja ryhmällä on omat yhteiset elokuvalistat.                                                            | Must         |
+| FR-09 | Kirjautunut käyttäjä voi antaa elokuvalle tähtiarvion (1–5) ja kirjoittaa tiiviin, lyhyen kommentin elokuvien yhteydessä. Arvosteluissa ei ole tykkäys- painikkeita. | Must         |
+| FR-10 | Arvostelujen yhteydessä näytetään tuttujen kavereiden arviot erillään yleisistä keskiarvoista.                                                                       | Must         |
+| FR-11 | Arvostelun kirjoittaja voi päättää näkyvyyden: _Vain minä_, _Ryhmänsisäinen_, tai _Täysin julkinen_.                                                                 | Must         |
+| FR-12 | Ryhmän ylläpitäjä voi hyväksyä/hylätä liittymispyynnöt, poistaa jäseniä, muokata ryhmän listaa sekä poistaa epäasiallisia kommentteja.                               | Must         |
+| FR-13 | Ryhmän perustaja voi jakaa ylläpitäjäoikeuksia muille ryhmän jäsenille.                                                                                              | Must         |
+| FR-14 | Käyttäjä voi itse poistua ryhmästä milloin tahansa.                                                                                                                  | Must         |
+| FR-15 | Käyttäjä voi jakaa omat toivelistansa suoralla linkillä, jonka voi avata myös kirjautumaton käyttäjä.                                                                | Should       |
+| FR-16 | Käyttäjällä on oma profiilisivu, josta näkyy käyttäjän katseluhistoria, omat arvostelut, kommentit ja mihin muihin ryhmiin hän kuuluu.                               | Should       |
+| FR-17 | Tilastot: Sovellus näyttää yhteenvetoja ja tilastoja siitä, mistä ihmiset tykkäävät (suosituimmat elokuvat, näyttelijät jne.).                                       | Should       |
+| FR-18 | "Voisit olla kiinnostunut tästä" -suositusmoottori ehdottaa samankaltaisia elokuvia, joita käyttäjä ei ole vielä katsonut.                                           | Should       |
+| FR-19 | Kaksivaiheinen todentaminen kirjautuessa, esim. sähköpostikoodi                                                                                                      | Should       |
+| FR-20 | Keskustelupalsta ryhmän henkilöiden välille                                                                                                                          | Should       |
+| FR-21 | Kielivalinta: Käyttöliittymä aluksi suomeksi, laajennettavissa myös ruotsiksi ja englanniksi.                                                                        | Could        |
+| FR-22 | Tieto siitä, missä teatterissa tai striimauspalvelussa ne pyörivät (Suomen teatterit/alustat).                                                                       | Could        |
 
 ---
 
 ## 6. Ei-toiminnalliset vaatimukset
 
-| ID     | Vaatimus                                                                                                                        | Todentaminen                              |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| NFR-01 | Asiallinen ja selkeä ulkoasu, joka toimii viiveettömästi ja saumattomasti myös mobiililaitteilla.                               | Käyttöliittymätestaus eri päätelaitteilla |
-| NFR-02 | Visuaalisuus: Korkealaatuiset julisteet ja selkeä asiallinen ilme ilman turhaa tilanvientiä.                                    | Visuaalinen katselmus                     |
-| NFR-03 | Tietoturva & Yksityisyys: Käyttäjän oikeaa nimeä tai sähköpostia ei paljasteta julkisesti. Tukee vahvaa tunnistautumista (2FA). | Tietoturvakatselmus & testaus             |
-| NFR-04 | TMDB API -integraatio ja suorituskyky: Hakutulokset latautuvat nopeasti ilman viivettä.                                         | Suorituskykytesti                         |
-| NFR-05 | Tietokantamalli & Yhteisöllisyys: Rakennettu pienille ryhmille skaalautuvaksi (käyttäjät, ryhmät, listat, arvostelut).          | Arkkitehtuurikatselmus                    |
-| NFR-06 | Käyttöehdot ja GDPR -selitteet                                                                                                  | Tietosuoja                                |
+| ID     | Vaatimus                                                                                                               | Todentaminen                              |
+| ------ | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| NFR-01 | Asiallinen ja selkeä ulkoasu, joka toimii viiveettömästi ja saumattomasti myös mobiililaitteilla.                      | Käyttöliittymätestaus eri päätelaitteilla |
+| NFR-02 | Visuaalisuus: Korkealaatuiset julisteet ja selkeä asiallinen ilme ilman turhaa tilanvientiä.                           | Visuaalinen katselmus                     |
+| NFR-03 | Tietoturva & Yksityisyys: Käyttäjän oikeaa nimeä tai sähköpostia ei paljasteta julkisesti.                             | Tietoturvakatselmus & testaus             |
+| NFR-04 | TMDB API -integraatio ja suorituskyky: Hakutulokset latautuvat nopeasti ilman viivettä.                                | Suorituskykytesti                         |
+| NFR-05 | Tietokantamalli & Yhteisöllisyys: Rakennettu pienille ryhmille skaalautuvaksi (käyttäjät, ryhmät, listat, arvostelut). | Arkkitehtuurikatselmus                    |
 
 ---
 
@@ -166,7 +163,7 @@ graph TD
 
 Sovellus tallentaa ja käsittelee vähintään seuraavat pääentiteetit:
 
-- **Käyttäjä (Users):** Tunniste, käyttäjätunnus/nimimerkki, sähköposti (yksityinen), 2FA-tila, profiilitiedot ja kuuluu ryhmiin -linkitykset.
+- **Käyttäjä (Users):** Tunniste, käyttäjätunnus/nimimerkki, sähköposti (yksityinen), profiilitiedot ja kuuluu ryhmiin -linkitykset.
 - **Ryhmä (Groups):** Tunniste, nimi, kuvaus, tyyppi (julkinen/suljettu-hyväksyttävä), luoja, ylläpitäjät, jäsenmäärä ja jäsenet.
 - **Lista (Lists):** Tunniste, nimi, omistaja (käyttäjä tai ryhmä), julkisuusasetus (linkillä jaettava), sisältämät elokuvat (TMDB ID:t).
 - **Arvostelu & Kommentti (Reviews):** Tunniste, elokuvan TMDB ID, kirjoittaja (nimimerkki), arvosana (1–5 tähteä), tiivis kommentti, julkisuusasetus (Vain minä / Ryhmä / Julkinen), luontiaika.
