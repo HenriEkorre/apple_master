@@ -6,14 +6,14 @@ function ProviderSection({ title, items }) {
 
   return (
     <div className="mb-4 last:mb-0">
-      <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+      <h4 className="text-sm font-semibold text-[#5F565A] dark:text-[#A89FA3] mb-2">
         {title}
       </h4>
       <ul className="flex flex-wrap gap-3">
         {items.map((provider) => (
           <li
             key={provider.provider_id}
-            className="flex items-center gap-2.5 bg-gray-50 dark:bg-gray-900/60 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2"
+            className="flex items-center gap-2.5 bg-[#F3EEEB] dark:bg-[#0F0D0E]/60 border border-[#E3DAD6] dark:border-[#322C30] rounded-xl px-3 py-2"
           >
             {provider.logo_url && (
               <img
@@ -25,7 +25,7 @@ function ProviderSection({ title, items }) {
                 className="w-8 h-8 rounded-lg object-cover shrink-0"
               />
             )}
-            <span className="text-sm font-medium text-gray-800 dark:text-gray-200">
+            <span className="text-sm font-medium text-[#1C1819] dark:text-[#A89FA3]">
               {provider.provider_name}
             </span>
           </li>
@@ -73,24 +73,24 @@ export default function WatchProviders({ movieId }) {
   return (
     <section
       aria-label="Striimauspalvelut"
-      className="mt-8 bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700"
+      className="mt-8 bg-[#FFFDFB] dark:bg-[#181517] p-6 rounded-2xl shadow-lg border border-[#E3DAD6] dark:border-[#322C30]"
     >
       <h2 className="text-xl font-bold mb-4">Striimauspalvelut</h2>
 
       {state.loading && (
-        <p className="text-sm text-gray-500 dark:text-gray-400">
+        <p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
           Haetaan striimauspalveluita...
         </p>
       )}
 
       {!state.loading && state.error && (
-        <p role="alert" className="text-sm text-red-500">
+        <p role="alert" className="text-sm text-[#C2410C]">
           {state.error}
         </p>
       )}
 
       {!state.loading && !state.error && !state.data?.available && (
-        <p className="text-sm text-gray-600 dark:text-gray-300">
+        <p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
           Elokuva ei ole tällä hetkellä saatavilla Suomessa.
         </p>
       )}
@@ -110,13 +110,13 @@ export default function WatchProviders({ movieId }) {
             items={state.data.providers?.buy}
           />
           {state.data.link && (
-            <p className="mt-4 text-xs text-gray-500 dark:text-gray-400">
+            <p className="mt-4 text-xs text-[#5F565A] dark:text-[#A89FA3]">
               Lähde:{' '}
               <a
                 href={state.data.link}
                 target="_blank"
                 rel="noreferrer"
-                className="underline hover:text-indigo-500"
+                className="underline hover:text-[#B81F2F]"
               >
                 TMDB Watch Providers
               </a>

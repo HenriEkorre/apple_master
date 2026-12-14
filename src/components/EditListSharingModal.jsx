@@ -149,7 +149,7 @@ export default function EditListSharingModal({
         if (e.target === e.currentTarget && !saving) onClose()
       }}
     >
-      <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto text-gray-900 dark:text-white shadow-2xl">
+      <div className="bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto text-[#1C1819] dark:text-[#F5F1EE] shadow-2xl">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-bold">Muokkaa näkyvyyttä</h2>
           <button
@@ -157,7 +157,7 @@ export default function EditListSharingModal({
             onClick={onClose}
             disabled={saving}
             aria-label="Sulje"
-            className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white text-lg font-bold px-2 cursor-pointer disabled:opacity-50"
+            className="text-[#5F565A] dark:text-[#A89FA3] hover:text-[#1C1819] dark:hover:text-[#F5F1EE] text-lg font-bold px-2 cursor-pointer disabled:opacity-50"
           >
             <CloseIcon />
           </button>
@@ -166,12 +166,12 @@ export default function EditListSharingModal({
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           {/* Valitaan, näkyykö lista vain käyttäjälle vai myös ryhmille */}
           <fieldset>
-            <legend className="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">
+            <legend className="block text-xs font-semibold uppercase tracking-wider text-[#5F565A] dark:text-[#A89FA3] mb-2">
               Näkyvyys
             </legend>
 
             <div className="space-y-2">
-              <label className="flex items-start gap-3 p-3 border border-gray-200 dark:border-gray-700 rounded-xl cursor-pointer">
+              <label className="flex items-start gap-3 p-3 border border-[#E3DAD6] dark:border-[#322C30] rounded-xl cursor-pointer">
                 <input
                   type="radio"
                   name="list-sharing-visibility"
@@ -184,13 +184,13 @@ export default function EditListSharingModal({
                   <span className="block text-sm font-semibold">
                     Vain minulle
                   </span>
-                  <span className="block text-xs text-gray-500 dark:text-gray-400">
+                  <span className="block text-xs text-[#5F565A] dark:text-[#A89FA3]">
                     Lista näkyy vain sinulle.
                   </span>
                 </span>
               </label>
 
-              <label className="flex items-start gap-3 p-3 border border-gray-200 dark:border-gray-700 rounded-xl cursor-pointer">
+              <label className="flex items-start gap-3 p-3 border border-[#E3DAD6] dark:border-[#322C30] rounded-xl cursor-pointer">
                 <input
                   type="radio"
                   name="list-sharing-visibility"
@@ -203,7 +203,7 @@ export default function EditListSharingModal({
                   <span className="block text-sm font-semibold">
                     Jaa ryhmille
                   </span>
-                  <span className="block text-xs text-gray-500 dark:text-gray-400">
+                  <span className="block text-xs text-[#5F565A] dark:text-[#A89FA3]">
                     Valitse yksi tai useampi ryhmä, joissa lista näkyy.
                   </span>
                 </span>
@@ -214,16 +214,16 @@ export default function EditListSharingModal({
           {/* Ryhmävalinnat näytetään vain jaetulle listalle */}
           {visibility === 'shared' && (
             <fieldset>
-              <legend className="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">
+              <legend className="block text-xs font-semibold uppercase tracking-wider text-[#5F565A] dark:text-[#A89FA3] mb-2">
                 Valitse ryhmät
               </legend>
 
               {groupsLoading ? (
-                <p className="text-sm text-gray-500 dark:text-gray-400">
+                <p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
                   Ladataan ryhmiä...
                 </p>
               ) : groups.length === 0 ? (
-                <p className="text-sm text-gray-500 dark:text-gray-400">
+                <p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
                   Et kuulu vielä yhteenkään ryhmään.
                 </p>
               ) : (
@@ -231,7 +231,7 @@ export default function EditListSharingModal({
                   {groups.map((group) => (
                     <label
                       key={group.id}
-                      className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl cursor-pointer"
+                      className="flex items-center gap-3 p-3 bg-[#F3EEEB] dark:bg-[#0F0D0E] border border-[#E3DAD6] dark:border-[#322C30] rounded-xl cursor-pointer"
                     >
                       <input
                         type="checkbox"
@@ -249,7 +249,7 @@ export default function EditListSharingModal({
           )}
 
           {error && (
-            <p className="text-xs text-red-600 dark:text-red-300">{error}</p>
+            <p className="text-xs text-[#C2410C] dark:text-[#FF7A45]">{error}</p>
           )}
 
           <div className="flex justify-end gap-3 pt-2">
@@ -257,7 +257,7 @@ export default function EditListSharingModal({
               type="button"
               onClick={onClose}
               disabled={saving}
-              className="px-4 py-2 rounded-xl text-sm font-semibold bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-900 dark:text-white transition cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#F3EEEB] dark:bg-[#231F22] hover:bg-[#E3DAD6] dark:hover:bg-[#322C30] text-[#1C1819] dark:text-[#F5F1EE] transition cursor-pointer disabled:opacity-50"
             >
               Peruuta
             </button>
@@ -267,7 +267,7 @@ export default function EditListSharingModal({
                 saving ||
                 (visibility === 'shared' && groupsLoading)
               }
-              className="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition shadow cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#D62839] hover:bg-[#C41F31] text-[#F5F1EE] transition shadow cursor-pointer disabled:opacity-50"
             >
               {saving ? 'Tallennetaan...' : 'Tallenna'}
             </button>

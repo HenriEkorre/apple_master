@@ -82,8 +82,8 @@ export default function MobileNav({ onOpenAuth }) {
   const getItemClass = (active) =>
     `group relative z-10 flex w-full flex-col items-center justify-center rounded-xl py-1.5 transition-colors duration-200 motion-reduce:transition-none ${
       active
-        ? 'text-gray-950 dark:text-white'
-        : 'text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200'
+        ? 'text-[#1C1819] dark:text-[#F5F1EE]'
+        : 'text-[#5F565A] hover:text-[#1C1819] dark:text-[#A89FA3] dark:hover:text-[#A89FA3]'
     }`
 
   const getVisualClass = (active) =>
@@ -95,7 +95,7 @@ export default function MobileNav({ onOpenAuth }) {
     <nav
       ref={navRef}
       aria-label="Mobiilinavigaatio"
-      className={`fixed bottom-0 left-0 right-0 z-50 grid ${gridColsClass} items-center gap-1 border-t border-gray-200/80 bg-white/95 px-2 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] text-xs backdrop-blur-md dark:border-gray-800/80 dark:bg-gray-900/95 md:hidden`}
+      className={`fixed bottom-0 left-0 right-0 z-50 grid ${gridColsClass} items-center gap-1 border-t border-[#E3DAD6]/80 bg-[#FFFDFB]/95 px-2 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] text-xs backdrop-blur-md dark:border-[#322C30]/80 dark:bg-[#0F0D0E]/95 md:hidden`}
     >
       {/* Liukuva aktiivisen kohdan taustapilleri */}
       <span
@@ -104,7 +104,7 @@ export default function MobileNav({ onOpenAuth }) {
           width: `${pill.width}px`,
           transform: `translate3d(${pill.left}px, 0, 0)`,
         }}
-        className={`pointer-events-none absolute top-1.5 bottom-[calc(0.375rem+env(safe-area-inset-bottom))] left-0 rounded-xl bg-gray-100/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] dark:bg-gray-800/95 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] motion-reduce:transition-none ${
+        className={`pointer-events-none absolute top-1.5 bottom-[calc(0.375rem+env(safe-area-inset-bottom))] left-0 rounded-xl bg-[#FAF7F5]/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] dark:bg-[#181517]/95 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] motion-reduce:transition-none ${
           pill.ready ? 'opacity-100' : 'opacity-0'
         }`}
       />
@@ -240,8 +240,8 @@ export default function MobileNav({ onOpenAuth }) {
               isProfileActive
             )} ${
               isProfileActive
-                ? 'bg-gray-900 text-white ring-2 ring-gray-900/15 dark:bg-white dark:text-gray-900 dark:ring-white/20'
-                : 'bg-gray-700 text-white dark:bg-gray-600'
+                ? 'bg-[#0F0D0E] text-[#F5F1EE] ring-2 ring-[#E3DAD6]/15 dark:bg-[#181517] dark:text-[#F5F1EE] dark:ring-[#F5F1EE]/20'
+                : 'bg-[#F3EEEB] text-[#F5F1EE] dark:bg-[#322C30]'
             }`}
           >
             {initial}

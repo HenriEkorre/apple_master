@@ -82,22 +82,22 @@ export default function CreateSuggestionPage() {
     : null
 
   return (
-    <div className="mx-auto max-w-2xl text-gray-900 dark:text-white">
+    <div className="mx-auto max-w-2xl text-[#1C1819] dark:text-[#F5F1EE]">
       <Link
         to={`/groups/${id}`}
-        className="mb-6 inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-indigo-600 transition hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:text-indigo-400 dark:hover:bg-gray-700"
+        className="mb-6 inline-flex items-center gap-2 rounded-lg border border-[#E3DAD6] bg-[#FFFDFB] px-4 py-2 text-sm font-semibold text-[#B81F2F] transition hover:bg-[#FAF7F5] dark:border-[#322C30] dark:bg-[#181517] dark:text-[#FF4D5E] dark:hover:bg-[#231F22]"
       >
         ← Takaisin ryhmään
       </Link>
 
-      <div className="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
+      <div className="rounded-xl border border-[#E3DAD6] bg-[#FFFDFB] p-6 dark:border-[#322C30] dark:bg-[#181517]">
         <h1 className="mb-5 text-xl font-bold">Luo elokuvaehdotus</h1>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
             <label
               htmlFor="suggestion-movie-search"
-              className="mb-1 block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400"
+              className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#5F565A] dark:text-[#A89FA3]"
             >
               Etsi elokuva (nimi toimii otsikkona)
             </label>
@@ -115,11 +115,11 @@ export default function CreateSuggestionPage() {
                 setError(null)
               }}
               placeholder="Elokuvan nimi"
-              className="w-full rounded-xl border border-gray-200 bg-gray-100 px-3.5 py-2.5 text-sm text-gray-900 focus:border-indigo-500 focus:outline-none disabled:opacity-60 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+              className="w-full rounded-xl border border-[#E3DAD6] bg-[#FAF7F5] px-3.5 py-2.5 text-sm text-[#1C1819] focus:border-[#B81F2F] focus:outline-none disabled:opacity-60 dark:border-[#322C30] dark:bg-[#0F0D0E] dark:text-[#F5F1EE]"
             />
 
             {selectedMovie ? (
-              <div className="mt-3 flex items-center gap-3 rounded-lg border border-indigo-500/40 bg-indigo-500/10 p-3">
+              <div className="mt-3 flex items-center gap-3 rounded-lg border border-[#B81F2F]/40 bg-[#D62839]/10 p-3">
                 {selectedPoster ? (
                   <img
                     src={selectedPoster}
@@ -127,14 +127,14 @@ export default function CreateSuggestionPage() {
                     className="h-16 w-11 rounded object-cover"
                   />
                 ) : (
-                  <div className="h-16 w-11 rounded bg-gray-200 dark:bg-gray-700" />
+                  <div className="h-16 w-11 rounded bg-[#F3EEEB] dark:bg-[#231F22]" />
                 )}
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-semibold">
                     {selectedMovie.title || 'Tuntematon elokuva'}
                   </p>
                   {selectedMovie.release_date && (
-                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                    <p className="text-xs text-[#5F565A] dark:text-[#A89FA3]">
                       {selectedMovie.release_date.slice(0, 4)}
                     </p>
                   )}
@@ -145,7 +145,7 @@ export default function CreateSuggestionPage() {
                     setSelectedMovie(null)
                     setResults([])
                   }}
-                  className="shrink-0 cursor-pointer rounded-lg px-2 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-500/10 dark:text-indigo-300"
+                  className="shrink-0 cursor-pointer rounded-lg px-2 py-1 text-xs font-semibold text-[#B81F2F] hover:bg-[#D62839]/10 dark:text-[#FF4D5E]"
                 >
                   Vaihda
                 </button>
@@ -153,19 +153,19 @@ export default function CreateSuggestionPage() {
             ) : (
               <>
                 {searching && (
-                  <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                  <p className="mt-2 text-xs text-[#5F565A] dark:text-[#A89FA3]">
                     Haetaan elokuvia...
                   </p>
                 )}
                 {searchError && (
-                  <p className="mt-2 text-xs text-red-600 dark:text-red-300">
+                  <p className="mt-2 text-xs text-[#C2410C] dark:text-[#FF7A45]">
                     {searchError}
                   </p>
                 )}
                 {query.trim().length >= 2 &&
                   !searching &&
                   results.length > 0 && (
-                    <ul className="mt-2 max-h-64 space-y-1 overflow-y-auto rounded-xl border border-gray-200 p-2 dark:border-gray-700">
+                    <ul className="mt-2 max-h-64 space-y-1 overflow-y-auto rounded-xl border border-[#E3DAD6] p-2 dark:border-[#322C30]">
                       {results.map((movie) => (
                         <li key={movie.id}>
                           <button
@@ -176,7 +176,7 @@ export default function CreateSuggestionPage() {
                               setResults([])
                               setError(null)
                             }}
-                            className="flex w-full cursor-pointer items-center gap-3 rounded-lg p-2 text-left hover:bg-gray-100 dark:hover:bg-gray-700"
+                            className="flex w-full cursor-pointer items-center gap-3 rounded-lg p-2 text-left hover:bg-[#FAF7F5] dark:hover:bg-[#231F22]"
                           >
                             {movie.poster_path ? (
                               <img
@@ -185,14 +185,14 @@ export default function CreateSuggestionPage() {
                                 className="h-14 w-10 shrink-0 rounded object-cover"
                               />
                             ) : (
-                              <div className="h-14 w-10 shrink-0 rounded bg-gray-200 dark:bg-gray-700" />
+                              <div className="h-14 w-10 shrink-0 rounded bg-[#F3EEEB] dark:bg-[#231F22]" />
                             )}
                             <span className="min-w-0">
                               <span className="block truncate text-sm font-semibold">
                                 {movie.title || 'Tuntematon elokuva'}
                               </span>
                               {movie.release_date && (
-                                <span className="block text-xs text-gray-500 dark:text-gray-400">
+                                <span className="block text-xs text-[#5F565A] dark:text-[#A89FA3]">
                                   {movie.release_date.slice(0, 4)}
                                 </span>
                               )}
@@ -206,7 +206,7 @@ export default function CreateSuggestionPage() {
                   !searching &&
                   !searchError &&
                   results.length === 0 && (
-                    <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                    <p className="mt-2 text-xs text-[#5F565A] dark:text-[#A89FA3]">
                       Elokuvia ei löytynyt.
                     </p>
                   )}
@@ -217,7 +217,7 @@ export default function CreateSuggestionPage() {
           <div>
             <label
               htmlFor="suggestion-description"
-              className="mb-1 block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400"
+              className="mb-1 block text-xs font-semibold uppercase tracking-wider text-[#5F565A] dark:text-[#A89FA3]"
             >
               Kuvaus
             </label>
@@ -231,28 +231,28 @@ export default function CreateSuggestionPage() {
               maxLength={5000}
               rows={5}
               placeholder="Miksi ehdotat tätä elokuvaa?"
-              className="w-full resize-y rounded-xl border border-gray-200 bg-gray-100 px-3.5 py-2.5 text-sm text-gray-900 focus:border-indigo-500 focus:outline-none dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+              className="w-full resize-y rounded-xl border border-[#E3DAD6] bg-[#FAF7F5] px-3.5 py-2.5 text-sm text-[#1C1819] focus:border-[#B81F2F] focus:outline-none dark:border-[#322C30] dark:bg-[#0F0D0E] dark:text-[#F5F1EE]"
             />
-            <p className="mt-1 text-right text-xs text-gray-500 dark:text-gray-400">
+            <p className="mt-1 text-right text-xs text-[#5F565A] dark:text-[#A89FA3]">
               {description.length}/5000
             </p>
           </div>
 
           {error && (
-            <p className="text-sm text-red-600 dark:text-red-300">{error}</p>
+            <p className="text-sm text-[#C2410C] dark:text-[#FF7A45]">{error}</p>
           )}
 
           <div className="flex justify-end gap-3 pt-1">
             <Link
               to={`/groups/${id}`}
-              className="rounded-xl bg-gray-200 px-4 py-2 text-sm font-semibold transition hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600"
+              className="rounded-xl bg-[#F3EEEB] px-4 py-2 text-sm font-semibold transition hover:bg-[#E3DAD6] dark:bg-[#231F22] dark:hover:bg-[#322C30]"
             >
               Peruuta
             </Link>
             <button
               type="submit"
               disabled={saving || !selectedMovie}
-              className="cursor-pointer rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow transition hover:bg-indigo-700 disabled:opacity-50"
+              className="cursor-pointer rounded-xl bg-[#D62839] px-4 py-2 text-sm font-semibold text-[#F5F1EE] shadow transition hover:bg-[#C41F31] disabled:opacity-50"
             >
               {saving ? 'Tallennetaan...' : 'Tallenna ehdotus'}
             </button>

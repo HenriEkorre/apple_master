@@ -83,12 +83,12 @@ export default function MyReviews() {
   const isAuthError = error?.includes('Kirjaudu sisään')
 
   return (
-    <div className="max-w-4xl mx-auto p-4 md:p-6 text-gray-900 dark:text-white">
+    <div className="max-w-4xl mx-auto p-4 md:p-6 text-[#1C1819] dark:text-[#F5F1EE]">
       {/* Otsikko ja yhteenveto */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-bold">Arvostelusi</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+          <p className="text-sm text-[#5F565A] dark:text-[#A89FA3] mt-1">
             {loading
               ? 'Ladataan...'
               : error
@@ -110,7 +110,7 @@ export default function MyReviews() {
               id="review-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="px-3 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 cursor-pointer"
+              className="px-3 py-2 bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-lg text-sm text-[#1C1819] dark:text-[#F5F1EE] focus:outline-none focus:border-[#B81F2F] cursor-pointer"
             >
               {Object.entries(SORT_OPTIONS).map(([value, label]) => (
                 <option key={value} value={value}>
@@ -125,11 +125,11 @@ export default function MyReviews() {
       {error && (
         <div
           role="alert"
-          className="mb-4 p-3.5 bg-red-500/15 border border-red-500/40 text-red-700 dark:text-red-300 text-xs rounded-xl"
+          className="mb-4 p-3.5 bg-[#C2410C]/15 border border-[#C2410C]/40 text-[#C2410C] dark:text-[#FF7A45] text-xs rounded-xl"
         >
           <p className="font-medium">{error}</p>
           {isAuthError && (
-            <p className="mt-1 text-gray-600 dark:text-gray-400">
+            <p className="mt-1 text-[#5F565A] dark:text-[#A89FA3]">
               Avaa kirjautuminen ylä- tai sivupalkin Kirjaudu-painikkeesta.
             </p>
           )}
@@ -140,15 +140,15 @@ export default function MyReviews() {
         <div className="space-y-3 animate-pulse" aria-busy="true">
           <span className="sr-only">Ladataan arvosteluja...</span>
           {[0, 1, 2].map((n) => (
-            <div key={n} className="h-32 rounded-xl bg-gray-200 dark:bg-gray-700" />
+            <div key={n} className="h-32 rounded-xl bg-[#F3EEEB] dark:bg-[#231F22]" />
           ))}
         </div>
       ) : error ? null : reviews.length === 0 ? (
-        <div className="text-center py-12 bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700/50 rounded-xl text-gray-500 dark:text-gray-400 text-sm">
+        <div className="text-center py-12 bg-[#F3EEEB] dark:bg-[#181517]/50 border border-[#E3DAD6] dark:border-[#322C30]/50 rounded-xl text-[#5F565A] dark:text-[#A89FA3] text-sm">
           <p className="mb-3">Arvostele elokuvia, niin ne ilmestyvät tänne.</p>
           <Link
             to="/"
-            className="text-sm bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-indigo-600 dark:text-indigo-400 font-semibold transition"
+            className="text-sm bg-[#FFFDFB] dark:bg-[#181517] hover:bg-[#FAF7F5] dark:hover:bg-[#231F22] border border-[#E3DAD6] dark:border-[#322C30] px-4 py-2 rounded-lg text-[#B81F2F] dark:text-[#FF4D5E] font-semibold transition"
           >
             Selaa elokuvia →
           </Link>
@@ -180,7 +180,7 @@ export default function MyReviews() {
                 tabIndex={0}
                 onClick={handleCardClick}
                 onKeyDown={handleCardKeyDown}
-                className="group flex gap-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-indigo-500/60 rounded-xl p-4 cursor-pointer transition focus:outline-none focus:border-indigo-500/60"
+                className="group flex gap-4 bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] hover:border-[#B81F2F]/60 rounded-xl p-4 cursor-pointer transition focus:outline-none focus:border-[#B81F2F]/60"
               >
                 {/* Juliste */}
                 <div className="shrink-0">
@@ -189,10 +189,10 @@ export default function MyReviews() {
                       src={`https://image.tmdb.org/t/p/w185${movie.poster_path}`}
                       alt={movie.title || `Elokuva ${movie.id}`}
                       loading="lazy"
-                      className="w-20 aspect-[2/3] object-cover rounded-lg bg-gray-200 dark:bg-gray-700"
+                      className="w-20 aspect-[2/3] object-cover rounded-lg bg-[#F3EEEB] dark:bg-[#231F22]"
                     />
                   ) : (
-                    <div className="w-20 aspect-[2/3] rounded-lg bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-[10px] text-gray-500 dark:text-gray-400 text-center p-1">
+                    <div className="w-20 aspect-[2/3] rounded-lg bg-[#F3EEEB] dark:bg-[#231F22] flex items-center justify-center text-[10px] text-[#5F565A] dark:text-[#A89FA3] text-center p-1">
                       Ei kuvaa
                     </div>
                   )}
@@ -203,22 +203,22 @@ export default function MyReviews() {
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                     <Link
                       to={targetUrl}
-                      className="font-bold text-lg group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition truncate"
+                      className="font-bold text-lg group-hover:text-[#B81F2F] dark:group-hover:text-[#FF4D5E] transition truncate"
                     >
                       {movie.title || `Elokuva ${movie.id}`}
                       {year && (
-                        <span className="ml-2 text-sm font-normal text-gray-500 dark:text-gray-400">
+                        <span className="ml-2 text-sm font-normal text-[#5F565A] dark:text-[#A89FA3]">
                           ({year})
                         </span>
                       )}
                     </Link>
-                    <span className="text-xs text-gray-500 dark:text-gray-400">
+                    <span className="text-xs text-[#5F565A] dark:text-[#A89FA3]">
                       {formatDate(review.created_at)}
                     </span>
                   </div>
 
                   {movie.unavailable && (
-                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                    <p className="text-xs text-[#5F565A] dark:text-[#A89FA3]">
                       Elokuvan tietoja ei saatu ladattua.
                     </p>
                   )}
@@ -229,14 +229,14 @@ export default function MyReviews() {
                   </div>
 
                   {review.comment && (
-                    <p className="mt-2 text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap break-words">
+                    <p className="mt-2 text-sm text-[#5F565A] dark:text-[#A89FA3] whitespace-pre-wrap break-words">
                       {review.comment}
                     </p>
                   )}
 
                   <Link
                     to={targetUrl}
-                    className="inline-block mt-3 text-xs font-semibold text-indigo-600 dark:text-indigo-400 group-hover:underline"
+                    className="inline-block mt-3 text-xs font-semibold text-[#B81F2F] dark:text-[#FF4D5E] group-hover:underline"
                   >
                     Avaa elokuva ja muokkaa arvostelua →
                   </Link>

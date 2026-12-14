@@ -1,6 +1,6 @@
 // apple_master-logo inline-SVG:nä.
 // Värit käyttävät currentColor-arvoa, joten logo seuraa tekstin väriä (vaalea/tumma teema)
-// className-propin väriluokista, esim. "text-gray-900 dark:text-white".
+// className-propin väriluokista, esim. "text-[#1C1819] dark:text-[#F5F1EE]".
 
 function AppleMark({ strokeWidth }) {
   return (

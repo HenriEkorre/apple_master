@@ -53,27 +53,27 @@ export default function CreateGroupModal({ isOpen, onClose, onGroupCreated }) {
 
   return (
     <div className="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50">
-      <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 w-full max-w-md text-gray-900 dark:text-white shadow-2xl">
+      <div className="bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-2xl p-6 w-full max-w-md text-[#1C1819] dark:text-[#F5F1EE] shadow-2xl">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-bold">Luo uusi ryhmä</h2>
           <button 
             onClick={onClose}
             type="button"
-            className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white text-lg font-bold px-2 cursor-pointer"
+            className="text-[#5F565A] dark:text-[#A89FA3] hover:text-[#1C1819] dark:hover:text-[#F5F1EE] text-lg font-bold px-2 cursor-pointer"
           >
             <CloseIcon />
           </button>
         </div>
 
         {error && (
-          <div className="mb-4 p-3 bg-red-500/20 border border-red-500/50 text-red-700 dark:text-red-300 text-xs rounded-xl">
+          <div className="mb-4 p-3 bg-[#C2410C]/20 border border-[#C2410C]/50 text-[#C2410C] dark:text-[#FF7A45] text-xs rounded-xl">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5F565A] dark:text-[#A89FA3] mb-1">
               Ryhmän nimi
             </label>
             <input 
@@ -82,12 +82,12 @@ export default function CreateGroupModal({ isOpen, onClose, onGroupCreated }) {
               onChange={(e) => setName(e.target.value)}
               placeholder="Esim. Sunnuntain scifi-illat"
               required
-              className="w-full px-3.5 py-2.5 bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500"
+              className="w-full px-3.5 py-2.5 bg-[#FAF7F5] dark:bg-[#0F0D0E] border border-[#E3DAD6] dark:border-[#322C30] rounded-xl text-[#1C1819] dark:text-[#F5F1EE] text-sm focus:outline-none focus:border-[#B81F2F]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5F565A] dark:text-[#A89FA3] mb-1">
               Kuvaus
             </label>
             <textarea 
@@ -95,18 +95,18 @@ export default function CreateGroupModal({ isOpen, onClose, onGroupCreated }) {
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Kerro lyhyesti mitä ryhmässä tehdään..."
               rows="3"
-              className="w-full px-3.5 py-2.5 bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 resize-none"
+              className="w-full px-3.5 py-2.5 bg-[#FAF7F5] dark:bg-[#0F0D0E] border border-[#E3DAD6] dark:border-[#322C30] rounded-xl text-[#1C1819] dark:text-[#F5F1EE] text-sm focus:outline-none focus:border-[#B81F2F] resize-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5F565A] dark:text-[#A89FA3] mb-1">
               Ryhmän tyyppi
             </label>
             <select 
               value={type}
               onChange={(e) => setType(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 cursor-pointer"
+              className="w-full px-3.5 py-2.5 bg-[#FAF7F5] dark:bg-[#0F0D0E] border border-[#E3DAD6] dark:border-[#322C30] rounded-xl text-[#1C1819] dark:text-[#F5F1EE] text-sm focus:outline-none focus:border-[#B81F2F] cursor-pointer"
             >
               <option value="public">Julkinen (kaikki voivat liittyä suoraan)</option>
               <option value="closed">Suljettu (liittyminen vain kutsulla)</option>
@@ -118,14 +118,14 @@ export default function CreateGroupModal({ isOpen, onClose, onGroupCreated }) {
               type="button"
               onClick={onClose}
               disabled={loading}
-              className="px-4 py-2 rounded-xl text-sm font-semibold bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition cursor-pointer"
+              className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#F3EEEB] dark:bg-[#231F22] hover:bg-[#E3DAD6] dark:hover:bg-[#322C30] transition cursor-pointer"
             >
               Peruuta
             </button>
             <button 
               type="submit"
               disabled={loading}
-              className="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 transition shadow cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#D62839] hover:bg-[#C41F31] transition shadow cursor-pointer disabled:opacity-50"
             >
               {loading ? 'Luodaan...' : 'Luo ryhmä'}
             </button>

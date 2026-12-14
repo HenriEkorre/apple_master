@@ -52,13 +52,13 @@ export default function MovieRow({
   return (
     <section className="group/row relative space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-bold tracking-tight text-gray-900 dark:text-white sm:text-xl">
+        <h2 className="text-lg font-bold tracking-tight text-[#1C1819] dark:text-[#F5F1EE] sm:text-xl">
           {title}
         </h2>
       </div>
 
       {error ? (
-        <div className="rounded-xl border border-red-200 bg-red-50/60 px-4 py-6 text-sm text-red-600 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-400">
+        <div className="rounded-xl border border-[#C2410C] bg-[#C2410C]/60 px-4 py-6 text-sm text-[#C2410C] dark:border-[#FF7A45]/50 dark:bg-[#FF7A45]/30 dark:text-[#FF7A45]">
           {error}
         </div>
       ) : loading ? (
@@ -80,7 +80,7 @@ export default function MovieRow({
               type="button"
               onClick={() => scrollByAmount('left')}
               aria-label={`Vieritä vasemmalle: ${title}`}
-              className="absolute left-1 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center rounded-full border border-gray-200/80 bg-white/90 p-2 text-gray-800 shadow-md backdrop-blur-sm transition-all duration-200 hover:scale-105 hover:bg-white active:scale-95 dark:border-gray-700/80 dark:bg-gray-900/90 dark:text-gray-100 dark:hover:bg-gray-800 sm:flex"
+              className="absolute left-1 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center rounded-full border border-[#E3DAD6]/80 bg-[#FFFDFB]/90 p-2 text-[#1C1819] shadow-md backdrop-blur-sm transition-all duration-200 hover:scale-105 hover:bg-[#FFFDFB] active:scale-95 dark:border-[#322C30]/80 dark:bg-[#0F0D0E]/90 dark:text-[#A89FA3] dark:hover:bg-[#181517] sm:flex"
             >
               <svg
                 className="size-5"
@@ -115,7 +115,7 @@ export default function MovieRow({
               type="button"
               onClick={() => scrollByAmount('right')}
               aria-label={`Vieritä oikealle: ${title}`}
-              className="absolute right-1 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center rounded-full border border-gray-200/80 bg-white/90 p-2 text-gray-800 shadow-md backdrop-blur-sm transition-all duration-200 hover:scale-105 hover:bg-white active:scale-95 dark:border-gray-700/80 dark:bg-gray-900/90 dark:text-gray-100 dark:hover:bg-gray-800 sm:flex"
+              className="absolute right-1 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center rounded-full border border-[#E3DAD6]/80 bg-[#FFFDFB]/90 p-2 text-[#1C1819] shadow-md backdrop-blur-sm transition-all duration-200 hover:scale-105 hover:bg-[#FFFDFB] active:scale-95 dark:border-[#322C30]/80 dark:bg-[#0F0D0E]/90 dark:text-[#A89FA3] dark:hover:bg-[#181517] sm:flex"
             >
               <svg
                 className="size-5"

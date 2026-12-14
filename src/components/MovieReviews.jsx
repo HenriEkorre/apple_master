@@ -151,30 +151,30 @@ export default function MovieReviews({ movieId }) {
 			key={`${keyPrefix}-${review.id}`}
 			className={`rounded-xl p-4 border ${
 				isOwn
-					? "bg-indigo-50 dark:bg-indigo-900/20 border-indigo-300 dark:border-indigo-500/40"
-					: "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700"
+					? "bg-[#D628391A] dark:bg-[#B81F2F]/20 border-[#B81F2F] dark:border-[#FF4D5E]/40"
+					: "bg-[#FFFDFB] dark:bg-[#181517] border-[#E3DAD6] dark:border-[#322C30]"
 			}`}
 		>
 			<div className="flex flex-wrap items-center justify-between gap-2">
 				<div className="flex items-center gap-2 min-w-0">
 					<span className="font-semibold truncate">{review.username}</span>
 					{isOwn && (
-						<span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-indigo-600 text-white shrink-0">
+						<span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-[#D62839] text-[#F5F1EE] shrink-0">
 							Sinun arvostelusi
 						</span>
 					)}
 					{isOwn && review.visibility && (
-						<span className="text-[10px] px-2 py-0.5 rounded border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 shrink-0">
+						<span className="text-[10px] px-2 py-0.5 rounded border border-[#E3DAD6] dark:border-[#322C30] text-[#5F565A] dark:text-[#A89FA3] shrink-0">
 							{review.visibility === "public" ? "Julkinen" : "Vain ryhmille"}
 						</span>
 					)}
 					{groupName && (
-						<span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 shrink-0">
+						<span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-[#D6283926] dark:bg-[#B81F2F]/40 text-[#B81F2F] dark:text-[#FF4D5E] shrink-0">
 							<UsersIcon className="size-3" />
 						</span>
 					)}
 				</div>
-				<span className="text-xs text-gray-500 dark:text-gray-400">
+				<span className="text-xs text-[#5F565A] dark:text-[#A89FA3]">
 					{formatDate(review.created_at)}
 				</span>
 			</div>
@@ -185,7 +185,7 @@ export default function MovieReviews({ movieId }) {
 			</div>
 
 			{review.comment && (
-				<p className="mt-2 text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap break-words">
+				<p className="mt-2 text-sm text-[#5F565A] dark:text-[#A89FA3] whitespace-pre-wrap break-words">
 					{review.comment}
 				</p>
 			)}
@@ -199,7 +199,7 @@ export default function MovieReviews({ movieId }) {
 							setFormError(null);
 							setIsEditing(true);
 						}}
-						className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 transition cursor-pointer"
+						className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#FFFDFB] dark:bg-[#181517] hover:bg-[#FAF7F5] dark:hover:bg-[#231F22] border border-[#E3DAD6] dark:border-[#322C30] transition cursor-pointer"
 					>
 						Muokkaa
 					</button>
@@ -209,7 +209,7 @@ export default function MovieReviews({ movieId }) {
 							setDeleteError(null);
 							setIsDeleteOpen(true);
 						}}
-						className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/30 hover:bg-red-500/30 transition cursor-pointer"
+						className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#C2410C]/20 text-[#C2410C] dark:text-[#FF7A45] border border-[#C2410C]/30 hover:bg-[#C2410C]/30 transition cursor-pointer"
 					>
 						Poista
 					</button>
@@ -227,7 +227,7 @@ export default function MovieReviews({ movieId }) {
 				</h2>
 
 				{hasValidAverage && (
-					<div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+					<div className="flex items-center gap-2 text-sm text-[#5F565A] dark:text-[#A89FA3]">
 						<StarRating value={halfRoundedAverage} size="sm" />
 						<span>
 							<strong>{numericAverage.toFixed(1)}</strong> / 5 ·{" "}
@@ -238,7 +238,7 @@ export default function MovieReviews({ movieId }) {
 			</div>
 
 			{error && (
-				<div className="mb-4 p-3 bg-red-500/20 border border-red-500/50 text-red-700 dark:text-red-300 text-xs rounded-xl">
+				<div className="mb-4 p-3 bg-[#C2410C]/20 border border-[#C2410C]/50 text-[#C2410C] dark:text-[#FF7A45] text-xs rounded-xl">
 					{error}
 				</div>
 			)}
@@ -246,14 +246,14 @@ export default function MovieReviews({ movieId }) {
 			{loading ? (
 				<div className="space-y-3 animate-pulse" aria-busy="true">
 					<span className="sr-only">Ladataan arvosteluja...</span>
-					<div className="h-24 rounded-xl bg-gray-200 dark:bg-gray-700" />
-					<div className="h-24 rounded-xl bg-gray-200 dark:bg-gray-700" />
+					<div className="h-24 rounded-xl bg-[#F3EEEB] dark:bg-[#231F22]" />
+					<div className="h-24 rounded-xl bg-[#F3EEEB] dark:bg-[#231F22]" />
 				</div>
 			) : (
 				<>
 					{/* Arvostelun kirjoitus: kirjautuneelle, jos arvostelua ei ole vielä */}
 					{user && !myReview && (
-						<div className="mb-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-5">
+						<div className="mb-6 bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-xl p-5">
 							<h3 className="font-semibold mb-3">Arvostele elokuva</h3>
 							<ReviewForm
 								key="new-review"
@@ -266,7 +266,7 @@ export default function MovieReviews({ movieId }) {
 
 					{/* Kirjautumaton käyttäjä voi lukea arvosteluja mutta ei kirjoittaa */}
 					{!user && (
-						<p className="mb-6 text-sm text-gray-500 dark:text-gray-400">
+						<p className="mb-6 text-sm text-[#5F565A] dark:text-[#A89FA3]">
 							Kirjaudu sisään arvostellaksesi elokuvan.
 						</p>
 					)}
@@ -278,7 +278,7 @@ export default function MovieReviews({ movieId }) {
 								(isEditing ? (
 									<li
 										key={`edit-${myReview.id}`}
-										className="rounded-xl p-4 border bg-indigo-50 dark:bg-indigo-900/20 border-indigo-300 dark:border-indigo-500/40"
+										className="rounded-xl p-4 border bg-[#D628391A] dark:bg-[#B81F2F]/20 border-[#B81F2F] dark:border-[#FF4D5E]/40"
 									>
 										<h3 className="font-semibold mb-3">Muokkaa arvosteluasi</h3>
 										<ReviewForm
@@ -304,7 +304,7 @@ export default function MovieReviews({ movieId }) {
 						</ul>
 					) : (
 						!error && (
-							<p className="text-sm text-gray-500 dark:text-gray-400">
+							<p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
 								Ei vielä arvosteluja.{user ? " Ole ensimmäinen!" : ""}
 							</p>
 						)
@@ -324,18 +324,18 @@ export default function MovieReviews({ movieId }) {
 						role="dialog"
 						aria-modal="true"
 						aria-labelledby="delete-review-title"
-						className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 w-full max-w-sm shadow-2xl text-gray-900 dark:text-white"
+						className="bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-2xl p-6 w-full max-w-sm shadow-2xl text-[#1C1819] dark:text-[#F5F1EE]"
 					>
 						<h2 id="delete-review-title" className="text-lg font-bold mb-2">
 							Poistetaanko arvostelu?
 						</h2>
-						<p className="text-sm text-gray-700 dark:text-gray-300 mb-5">
+						<p className="text-sm text-[#5F565A] dark:text-[#A89FA3] mb-5">
 							Tähtiarviosi ja kommenttisi poistetaan pysyvästi. Toimintoa ei voi
 							perua.
 						</p>
 
 						{deleteError && (
-							<div className="mb-4 p-3 bg-red-500/20 border border-red-500/50 text-red-700 dark:text-red-300 text-xs rounded-xl">
+							<div className="mb-4 p-3 bg-[#C2410C]/20 border border-[#C2410C]/50 text-[#C2410C] dark:text-[#FF7A45] text-xs rounded-xl">
 								{deleteError}
 							</div>
 						)}
@@ -345,7 +345,7 @@ export default function MovieReviews({ movieId }) {
 								type="button"
 								onClick={closeDeleteModal}
 								disabled={deleting}
-								className="px-4 py-2 rounded-xl text-sm font-semibold bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-900 dark:text-white transition cursor-pointer disabled:opacity-50"
+								className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#F3EEEB] dark:bg-[#231F22] hover:bg-[#E3DAD6] dark:hover:bg-[#322C30] text-[#1C1819] dark:text-[#F5F1EE] transition cursor-pointer disabled:opacity-50"
 							>
 								Peruuta
 							</button>
@@ -353,7 +353,7 @@ export default function MovieReviews({ movieId }) {
 								type="button"
 								onClick={handleDelete}
 								disabled={deleting}
-								className="px-4 py-2 rounded-xl text-sm font-semibold bg-red-600 hover:bg-red-700 text-white transition cursor-pointer disabled:opacity-50"
+								className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#C2410C] hover:bg-[#C2410C] text-[#F5F1EE] transition cursor-pointer disabled:opacity-50"
 							>
 								{deleting ? "Poistetaan..." : "Poista arvostelu"}
 							</button>
@@ -379,10 +379,10 @@ export default function MovieReviews({ movieId }) {
 								return (
 									<div
 										key={group.group_id}
-										className="rounded-xl border border-gray-200 dark:border-gray-700 p-4"
+										className="rounded-xl border border-[#E3DAD6] dark:border-[#322C30] p-4"
 									>
 										<h4 className="flex items-center gap-2 font-semibold mb-3">
-											<UsersIcon className="size-4 text-purple-500" />
+											<UsersIcon className="size-4 text-[#B81F2F]" />
 											{group.group_name}
 										</h4>
 										<ul className="space-y-3">
@@ -400,7 +400,7 @@ export default function MovieReviews({ movieId }) {
 							})}
 						</div>
 					) : (
-						<p className="text-sm text-gray-500 dark:text-gray-400">
+						<p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
 							Ei vielä arvosteluja ryhmistäsi.
 						</p>
 					)}

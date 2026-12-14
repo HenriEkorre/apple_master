@@ -102,7 +102,7 @@ export default function Recommendations() {
 
       {!loading && !error && recommendations.length === 0 && (
         <p
-          className="mx-4 mt-3 text-sm text-gray-600 dark:text-gray-400"
+          className="mx-4 mt-3 text-sm text-[#5F565A] dark:text-[#A89FA3]"
           role="status"
         >
           Suosituksia ei ole vielä saatavilla. Arvioi elokuvia, jotta voimme
@@ -112,12 +112,12 @@ export default function Recommendations() {
 
       {error && (
         <div
-          className="mx-4 mt-3 text-sm text-red-700 dark:text-red-300"
+          className="mx-4 mt-3 text-sm text-[#C2410C] dark:text-[#FF7A45]"
           role="alert"
         >
           <p>Suosituksia ei voitu ladata juuri nyt.</p>
           <button
-            className="mt-3 rounded-lg border border-gray-400 px-4 py-2 text-gray-900 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-gray-600 dark:text-white dark:hover:bg-gray-800"
+            className="mt-3 rounded-lg border border-[#E3DAD6] px-4 py-2 text-[#1C1819] hover:bg-[#FAF7F5] focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-[#322C30] dark:text-[#F5F1EE] dark:hover:bg-[#181517]"
             type="button"
             onClick={fetchRecommendations}
           >

@@ -37,7 +37,7 @@ export default function NowPlayingStatus({ movieId }) {
 
   if (state.loading) {
     return (
-      <p className="text-sm text-gray-500 dark:text-gray-400 mt-4">
+      <p className="text-sm text-[#5F565A] dark:text-[#A89FA3] mt-4">
         Tarkistetaan teatteriesityksiä...
       </p>
     )
@@ -45,7 +45,7 @@ export default function NowPlayingStatus({ movieId }) {
 
   if (state.error) {
     return (
-      <p role="alert" className="text-sm text-red-500 mt-4">
+      <p role="alert" className="text-sm text-[#C2410C] mt-4">
         {state.error}
       </p>
     )
@@ -54,12 +54,12 @@ export default function NowPlayingStatus({ movieId }) {
   return (
     <div className="mt-4">
       {state.data?.in_theaters ? (
-        <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-sm font-medium">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#2E7D4A26] dark:bg-[#4CAF6A]/40 text-[#2E7D4A] dark:text-[#4CAF6A] border border-[#2E7D4A] dark:border-[#4CAF6A] text-sm font-medium">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#2E7D4A]" />
           <span>Elokuvateattereissa nyt (Suomi)</span>
         </div>
       ) : (
-        <p className="text-sm text-gray-600 dark:text-gray-400">
+        <p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
           Ei tällä hetkellä elokuvateattereissa Suomessa.
         </p>
       )}

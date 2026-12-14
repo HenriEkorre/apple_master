@@ -332,7 +332,7 @@ export default function GroupDetail() {
 
 	if (loading) {
 		return (
-			<div className="max-w-4xl mx-auto p-6 text-gray-900 dark:text-white text-center">
+			<div className="max-w-4xl mx-auto p-6 text-[#1C1819] dark:text-[#F5F1EE] text-center">
 				<p>Ladataan ryhmää...</p>
 			</div>
 		);
@@ -340,11 +340,11 @@ export default function GroupDetail() {
 
 	if (error || !group) {
 		return (
-			<div className="max-w-4xl mx-auto p-6 text-gray-900 dark:text-white">
+			<div className="max-w-4xl mx-auto p-6 text-[#1C1819] dark:text-[#F5F1EE]">
 				<p>{error || "Ryhmää ei löytynyt."}</p>
 				<Link
 					to="/groups"
-					className="text-indigo-600 dark:text-indigo-400 hover:underline mt-2 inline-block"
+					className="text-[#B81F2F] dark:text-[#FF4D5E] hover:underline mt-2 inline-block"
 				>
 					← Takaisin ryhmiin
 				</Link>
@@ -382,7 +382,7 @@ export default function GroupDetail() {
 		return (
 			<li
 				key={member.id}
-				className="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-gray-200 bg-gray-100 p-2.5 text-sm text-gray-700 dark:border-gray-700/50 dark:bg-gray-900/40 dark:text-gray-300"
+				className="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-[#E3DAD6] bg-[#FAF7F5] p-2.5 text-sm text-[#5F565A] dark:border-[#322C30]/50 dark:bg-[#0F0D0E]/40 dark:text-[#A89FA3]"
 			>
 				<span className="font-medium truncate min-w-0">
 					{member.username}
@@ -390,7 +390,7 @@ export default function GroupDetail() {
 				</span>
 
 				<div className="flex min-w-0 shrink-0 flex-wrap items-center justify-end gap-2">
-					<span className="text-xs px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-indigo-700 dark:text-indigo-300 uppercase font-semibold">
+					<span className="text-xs px-2 py-0.5 rounded bg-[#F3EEEB] dark:bg-[#231F22] text-[#B81F2F] dark:text-[#FF4D5E] uppercase font-semibold">
 						{isInvited ? "kutsuttu" : member.role}
 					</span>
 
@@ -407,7 +407,7 @@ export default function GroupDetail() {
 											member.role === "admin" ? "member" : "admin",
 										)
 									}
-									className="text-xs px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition cursor-pointer disabled:opacity-50"
+									className="text-xs px-2 py-0.5 rounded bg-[#F3EEEB] dark:bg-[#231F22] hover:bg-[#E3DAD6] dark:hover:bg-[#322C30] transition cursor-pointer disabled:opacity-50"
 								>
 									{member.role === "admin" ? "Poista admin" : "Nimeä admin"}
 								</button>
@@ -419,7 +419,7 @@ export default function GroupDetail() {
 									type="button"
 									disabled={busy}
 									onClick={() => handleRemoveMember(member)}
-									className="text-xs px-2 py-0.5 rounded bg-red-500/20 text-red-600 dark:text-red-400 hover:bg-red-500/30 transition cursor-pointer disabled:opacity-50"
+									className="text-xs px-2 py-0.5 rounded bg-[#C2410C]/20 text-[#C2410C] dark:text-[#FF7A45] hover:bg-[#C2410C]/30 transition cursor-pointer disabled:opacity-50"
 								>
 									{isInvited ? "Peru kutsu" : "Poista"}
 								</button>
@@ -437,7 +437,7 @@ export default function GroupDetail() {
 			return (
 				<button
 					onClick={openLeaveModal}
-					className="px-4 py-2 rounded-lg text-sm font-semibold bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/30 hover:bg-red-500/30 transition shrink-0 cursor-pointer"
+					className="px-4 py-2 rounded-lg text-sm font-semibold bg-[#C2410C]/20 text-[#C2410C] dark:text-[#FF7A45] border border-[#C2410C]/30 hover:bg-[#C2410C]/30 transition shrink-0 cursor-pointer"
 				>
 					Poistu ryhmästä
 				</button>
@@ -451,14 +451,14 @@ export default function GroupDetail() {
 					<button
 						onClick={handleAcceptInvitation}
 						disabled={respondBusy}
-						className="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow transition cursor-pointer disabled:opacity-50"
+						className="px-4 py-2 rounded-lg text-sm font-semibold bg-[#D62839] hover:bg-[#C41F31] text-[#F5F1EE] shadow transition cursor-pointer disabled:opacity-50"
 					>
 						Hyväksy kutsu
 					</button>
 					<button
 						onClick={handleDeclineInvitation}
 						disabled={respondBusy}
-						className="px-4 py-2 rounded-lg text-sm font-semibold bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition cursor-pointer disabled:opacity-50"
+						className="px-4 py-2 rounded-lg text-sm font-semibold bg-[#F3EEEB] dark:bg-[#231F22] hover:bg-[#E3DAD6] dark:hover:bg-[#322C30] transition cursor-pointer disabled:opacity-50"
 					>
 						Hylkää
 					</button>
@@ -469,7 +469,7 @@ export default function GroupDetail() {
 		// Suljettuun ryhmään pääsee vain kutsulla
 		if (isClosed) {
 			return (
-				<span className="text-xs text-amber-700 dark:text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-2 rounded-lg shrink-0">
+				<span className="text-xs text-[#B26F0A] dark:text-[#F5B83D] bg-[#B26F0A]/10 border border-[#B26F0A]/30 px-3 py-2 rounded-lg shrink-0">
 					Vain kutsulla
 				</span>
 			);
@@ -480,7 +480,7 @@ export default function GroupDetail() {
 			<button
 				onClick={handleJoinGroup}
 				disabled={joining}
-				className="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow transition shrink-0 cursor-pointer disabled:opacity-50"
+				className="px-4 py-2 rounded-lg text-sm font-semibold bg-[#D62839] hover:bg-[#C41F31] text-[#F5F1EE] shadow transition shrink-0 cursor-pointer disabled:opacity-50"
 			>
 				{joining ? "Liitytään..." : "Liity ryhmään"}
 			</button>
@@ -491,7 +491,7 @@ export default function GroupDetail() {
 		return (
 			<>
 				<div
-					className={`bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl flex gap-4 mb-6 flex-col justify-between p-6 md:flex-row md:items-center`}
+					className={`bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-xl flex gap-4 mb-6 flex-col justify-between p-6 md:flex-row md:items-center`}
 				>
 					<div className="min-w-0 ">
 						<div className="flex flex-wrap items-center gap-2 mb-2">
@@ -499,20 +499,20 @@ export default function GroupDetail() {
 							<span
 								className={`text-[10px] uppercase font-bold px-2.5 py-1 rounded ${
 									group.type === "public"
-										? "bg-emerald-500/20 text-emerald-700 dark:text-emerald-400"
-										: "bg-amber-500/20 text-amber-700 dark:text-amber-400"
+										? "bg-[#2E7D4A]/20 text-[#2E7D4A] dark:text-[#4CAF6A]"
+										: "bg-[#B26F0A]/20 text-[#B26F0A] dark:text-[#F5B83D]"
 								}`}
 							>
 								{group.type}
 							</span>
 						</div>
 						<p
-							className={`text-gray-700 dark:text-gray-300 text-sm break-words`}
+							className={`text-[#5F565A] dark:text-[#A89FA3] text-sm break-words`}
 						>
 							{group.description || "Ei kuvausta"}
 						</p>
 						{myStatus === "pending" && (
-							<p className="text-xs text-indigo-700 dark:text-indigo-300 mt-2">
+							<p className="text-xs text-[#B81F2F] dark:text-[#FF4D5E] mt-2">
 								Sinut on kutsuttu tähän ryhmään.
 							</p>
 						)}
@@ -525,17 +525,17 @@ export default function GroupDetail() {
 	};
 
 	const renderMembersPanel = () => (
-		<section className="min-w-0 rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800">
+		<section className="min-w-0 rounded-xl border border-[#E3DAD6] bg-[#FFFDFB] p-5 dark:border-[#322C30] dark:bg-[#181517]">
 			<h3 className="font-bold text-lg mb-3">Jäsenet</h3>
 
 			{memberError && (
-				<div className="mb-3 p-3 bg-red-500/20 border border-red-500/50 text-red-700 dark:text-red-300 text-xs rounded-xl">
+				<div className="mb-3 p-3 bg-[#C2410C]/20 border border-[#C2410C]/50 text-[#C2410C] dark:text-[#FF7A45] text-xs rounded-xl">
 					{memberError}
 				</div>
 			)}
 
 			{membersHidden ? (
-				<p className="text-sm text-gray-500 dark:text-gray-400">
+				<p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
 					Jäsenlista näkyy vain ryhmän jäsenille.
 					{group.member_count !== undefined &&
 						` Ryhmässä on ${group.member_count} jäsentä.`}
@@ -546,7 +546,7 @@ export default function GroupDetail() {
 
 					{isAdmin && invitedMembers.length > 0 && (
 						<div>
-							<h4 className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">
+							<h4 className="text-xs font-semibold uppercase tracking-wider text-[#5F565A] dark:text-[#A89FA3] mb-2">
 								Lähetetyt kutsut
 							</h4>
 							<ul className="space-y-2">
@@ -556,7 +556,7 @@ export default function GroupDetail() {
 					)}
 				</div>
 			) : (
-				<p className="text-sm text-gray-500 dark:text-gray-400">
+				<p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
 					Ei jäseniä vielä.
 				</p>
 			)}
@@ -564,9 +564,9 @@ export default function GroupDetail() {
 			{isAdmin && isClosed && (
 				<form
 					onSubmit={handleInvite}
-					className="mt-5 pt-4 border-t border-gray-200 dark:border-gray-700"
+					className="mt-5 pt-4 border-t border-[#E3DAD6] dark:border-[#322C30]"
 				>
-					<label className="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">
+					<label className="block text-xs font-semibold uppercase tracking-wider text-[#5F565A] dark:text-[#A89FA3] mb-2">
 						Kutsu käyttäjä
 					</label>
 					<div className="flex gap-2">
@@ -575,23 +575,23 @@ export default function GroupDetail() {
 							value={inviteUsername}
 							onChange={(e) => setInviteUsername(e.target.value)}
 							placeholder="Käyttäjänimi"
-							className="flex-1 min-w-0 px-3 py-2 bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500"
+							className="flex-1 min-w-0 px-3 py-2 bg-[#FAF7F5] dark:bg-[#0F0D0E] border border-[#E3DAD6] dark:border-[#322C30] rounded-lg text-[#1C1819] dark:text-[#F5F1EE] text-sm focus:outline-none focus:border-[#B81F2F]"
 						/>
 						<button
 							type="submit"
 							disabled={inviting || !inviteUsername.trim()}
-							className="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer disabled:opacity-50 shrink-0"
+							className="px-4 py-2 rounded-lg text-sm font-semibold bg-[#D62839] hover:bg-[#C41F31] text-[#F5F1EE] transition cursor-pointer disabled:opacity-50 shrink-0"
 						>
 							{inviting ? "Lähetetään..." : "Kutsu"}
 						</button>
 					</div>
 					{inviteError && (
-						<p className="mt-2 text-xs text-red-700 dark:text-red-300">
+						<p className="mt-2 text-xs text-[#C2410C] dark:text-[#FF7A45]">
 							{inviteError}
 						</p>
 					)}
 					{inviteSuccess && (
-						<p className="mt-2 text-xs text-emerald-700 dark:text-emerald-400">
+						<p className="mt-2 text-xs text-[#2E7D4A] dark:text-[#4CAF6A]">
 							{inviteSuccess}
 						</p>
 					)}
@@ -601,10 +601,10 @@ export default function GroupDetail() {
 	);
 
 	return (
-		<div className="mx-auto max-w-4xl p-4 md:p-6 text-gray-900 dark:text-white relative">
+		<div className="mx-auto max-w-4xl p-4 md:p-6 text-[#1C1819] dark:text-[#F5F1EE] relative">
 			<button
 				onClick={() => navigate(-1)}
-				className="text-sm bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-indigo-600 dark:text-indigo-400 font-semibold transition mb-6 inline-flex items-center gap-2 cursor-pointer"
+				className="text-sm bg-[#FFFDFB] dark:bg-[#181517] hover:bg-[#FAF7F5] dark:hover:bg-[#231F22] border border-[#E3DAD6] dark:border-[#322C30] px-4 py-2 rounded-lg text-[#B81F2F] dark:text-[#FF4D5E] font-semibold transition mb-6 inline-flex items-center gap-2 cursor-pointer"
 			>
 				← Takaisin
 			</button>
@@ -612,7 +612,7 @@ export default function GroupDetail() {
 			{isSuggestionOpen ? (
 				<div className="">
 					{actionError && (
-						<div className="rounded-xl border border-red-500/50 bg-red-500/20 p-3 text-xs text-red-700 dark:text-red-300">
+						<div className="rounded-xl border border-[#C2410C]/50 bg-[#C2410C]/20 p-3 text-xs text-[#C2410C] dark:text-[#FF7A45]">
 							{actionError}
 						</div>
 					)}
@@ -628,7 +628,7 @@ export default function GroupDetail() {
 					{renderGroupHeader()}
 
 					{actionError && (
-						<div className="mb-6 rounded-xl border border-red-500/50 bg-red-500/20 p-3 text-xs text-red-700 dark:text-red-300">
+						<div className="mb-6 rounded-xl border border-[#C2410C]/50 bg-[#C2410C]/20 p-3 text-xs text-[#C2410C] dark:text-[#FF7A45]">
 							{actionError}
 						</div>
 					)}
@@ -636,14 +636,14 @@ export default function GroupDetail() {
 					<div className="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
 						{renderMembersPanel()}
 
-						<section className="min-w-0 rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800">
+						<section className="min-w-0 rounded-xl border border-[#E3DAD6] bg-[#FFFDFB] p-5 dark:border-[#322C30] dark:bg-[#181517]">
 							<div className="mb-3 flex items-center justify-between gap-3">
 								<h3 className="font-bold text-lg">Ehdotukset</h3>
 								{isGroupMember && (
 									<button
 										type="button"
 										onClick={() => navigate(`/groups/${id}/suggestions/new`)}
-										className="shrink-0 cursor-pointer rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow transition hover:bg-indigo-700"
+										className="shrink-0 cursor-pointer rounded-lg bg-[#D62839] px-3 py-2 text-sm font-semibold text-[#F5F1EE] shadow transition hover:bg-[#C41F31]"
 									>
 										Luo ehdotus
 									</button>
@@ -651,19 +651,19 @@ export default function GroupDetail() {
 							</div>
 
 							{!canViewSuggestions ? (
-								<p className="text-sm text-gray-500 dark:text-gray-400">
+								<p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
 									Ehdotukset näkyvät vain ryhmän jäsenille.
 								</p>
 							) : suggestionsLoading && suggestions.length === 0 ? (
-								<p className="text-sm text-gray-500 dark:text-gray-400">
+								<p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
 									Ladataan ehdotuksia...
 								</p>
 							) : suggestionsError ? (
-								<p className="text-sm text-red-700 dark:text-red-300">
+								<p className="text-sm text-[#C2410C] dark:text-[#FF7A45]">
 									{suggestionsError}
 								</p>
 							) : suggestions.length === 0 ? (
-								<p className="text-sm text-gray-500 dark:text-gray-400">
+								<p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
 									Ryhmällä ei ole vielä elokuvaehdotuksia.
 								</p>
 							) : (
@@ -677,7 +677,7 @@ export default function GroupDetail() {
 										return (
 											<li
 												key={suggestion.id}
-												className="flex min-w-0 gap-3 rounded-lg border border-gray-200 bg-gray-100 p-3 dark:border-gray-700/50 dark:bg-gray-900/40"
+												className="flex min-w-0 gap-3 rounded-lg border border-[#E3DAD6] bg-[#FAF7F5] p-3 dark:border-[#322C30]/50 dark:bg-[#0F0D0E]/40"
 											>
 												<Link
 													to={`/movie/${suggestion.tmdb_movie_id}`}
@@ -691,7 +691,7 @@ export default function GroupDetail() {
 															className="h-20 w-14 rounded object-cover"
 														/>
 													) : (
-														<div className="h-20 w-14 rounded bg-gray-200 dark:bg-gray-700" />
+														<div className="h-20 w-14 rounded bg-[#F3EEEB] dark:bg-[#231F22]" />
 													)}
 												</Link>
 
@@ -701,21 +701,21 @@ export default function GroupDetail() {
 														onClick={() =>
 															setSelectedSuggestionId(suggestion.id)
 														}
-														className="block max-w-full cursor-pointer break-words text-left font-semibold hover:text-indigo-600 dark:hover:text-indigo-400"
+														className="block max-w-full cursor-pointer break-words text-left font-semibold hover:text-[#B81F2F] dark:hover:text-[#FF4D5E]"
 													>
 														{movie?.title || "Tuntematon elokuva"}
 													</button>
 													{movie?.release_date && (
-														<p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+														<p className="mt-0.5 text-xs text-[#5F565A] dark:text-[#A89FA3]">
 															{movie.release_date.slice(0, 4)}
 														</p>
 													)}
 													{suggestion.description_md && (
-														<p className="mt-2 line-clamp-3 whitespace-pre-wrap text-sm text-gray-700 dark:text-gray-300">
+														<p className="mt-2 line-clamp-3 whitespace-pre-wrap text-sm text-[#5F565A] dark:text-[#A89FA3]">
 															{suggestion.description_md}
 														</p>
 													)}
-													<p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+													<p className="mt-2 text-xs text-[#5F565A] dark:text-[#A89FA3]">
 														{suggestion.interest_count === 1
 															? "1 kiinnostunut"
 															: `${suggestion.interest_count ?? 0} kiinnostunutta`}
@@ -730,11 +730,11 @@ export default function GroupDetail() {
 					</div>
 
 					{/* Ryhmän listat säilyvät ehdotusten alapuolella koko sisällön leveydellä */}
-					<section className="mt-6 rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800">
+					<section className="mt-6 rounded-xl border border-[#E3DAD6] bg-[#FFFDFB] p-5 dark:border-[#322C30] dark:bg-[#181517]">
 						<div className="mb-4 flex items-center justify-between gap-3">
 							<div>
 								<h3 className="font-bold text-lg">Ryhmän listat</h3>
-								<p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+								<p className="mt-1 text-sm text-[#5F565A] dark:text-[#A89FA3]">
 									Ryhmän yhteiset elokuvalistat
 								</p>
 							</div>
@@ -743,7 +743,7 @@ export default function GroupDetail() {
 								<button
 									type="button"
 									onClick={() => setIsGroupListModalOpen(true)}
-									className="shrink-0 cursor-pointer rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow transition hover:bg-indigo-700"
+									className="shrink-0 cursor-pointer rounded-lg bg-[#D62839] px-4 py-2 text-sm font-semibold text-[#F5F1EE] shadow transition hover:bg-[#C41F31]"
 								>
 									+ Luo lista
 								</button>
@@ -751,19 +751,19 @@ export default function GroupDetail() {
 						</div>
 
 						{!group.isMember ? (
-							<p className="text-sm text-gray-500 dark:text-gray-400">
+							<p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
 								Ryhmän listat näkyvät vain ryhmän jäsenille.
 							</p>
 						) : listsLoading && groupLists.length === 0 ? (
-							<p className="text-sm text-gray-500 dark:text-gray-400">
+							<p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
 								Ladataan listoja...
 							</p>
 						) : listsError ? (
-							<p className="text-sm text-red-700 dark:text-red-300">
+							<p className="text-sm text-[#C2410C] dark:text-[#FF7A45]">
 								{listsError}
 							</p>
 						) : groupLists.length === 0 ? (
-							<p className="text-sm text-gray-500 dark:text-gray-400">
+							<p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
 								Ryhmällä ei ole vielä listoja.
 								{isAdmin && ' Luo ensimmäinen painamalla "+ Luo lista".'}
 							</p>
@@ -773,10 +773,10 @@ export default function GroupDetail() {
 									<li key={list.id}>
 										<Link
 											to={`/lists/${list.id}`}
-											className="flex items-center justify-between gap-3 rounded-lg border border-gray-200 bg-gray-100 p-2.5 transition hover:border-indigo-500/60 dark:border-gray-700/50 dark:bg-gray-900/40"
+											className="flex items-center justify-between gap-3 rounded-lg border border-[#E3DAD6] bg-[#FAF7F5] p-2.5 transition hover:border-[#B81F2F]/60 dark:border-[#322C30]/50 dark:bg-[#0F0D0E]/40"
 										>
 											<span className="truncate font-medium">{list.title}</span>
-											<span className="shrink-0 text-xs text-gray-500 dark:text-gray-400">
+											<span className="shrink-0 text-xs text-[#5F565A] dark:text-[#A89FA3]">
 												{list.movie_count === 1
 													? "1 elokuva"
 													: `${list.movie_count ?? 0} elokuvaa`}
@@ -798,30 +798,30 @@ export default function GroupDetail() {
 						if (e.target === e.currentTarget && !leaving) closeLeaveModal();
 					}}
 				>
-					<div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 w-full max-w-sm shadow-2xl">
+					<div className="bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-2xl p-6 w-full max-w-sm shadow-2xl">
 						<h2 className="text-lg font-bold mb-2">Poistu ryhmästä?</h2>
 
 						{isOnlyMember ? (
-							<p className="text-sm text-gray-700 dark:text-gray-300 mb-5">
+							<p className="text-sm text-[#5F565A] dark:text-[#A89FA3] mb-5">
 								Olet ryhmän <strong>{group.name}</strong> ainoa jäsen. Jos
 								poistut, ryhmä poistetaan pysyvästi.
 							</p>
 						) : (
-							<p className="text-sm text-gray-700 dark:text-gray-300 mb-5">
+							<p className="text-sm text-[#5F565A] dark:text-[#A89FA3] mb-5">
 								Haluatko varmasti poistua ryhmästä <strong>{group.name}</strong>
 								?{isClosed && " Takaisin pääset vain uudella kutsulla."}
 							</p>
 						)}
 
 						{isLastAdminWithOthers && (
-							<div className="mb-4 p-3 bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs rounded-xl">
+							<div className="mb-4 p-3 bg-[#B26F0A]/10 border border-[#B26F0A]/30 text-[#B26F0A] dark:text-[#F5B83D] text-xs rounded-xl">
 								Olet ryhmän ainoa ylläpitäjä. Nimeä ensin toinen ylläpitäjä
 								jäsenlistasta, jotta voit poistua.
 							</div>
 						)}
 
 						{leaveError && (
-							<div className="mb-4 p-3 bg-red-500/20 border border-red-500/50 text-red-700 dark:text-red-300 text-xs rounded-xl">
+							<div className="mb-4 p-3 bg-[#C2410C]/20 border border-[#C2410C]/50 text-[#C2410C] dark:text-[#FF7A45] text-xs rounded-xl">
 								{leaveError}
 							</div>
 						)}
@@ -831,7 +831,7 @@ export default function GroupDetail() {
 								type="button"
 								onClick={closeLeaveModal}
 								disabled={leaving}
-								className="px-4 py-2 rounded-xl text-sm font-semibold bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition cursor-pointer disabled:opacity-50"
+								className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#F3EEEB] dark:bg-[#231F22] hover:bg-[#E3DAD6] dark:hover:bg-[#322C30] transition cursor-pointer disabled:opacity-50"
 							>
 								Peruuta
 							</button>
@@ -839,7 +839,7 @@ export default function GroupDetail() {
 								type="button"
 								onClick={handleLeaveGroup}
 								disabled={leaving || isLastAdminWithOthers}
-								className="px-4 py-2 rounded-xl text-sm font-semibold bg-red-600 hover:bg-red-700 text-white transition cursor-pointer disabled:opacity-50"
+								className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#C2410C] hover:bg-[#C2410C] text-[#F5F1EE] transition cursor-pointer disabled:opacity-50"
 							>
 								{leaving
 									? "Poistutaan..."

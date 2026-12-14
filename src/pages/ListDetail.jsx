@@ -291,7 +291,7 @@ export default function ListDetail() {
 
   if (loading) {
     return (
-      <div className="max-w-5xl mx-auto p-6 text-gray-900 dark:text-white text-center">
+      <div className="max-w-5xl mx-auto p-6 text-[#1C1819] dark:text-[#F5F1EE] text-center">
         <p>Ladataan listaa...</p>
       </div>
     )
@@ -299,11 +299,11 @@ export default function ListDetail() {
 
   if (error || !list) {
     return (
-      <div className="max-w-5xl mx-auto p-6 text-gray-900 dark:text-white">
+      <div className="max-w-5xl mx-auto p-6 text-[#1C1819] dark:text-[#F5F1EE]">
         <p>{error || 'Listaa ei löytynyt.'}</p>
         <Link
           to="/lists"
-          className="text-indigo-600 dark:text-indigo-400 hover:underline mt-2 inline-block"
+          className="text-[#B81F2F] dark:text-[#FF4D5E] hover:underline mt-2 inline-block"
         >
           ← Takaisin listoihin
         </Link>
@@ -315,10 +315,10 @@ export default function ListDetail() {
   const showResults = query.trim().length >= 2
 
   return (
-    <div className="max-w-5xl mx-auto p-4 md:p-6 text-gray-900 dark:text-white">
+    <div className="max-w-5xl mx-auto p-4 md:p-6 text-[#1C1819] dark:text-[#F5F1EE]">
       <Link
       to={-1}
-      className="text-sm bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-indigo-600 dark:text-indigo-400 font-semibold transition mb-6 inline-flex items-center gap-2"
+      className="text-sm bg-[#FFFDFB] dark:bg-[#181517] hover:bg-[#FAF7F5] dark:hover:bg-[#231F22] border border-[#E3DAD6] dark:border-[#322C30] px-4 py-2 rounded-lg text-[#B81F2F] dark:text-[#FF4D5E] font-semibold transition mb-6 inline-flex items-center gap-2"
     >
       ← Takaisin
     </Link>
@@ -329,7 +329,7 @@ export default function ListDetail() {
           <form onSubmit={handleRename} noValidate>
             <label
               htmlFor="rename-title"
-              className="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1"
+              className="block text-xs font-semibold uppercase tracking-wider text-[#5F565A] dark:text-[#A89FA3] mb-1"
             >
               Listan nimi
             </label>
@@ -348,15 +348,15 @@ export default function ListDetail() {
                   if (e.key === 'Escape') cancelRename()
                 }}
                 aria-invalid={titleError ? 'true' : 'false'}
-                className={`flex-1 min-w-0 px-3.5 py-2.5 bg-gray-100 dark:bg-gray-900 border rounded-xl text-gray-900 dark:text-white text-lg font-bold focus:outline-none focus:border-indigo-500 ${
-                  titleError ? 'border-red-500/70' : 'border-gray-200 dark:border-gray-700'
+                className={`flex-1 min-w-0 px-3.5 py-2.5 bg-[#FAF7F5] dark:bg-[#0F0D0E] border rounded-xl text-[#1C1819] dark:text-[#F5F1EE] text-lg font-bold focus:outline-none focus:border-[#B81F2F] ${
+                  titleError ? 'border-[#C2410C]/70' : 'border-[#E3DAD6] dark:border-[#322C30]'
                 }`}
               />
               <div className="flex gap-2 shrink-0">
                 <button
                   type="submit"
                   disabled={savingTitle}
-                  className="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#D62839] hover:bg-[#C41F31] text-[#F5F1EE] transition cursor-pointer disabled:opacity-50"
                 >
                   {savingTitle ? 'Tallennetaan...' : 'Tallenna'}
                 </button>
@@ -364,28 +364,28 @@ export default function ListDetail() {
                   type="button"
                   onClick={cancelRename}
                   disabled={savingTitle}
-                  className="px-4 py-2 rounded-xl text-sm font-semibold bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-900 dark:text-white transition cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#F3EEEB] dark:bg-[#231F22] hover:bg-[#E3DAD6] dark:hover:bg-[#322C30] text-[#1C1819] dark:text-[#F5F1EE] transition cursor-pointer disabled:opacity-50"
                 >
                   Peruuta
                 </button>
               </div>
             </div>
             {titleError && (
-              <p className="mt-2 text-xs text-red-600 dark:text-red-300">{titleError}</p>
+              <p className="mt-2 text-xs text-[#C2410C] dark:text-[#FF7A45]">{titleError}</p>
             )}
           </form>
         ) : (
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
             <div className="min-w-0">
               <h1 className="text-2xl font-bold break-words">{list.title}</h1>
-              <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+              <p className="text-sm text-[#5F565A] dark:text-[#A89FA3] mt-1">
                 {list.movies.length === 1
                   ? '1 elokuva'
                   : `${list.movies.length} elokuvaa`}
               </p>
               {/* Käyttäjän omistaman listan näkyvyys ja valitut ryhmät */}
               {list.owner_type === 'user' && (
-                <div className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                <div className="mt-2 text-sm text-[#5F565A] dark:text-[#A89FA3]">
                   <p>
                     {list.visibility === 'shared'
                       ? 'Jaettu ryhmille'
@@ -408,7 +408,7 @@ export default function ListDetail() {
                   <button
                     type="button"
                     onClick={() => setIsSharingModalOpen(true)}
-                    className="px-4 py-2 rounded-lg text-sm font-semibold bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white transition cursor-pointer"
+                    className="px-4 py-2 rounded-lg text-sm font-semibold bg-[#FFFDFB] dark:bg-[#181517] hover:bg-[#FAF7F5] dark:hover:bg-[#231F22] border border-[#E3DAD6] dark:border-[#322C30] text-[#1C1819] dark:text-[#F5F1EE] transition cursor-pointer"
                   >
                     Muokkaa näkyvyyttä
                   </button>
@@ -416,14 +416,14 @@ export default function ListDetail() {
                 <button
                   type="button"
                   onClick={startRename}
-                  className="px-4 py-2 rounded-lg text-sm font-semibold bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white transition cursor-pointer"
+                  className="px-4 py-2 rounded-lg text-sm font-semibold bg-[#FFFDFB] dark:bg-[#181517] hover:bg-[#FAF7F5] dark:hover:bg-[#231F22] border border-[#E3DAD6] dark:border-[#322C30] text-[#1C1819] dark:text-[#F5F1EE] transition cursor-pointer"
                 >
                   Nimeä uudelleen
                 </button>
                 <button
                   type="button"
                   onClick={openDeleteModal}
-                  className="px-4 py-2 rounded-lg text-sm font-semibold bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/30 hover:bg-red-500/30 transition cursor-pointer"
+                  className="px-4 py-2 rounded-lg text-sm font-semibold bg-[#C2410C]/20 text-[#C2410C] dark:text-[#FF7A45] border border-[#C2410C]/30 hover:bg-[#C2410C]/30 transition cursor-pointer"
                 >
                   Poista lista
                 </button>
@@ -435,10 +435,10 @@ export default function ListDetail() {
 
       {/* Elokuvan lisäys hakemalla */}
       {list.can_manage && (
-        <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4 mb-6">
+        <div className="bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-xl p-4 mb-6">
           <label
             htmlFor="add-movie"
-            className="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2"
+            className="block text-xs font-semibold uppercase tracking-wider text-[#5F565A] dark:text-[#A89FA3] mb-2"
           >
             Lisää elokuva listalle
           </label>
@@ -451,19 +451,19 @@ export default function ListDetail() {
               setSearchError(null)
             }}
             placeholder="Hae elokuvaa nimellä..."
-            className="w-full px-3.5 py-2.5 bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500"
+            className="w-full px-3.5 py-2.5 bg-[#FAF7F5] dark:bg-[#0F0D0E] border border-[#E3DAD6] dark:border-[#322C30] rounded-xl text-[#1C1819] dark:text-[#F5F1EE] text-sm focus:outline-none focus:border-[#B81F2F]"
           />
 
           {searchError && (
-            <p className="mt-2 text-xs text-red-600 dark:text-red-300">{searchError}</p>
+            <p className="mt-2 text-xs text-[#C2410C] dark:text-[#FF7A45]">{searchError}</p>
           )}
 
           {showResults && (
             <div className="mt-3">
               {searching ? (
-                <p className="text-sm text-gray-500 dark:text-gray-400">Haetaan...</p>
+                <p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">Haetaan...</p>
               ) : results.length === 0 ? (
-                <p className="text-sm text-gray-500 dark:text-gray-400">
+                <p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
                   Ei hakutuloksia.
                 </p>
               ) : (
@@ -474,7 +474,7 @@ export default function ListDetail() {
                     return (
                       <li
                         key={movie.id}
-                        className="flex items-center gap-3 p-2 rounded-lg bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-700/50"
+                        className="flex items-center gap-3 p-2 rounded-lg bg-[#F3EEEB] dark:bg-[#0F0D0E]/40 border border-[#E3DAD6] dark:border-[#322C30]/50"
                       >
                         {movie.poster_path ? (
                           <img
@@ -483,12 +483,12 @@ export default function ListDetail() {
                             className="w-10 h-14 object-cover rounded shrink-0"
                           />
                         ) : (
-                          <div className="w-10 h-14 rounded bg-gray-200 dark:bg-gray-700 shrink-0" />
+                          <div className="w-10 h-14 rounded bg-[#F3EEEB] dark:bg-[#231F22] shrink-0" />
                         )}
 
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-semibold truncate">{movie.title}</p>
-                          <p className="text-xs text-gray-500 dark:text-gray-400">
+                          <p className="text-xs text-[#5F565A] dark:text-[#A89FA3]">
                             {movie.release_date
                               ? movie.release_date.split('-')[0]
                               : 'Ei vuotta'}
@@ -496,7 +496,7 @@ export default function ListDetail() {
                         </div>
 
                         {alreadyInList ? (
-                          <span className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold shrink-0">
+                          <span className="text-xs text-[#2E7D4A] dark:text-[#4CAF6A] font-semibold shrink-0">
                             Listalla
                           </span>
                         ) : (
@@ -504,7 +504,7 @@ export default function ListDetail() {
                             type="button"
                             onClick={() => handleAddMovie(movie)}
                             disabled={addingId === movie.id}
-                            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer disabled:opacity-50 shrink-0"
+                            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#D62839] hover:bg-[#C41F31] text-[#F5F1EE] transition cursor-pointer disabled:opacity-50 shrink-0"
                           >
                             {addingId === movie.id ? 'Lisätään...' : '+ Lisää'}
                           </button>
@@ -520,14 +520,14 @@ export default function ListDetail() {
       )}
 
       {actionError && !movieToRemove && (
-        <div className="mb-4 p-3 bg-red-500/20 border border-red-500/50 text-red-700 dark:text-red-300 text-xs rounded-xl">
+        <div className="mb-4 p-3 bg-[#C2410C]/20 border border-[#C2410C]/50 text-[#C2410C] dark:text-[#FF7A45] text-xs rounded-xl">
           {actionError}
         </div>
       )}
 
       {/* Listan elokuvat */}
       {list.movies.length === 0 ? (
-        <div className="text-center py-12 bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700/50 rounded-xl text-gray-500 dark:text-gray-400 text-sm">
+        <div className="text-center py-12 bg-[#F3EEEB] dark:bg-[#181517]/50 border border-[#E3DAD6] dark:border-[#322C30]/50 rounded-xl text-[#5F565A] dark:text-[#A89FA3] text-sm">
           Listalla ei ole vielä elokuvia. Hae elokuvia yllä olevasta kentästä.
         </div>
       ) : (
@@ -535,7 +535,7 @@ export default function ListDetail() {
           {list.movies.map((movie) => (
             <div key={movie.id} className="relative">
               {movie.unavailable ? (
-                <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl aspect-[2/3] flex items-center justify-center text-center p-4 text-xs text-gray-500 dark:text-gray-400">
+                <div className="bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-xl aspect-[2/3] flex items-center justify-center text-center p-4 text-xs text-[#5F565A] dark:text-[#A89FA3]">
                   Elokuvan tietoja ei saatu ladattua (tunnus {movie.id})
                 </div>
               ) : (
@@ -548,7 +548,7 @@ export default function ListDetail() {
                   onClick={() => openRemoveMovieModal(movie)}
                   disabled={removingId === movie.id}
                   aria-label={`Poista ${movie.title || 'elokuva'} listalta`}
-                  className="absolute top-2 right-2 z-10 px-2 py-1 rounded-lg text-xs font-semibold bg-black/70 hover:bg-red-600 text-white transition cursor-pointer disabled:opacity-50"
+                  className="absolute top-2 right-2 z-10 px-2 py-1 rounded-lg text-xs font-semibold bg-black/70 hover:bg-[#C2410C] text-[#F5F1EE] transition cursor-pointer disabled:opacity-50"
                 >
                   {removingId === movie.id ? (
                     '...'
@@ -576,19 +576,19 @@ export default function ListDetail() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="remove-movie-title"
-            className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 w-full max-w-sm shadow-2xl text-gray-900 dark:text-white"
+            className="bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-2xl p-6 w-full max-w-sm shadow-2xl text-[#1C1819] dark:text-[#F5F1EE]"
           >
             <h2 id="remove-movie-title" className="text-lg font-bold mb-2">
               Poistetaanko elokuva?
             </h2>
-            <p className="text-sm text-gray-700 dark:text-gray-300 mb-5">
+            <p className="text-sm text-[#5F565A] dark:text-[#A89FA3] mb-5">
               Poistetaanko elokuva{' '}
               <strong>{movieToRemove.title || 'tämä elokuva'}</strong> listalta{' '}
               <strong>{list.title}</strong>?
             </p>
 
             {actionError && (
-              <div className="mb-4 p-3 bg-red-500/20 border border-red-500/50 text-red-700 dark:text-red-300 text-xs rounded-xl">
+              <div className="mb-4 p-3 bg-[#C2410C]/20 border border-[#C2410C]/50 text-[#C2410C] dark:text-[#FF7A45] text-xs rounded-xl">
                 {actionError}
               </div>
             )}
@@ -598,7 +598,7 @@ export default function ListDetail() {
                 type="button"
                 onClick={closeRemoveMovieModal}
                 disabled={Boolean(removingId)}
-                className="px-4 py-2 rounded-xl text-sm font-semibold bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-900 dark:text-white transition cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#F3EEEB] dark:bg-[#231F22] hover:bg-[#E3DAD6] dark:hover:bg-[#322C30] text-[#1C1819] dark:text-[#F5F1EE] transition cursor-pointer disabled:opacity-50"
               >
                 Peruuta
               </button>
@@ -606,7 +606,7 @@ export default function ListDetail() {
                 type="button"
                 onClick={confirmRemoveMovie}
                 disabled={Boolean(removingId)}
-                className="px-4 py-2 rounded-xl text-sm font-semibold bg-red-600 hover:bg-red-700 text-white transition cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#C2410C] hover:bg-[#C2410C] text-[#F5F1EE] transition cursor-pointer disabled:opacity-50"
               >
                 {removingId === movieToRemove.id ? 'Poistetaan...' : 'Poista'}
               </button>
@@ -627,12 +627,12 @@ export default function ListDetail() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-list-title"
-            className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 w-full max-w-sm shadow-2xl text-gray-900 dark:text-white"
+            className="bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-2xl p-6 w-full max-w-sm shadow-2xl text-[#1C1819] dark:text-[#F5F1EE]"
           >
             <h2 id="delete-list-title" className="text-lg font-bold mb-2">
               Poistetaanko lista?
             </h2>
-            <p className="text-sm text-gray-700 dark:text-gray-300 mb-5">
+            <p className="text-sm text-[#5F565A] dark:text-[#A89FA3] mb-5">
               Lista <strong>{list.title}</strong>
               {list.movies.length > 0 &&
                 ` ja sen ${list.movies.length} elokuvaa`}{' '}
@@ -640,7 +640,7 @@ export default function ListDetail() {
             </p>
 
             {deleteError && (
-              <div className="mb-4 p-3 bg-red-500/20 border border-red-500/50 text-red-700 dark:text-red-300 text-xs rounded-xl">
+              <div className="mb-4 p-3 bg-[#C2410C]/20 border border-[#C2410C]/50 text-[#C2410C] dark:text-[#FF7A45] text-xs rounded-xl">
                 {deleteError}
               </div>
             )}
@@ -650,7 +650,7 @@ export default function ListDetail() {
                 type="button"
                 onClick={closeDeleteModal}
                 disabled={deleting}
-                className="px-4 py-2 rounded-xl text-sm font-semibold bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-900 dark:text-white transition cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#F3EEEB] dark:bg-[#231F22] hover:bg-[#E3DAD6] dark:hover:bg-[#322C30] text-[#1C1819] dark:text-[#F5F1EE] transition cursor-pointer disabled:opacity-50"
               >
                 Peruuta
               </button>
@@ -658,7 +658,7 @@ export default function ListDetail() {
                 type="button"
                 onClick={handleDeleteList}
                 disabled={deleting}
-                className="px-4 py-2 rounded-xl text-sm font-semibold bg-red-600 hover:bg-red-700 text-white transition cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#C2410C] hover:bg-[#C2410C] text-[#F5F1EE] transition cursor-pointer disabled:opacity-50"
               >
                 {deleting ? 'Poistetaan...' : 'Poista lista'}
               </button>

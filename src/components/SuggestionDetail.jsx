@@ -24,18 +24,18 @@ function ChatBubble({ author, children, movie, opening = false, createdAt }) {
 
 	if (opening) {
 		return (
-			<article className="w-full rounded-xl border border-gray-200 bg-gray-50 p-4 text-gray-900 dark:border-gray-700 dark:bg-gray-900/60 dark:text-gray-100">
+			<article className="w-full rounded-xl border border-[#E3DAD6] bg-[#F3EEEB] p-4 text-[#1C1819] dark:border-[#322C30] dark:bg-[#0F0D0E]/60 dark:text-[#A89FA3]">
 				<div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(110px,0.65fr)_minmax(0,2fr)_minmax(180px,220px)]">
-					<div className="flex items-start gap-2 border-b border-gray-200 pb-3 md:h-full md:flex-col md:items-start md:border-b-0 md:border-r md:pb-0 md:pr-4 dark:border-gray-700">
-						<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700 dark:bg-indigo-900 dark:text-indigo-200">
+					<div className="flex items-start gap-2 border-b border-[#E3DAD6] pb-3 md:h-full md:flex-col md:items-start md:border-b-0 md:border-r md:pb-0 md:pr-4 dark:border-[#322C30]">
+						<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#D6283926] text-sm font-bold text-[#B81F2F] dark:bg-[#B81F2F] dark:text-[#FF4D5E]">
 							{author.slice(0, 1)}
 						</span>
 						<div className="md:text-left">
-							<p className="text-xs font-semibold text-gray-800 dark:text-gray-100">
+							<p className="text-xs font-semibold text-[#1C1819] dark:text-[#A89FA3]">
 								{author}
 							</p>
 							{timestamp && (
-								<p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
+								<p className="mt-1 text-[11px] text-[#5F565A] dark:text-[#A89FA3]">
 									{timestamp}
 								</p>
 							)}
@@ -54,22 +54,22 @@ function ChatBubble({ author, children, movie, opening = false, createdAt }) {
 	}
 
 	return (
-		<article className="flex gap-3 border-b border-gray-100 pb-4 last:border-b-0 dark:border-gray-700/70">
-			<span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xs font-bold text-gray-600 dark:bg-gray-700 dark:text-gray-200">
+		<article className="flex gap-3 border-b border-[#F3EEEB] pb-4 last:border-b-0 dark:border-[#322C30]/70">
+			<span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FAF7F5] text-xs font-bold text-[#5F565A] dark:bg-[#231F22] dark:text-[#A89FA3]">
 				{author.slice(0, 1)}
 			</span>
 			<div className="min-w-0 flex-1">
 				<div className="mb-1 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-					<p className="text-sm font-semibold text-gray-800 dark:text-gray-100">
+					<p className="text-sm font-semibold text-[#1C1819] dark:text-[#A89FA3]">
 						{author}
 					</p>
 					{timestamp && (
-						<p className="text-xs text-gray-500 dark:text-gray-400">
+						<p className="text-xs text-[#5F565A] dark:text-[#A89FA3]">
 							{timestamp}
 						</p>
 					)}
 				</div>
-				<p className="whitespace-pre-wrap break-words text-sm leading-6 text-gray-700 dark:text-gray-300">
+				<p className="whitespace-pre-wrap break-words text-sm leading-6 text-[#5F565A] dark:text-[#A89FA3]">
 					{children}
 				</p>
 			</div>
@@ -163,31 +163,31 @@ export default function SuggestionDetail({
 	const suggestion = detail?.suggestion;
 	const movie = suggestion?.movie;
 	return (
-		<section className="flex min-h-[70vh] w-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
-			<article className="shrink-0 border-b border-gray-200 p-5 dark:border-gray-700">
+		<section className="flex min-h-[70vh] w-full flex-col overflow-hidden rounded-xl border border-[#E3DAD6] bg-[#FFFDFB] shadow-sm dark:border-[#322C30] dark:bg-[#181517]">
+			<article className="shrink-0 border-b border-[#E3DAD6] p-5 dark:border-[#322C30]">
 				<nav aria-label="Murupolku" className="mb-3">
 					<button
 						type="button"
 						onClick={onBack}
-						className="cursor-pointer text-sm font-medium text-gray-500 transition hover:text-indigo-600 dark:text-gray-400 dark:hover:text-indigo-400"
+						className="cursor-pointer text-sm font-medium text-[#5F565A] transition hover:text-[#B81F2F] dark:text-[#A89FA3] dark:hover:text-[#FF4D5E]"
 					>
 						Ryhmän ehdotukset
 					</button>
-					<span className="mx-2 text-gray-400 dark:text-gray-600">/</span>
-					<span className="text-sm text-gray-500 dark:text-gray-400">
+					<span className="mx-2 text-[#8C8387] dark:text-[#A89FA3]">/</span>
+					<span className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
 						Keskustelu
 					</span>
 				</nav>
 
 				{loading ? (
-					<p className="text-sm text-gray-500 dark:text-gray-400">
+					<p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
 						Ladataan ehdotusta...
 					</p>
 				) : error ? (
-					<p className="text-sm text-red-600 dark:text-red-300">{error}</p>
+					<p className="text-sm text-[#C2410C] dark:text-[#FF7A45]">{error}</p>
 				) : (
 					<>
-						<h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+						<h1 className="text-2xl font-bold text-[#1C1819] dark:text-[#A89FA3]">
 							{movie?.title || "Tuntematon elokuva"}
 						</h1>
 						{movie && (
@@ -195,8 +195,8 @@ export default function SuggestionDetail({
 								<MovieCard movie={movie} compact />
 							</div>
 						)}
-						<div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-500 dark:text-gray-400">
-							<span className="font-medium text-indigo-600 dark:text-indigo-400">
+						<div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[#5F565A] dark:text-[#A89FA3]">
+							<span className="font-medium text-[#B81F2F] dark:text-[#FF4D5E]">
 								{Number(suggestion?.author_id) === Number(userId)
 									? "Sinä"
 									: "k"}
@@ -224,7 +224,7 @@ export default function SuggestionDetail({
 				aria-label="Ehdotuksen vastaukset"
 			>
 				{loading ? (
-					<p className="text-center text-sm text-gray-500 dark:text-gray-400">
+					<p className="text-center text-sm text-[#5F565A] dark:text-[#A89FA3]">
 						Ladataan keskustelua...
 					</p>
 				) : error ? null : (
@@ -245,16 +245,16 @@ export default function SuggestionDetail({
 						)}
 
 						<section>
-							<div className="mb-4 flex items-center justify-between border-b border-gray-200 pb-3 dark:border-gray-700">
-								<h2 className="font-semibold text-gray-900 dark:text-gray-100">
+							<div className="mb-4 flex items-center justify-between border-b border-[#E3DAD6] pb-3 dark:border-[#322C30]">
+								<h2 className="font-semibold text-[#1C1819] dark:text-[#A89FA3]">
 									Vastaukset
 								</h2>
-								<span className="text-xs text-gray-500 dark:text-gray-400">
+								<span className="text-xs text-[#5F565A] dark:text-[#A89FA3]">
 									{replies.length}
 								</span>
 							</div>
 							{replies.length === 0 ? (
-								<p className="py-3 text-center text-sm text-gray-500 dark:text-gray-400">
+								<p className="py-3 text-center text-sm text-[#5F565A] dark:text-[#A89FA3]">
 									Ei vielä vastauksia.
 								</p>
 							) : (
@@ -282,11 +282,11 @@ export default function SuggestionDetail({
 				<div ref={repliesEndRef} />
 			</div>
 
-			<div className="shrink-0 border-t border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-900/40">
+			<div className="shrink-0 border-t border-[#E3DAD6] bg-[#F3EEEB] p-4 dark:border-[#322C30] dark:bg-[#0F0D0E]/40">
 				{canReply ? (
 					<form onSubmit={handleSubmit}>
 						<div className="flex items-start gap-3">
-							<div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-900 dark:text-indigo-200">
+							<div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#D6283926] text-xs font-bold text-[#B81F2F] dark:bg-[#B81F2F] dark:text-[#FF4D5E]">
 								S
 							</div>
 							<div className="min-w-0 flex-1">
@@ -304,15 +304,15 @@ export default function SuggestionDetail({
 									rows={3}
 									placeholder="Kirjoita vastaus..."
 									disabled={sending || loading || Boolean(error)}
-									className="w-full resize-y rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none disabled:opacity-60 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
+									className="w-full resize-y rounded-lg border border-[#E3DAD6] bg-[#FFFDFB] px-3 py-2.5 text-sm text-[#1C1819] shadow-sm focus:border-[#B81F2F] focus:outline-none disabled:opacity-60 dark:border-[#322C30] dark:bg-[#181517] dark:text-[#F5F1EE]"
 								/>
 								<div className="mt-2 flex items-center justify-between gap-3">
 									{replyError ? (
-										<p className="text-xs text-red-600 dark:text-red-300">
+										<p className="text-xs text-[#C2410C] dark:text-[#FF7A45]">
 											{replyError}
 										</p>
 									) : (
-										<p className="text-xs text-gray-500 dark:text-gray-400">
+										<p className="text-xs text-[#5F565A] dark:text-[#A89FA3]">
 											Enintään 5000 merkkiä
 										</p>
 									)}
@@ -321,7 +321,7 @@ export default function SuggestionDetail({
 										disabled={
 											sending || !reply.trim() || loading || Boolean(error)
 										}
-										className="shrink-0 cursor-pointer rounded-lg bg-gray-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-gray-700 disabled:opacity-50 dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-white"
+										className="shrink-0 cursor-pointer rounded-lg bg-[#0F0D0E] px-4 py-2 text-sm font-semibold text-[#F5F1EE] transition hover:bg-[#F3EEEB] disabled:opacity-50 dark:bg-[#231F22] dark:text-[#F5F1EE] dark:hover:bg-[#181517]"
 									>
 										{sending ? "Lähetetään..." : "Vastaa"}
 									</button>
@@ -330,7 +330,7 @@ export default function SuggestionDetail({
 						</div>
 					</form>
 				) : (
-					<p className="text-center text-sm text-gray-500 dark:text-gray-400">
+					<p className="text-center text-sm text-[#5F565A] dark:text-[#A89FA3]">
 						Liity ryhmään osallistuaksesi keskusteluun.
 					</p>
 				)}
