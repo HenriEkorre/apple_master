@@ -12,7 +12,7 @@ export default function MovieCard({ movie, compact = false }) {
     return (
       <Link
         to={`/movie/${movie.id}`}
-        className="flex h-[60px] w-full items-center gap-2 overflow-hidden rounded-lg border border-gray-200 bg-white transition hover:border-indigo-500 dark:border-gray-700 dark:bg-gray-800"
+        className="flex h-[60px] w-full items-center gap-2 overflow-hidden rounded-lg border border-[#E3DAD6] bg-[#FFFDFB] transition hover:border-[#B81F2F] dark:border-[#322C30] dark:bg-[#181517]"
       >
         <img
           src={imageUrl}
@@ -21,11 +21,11 @@ export default function MovieCard({ movie, compact = false }) {
           loading="lazy"
         />
         <span className="min-w-0 px-2">
-          <span className="block line-clamp-2 text-sm font-semibold text-gray-900 dark:text-white">
+          <span className="block line-clamp-2 text-sm font-semibold text-[#1C1819] dark:text-[#F5F1EE]">
             {movie.title || movie.name}
           </span>
           {movie.release_date && (
-            <span className="block text-xs text-gray-500 dark:text-gray-400">
+            <span className="block text-xs text-[#5F565A] dark:text-[#A89FA3]">
               {movie.release_date.split('-')[0]}
             </span>
           )}
@@ -71,10 +71,10 @@ export default function MovieCard({ movie, compact = false }) {
     // Koko kortti toimii linkkinä reitille /movie/:id
     <Link
       to={`/movie/${movie.id}`}
-      className="h-full bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden shadow-lg border border-gray-700/60 hover:border-indigo-500 transition-all duration-300 flex flex-col group block"
+      className="h-full bg-[#FFFDFB] dark:bg-[#181517] border-b border-[#E3DAD6] dark:border-[#322C30] rounded-xl overflow-hidden shadow-lg border border-[#E3DAD6]/60 hover:border-[#B81F2F] transition-all duration-300 flex flex-col group block"
     >
       {/* Elokuvan juliste / Kuva */}
-      <div className="relative aspect-[2/3] overflow-hidden bg-gray-900">
+      <div className="relative aspect-[2/3] overflow-hidden bg-[#0F0D0E]">
         <img
           src={imageUrl}
           alt={movie.title || movie.name}
@@ -83,8 +83,8 @@ export default function MovieCard({ movie, compact = false }) {
         />
 
         {isInTheaters && (
-          <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-600/95 text-white text-[11px] font-semibold shadow-md">
-            <span className="w-2 h-2 rounded-full bg-white" />
+          <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#2E7D4A]/95 text-[#F5F1EE] text-[11px] font-semibold shadow-md">
+            <span className="w-2 h-2 rounded-full bg-[#FFFDFB]" />
             Teattereissa nyt
           </span>
         )}
@@ -93,36 +93,36 @@ export default function MovieCard({ movie, compact = false }) {
       {/* Tiedot */}
       <div className="p-4 flex flex-col flex-1 justify-between">
         <div>
-          <h3 className="font-semibold text-gray-900 dark:text-white text-base line-clamp-1 group-hover:text-indigo-400 transition-colors">
+          <h3 className="font-semibold text-[#1C1819] dark:text-[#F5F1EE] text-base line-clamp-1 group-hover:text-[#B81F2F] transition-colors">
             {movie.title || movie.name}
           </h3>
-          <p className="text-xs text-gray-900 dark:text-white mt-1 mb-3">
+          <p className="text-xs text-[#1C1819] dark:text-[#F5F1EE] mt-1 mb-3">
             {movie.release_date
               ? movie.release_date.split('-')[0]
               : 'Ei julkaisupäivää'}
           </p>
 
           {/* Arviot eriteltynä */}
-          <div className="space-y-1.5 bg-white dark:bg-gray-900 p-2.5 rounded-lg border border-gray-200 dark:border-gray-700/50 text-gray-800 dark:text-gray-200 text-xs">
-            <div className="flex items-center justify-between text-gray-300">
-              <span className="flex items-center gap-1 text-xs text-gray-900 dark:text-white">
+          <div className="space-y-1.5 bg-[#FFFDFB] dark:bg-[#0F0D0E] p-2.5 rounded-lg border border-[#E3DAD6] dark:border-[#322C30]/50 text-[#1C1819] dark:text-[#A89FA3] text-xs">
+            <div className="flex items-center justify-between text-[#8C8387]">
+              <span className="flex items-center gap-1 text-xs text-[#1C1819] dark:text-[#F5F1EE]">
                 Kaikki:
                 <span
                   title={globalRatingDescription}
                   aria-label={globalRatingDescription}
                   role="img"
-                  className="text-amber-400"
+                  className="text-[#B26F0A]"
                 >
                   <StarIcon className="size-3" />
                 </span>
               </span>
-              <span className="font-semibold text-amber-400">
+              <span className="font-semibold text-[#B26F0A]">
                 {globalRatingLabel} / 5
               </span>
             </div>
-            <div className="flex items-center justify-between text-gray-300">
-              <span className="text-xs text-gray-900 dark:text-white">Kaverit:</span>
-              <span className="font-semibold text-indigo-400">
+            <div className="flex items-center justify-between text-[#8C8387]">
+              <span className="text-xs text-[#1C1819] dark:text-[#F5F1EE]">Kaverit:</span>
+              <span className="font-semibold text-[#B81F2F]">
                 {friendsRating} / 5
               </span>
             </div>
@@ -140,7 +140,7 @@ export default function MovieCard({ movie, compact = false }) {
                   src={provider.logo_url}
                   alt={provider.provider_name}
                   title={provider.provider_name}
-                  className="w-6 h-6 rounded-md object-cover border border-gray-200 dark:border-gray-700 shrink-0"
+                  className="w-6 h-6 rounded-md object-cover border border-[#E3DAD6] dark:border-[#322C30] shrink-0"
                   loading="lazy"
                 />
               ) : null,
@@ -149,7 +149,7 @@ export default function MovieCard({ movie, compact = false }) {
         </div>
 
         {/* katso tiedot */}
-        <div className="mt-4 w-full py-2 bg-gray-800/50 group-hover:bg-indigo-600 text-gray-300 group-hover:text-white text-xs font-medium rounded-lg transition text-center">
+        <div className="mt-4 w-full py-2 bg-[#181517]/50 group-hover:bg-[#D62839] text-[#8C8387] group-hover:text-[#F5F1EE] text-xs font-medium rounded-lg transition text-center">
           Katso tiedot
         </div>
       </div>

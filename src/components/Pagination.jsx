@@ -23,8 +23,8 @@ export default function Pagination({ page, totalPages, onPageChange, disabled = 
   const baseButton =
     'min-w-9 h-9 px-3 rounded-lg text-sm font-semibold border transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed'
   const idleButton =
-    'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
-  const activeButton = 'bg-indigo-600 border-indigo-600 text-white'
+    'bg-[#FFFDFB] dark:bg-[#181517] border-[#E3DAD6] dark:border-[#322C30] text-[#5F565A] dark:text-[#A89FA3] hover:bg-[#FAF7F5] dark:hover:bg-[#231F22]'
+  const activeButton = 'bg-[#D62839] border-[#B81F2F] text-[#F5F1EE]'
 
   return (
     <nav
@@ -41,7 +41,7 @@ export default function Pagination({ page, totalPages, onPageChange, disabled = 
       </button>
 
       {/* Mobiili: pelkkä sivunumero */}
-      <span className="sm:hidden px-2 text-sm text-gray-500 dark:text-gray-400">
+      <span className="sm:hidden px-2 text-sm text-[#5F565A] dark:text-[#A89FA3]">
         Sivu {page} / {totalPages}
       </span>
 
@@ -64,7 +64,7 @@ export default function Pagination({ page, totalPages, onPageChange, disabled = 
             <span
               key={item}
               aria-hidden="true"
-              className="px-1 text-gray-500 dark:text-gray-400"
+              className="px-1 text-[#5F565A] dark:text-[#A89FA3]"
             >
               …
             </span>

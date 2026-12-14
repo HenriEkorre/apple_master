@@ -105,12 +105,12 @@ export default function Header({ onOpenAuth }) {
   const hasSuggestions = movieSuggestions.length > 0 || peopleSuggestions.length > 0 || groupSuggestions.length > 0
 
   return (
-    <header className="sticky top-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 z-30 px-4 md:px-6 py-4 flex items-center justify-between gap-3">
+    <header className="sticky top-0 bg-[#FFFDFB] dark:bg-[#181517] border-b border-[#E3DAD6] dark:border-[#322C30] z-30 px-4 md:px-6 py-4 flex items-center justify-between gap-3">
       {/* 1. Logo (vain mobiilissa, pelkkä omena) */}
       <Link
         to="/"
         aria-label="apple_master – etusivu"
-        className="md:hidden shrink-0 text-gray-900 dark:text-white hover:text-indigo-500 transition"
+        className="md:hidden shrink-0 text-[#1C1819] dark:text-[#F5F1EE] hover:text-[#B81F2F] transition"
       >
         <Logo collapsed className="size-8" />
       </Link>
@@ -123,11 +123,11 @@ export default function Header({ onOpenAuth }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Hae elokuvaa, henkilöä tai ryhmää..." 
-            className="w-full px-3 py-1.5 md:px-4 md:py-2 text-sm bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full px-3 py-1.5 md:px-4 md:py-2 text-sm bg-[#FAF7F5] dark:bg-[#231F22] text-[#1C1819] dark:text-[#F5F1EE] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#B81F2F]"
           />
           <button
             type="submit"
-            className="ml-2 px-3 py-1.5 md:px-4 md:py-2 text-sm bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition cursor-pointer shrink-0"
+            className="ml-2 px-3 py-1.5 md:px-4 md:py-2 text-sm bg-[#D62839] text-[#F5F1EE] rounded-lg hover:bg-[#C41F31] transition cursor-pointer shrink-0"
           >
             <svg
               className="size-5 fill-none stroke-current"
@@ -143,12 +143,12 @@ export default function Header({ onOpenAuth }) {
 
         {/* Live-ehdotukset (Dropdown) */}
         {hasSuggestions && (
-          <div className="absolute left-0 right-14 mt-2 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg shadow-2xl overflow-hidden z-50">
+          <div className="absolute left-0 right-14 mt-2 bg-[#FFFDFB] dark:bg-[#0F0D0E] border border-[#E3DAD6] dark:border-[#322C30] rounded-lg shadow-2xl overflow-hidden z-50">
             
             {/* ELOKUVAT */}
             {movieSuggestions.length > 0 && (
               <div>
-                <div className="px-3 py-1.5 bg-gray-100 dark:bg-gray-800 text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">
+                <div className="px-3 py-1.5 bg-[#FAF7F5] dark:bg-[#181517] text-[10px] font-bold text-[#5F565A] dark:text-[#A89FA3] uppercase tracking-wider">
                   Elokuvat
                 </div>
                 {movieSuggestions.map((movie) => (
@@ -161,7 +161,7 @@ export default function Header({ onOpenAuth }) {
                       setGroupSuggestions([])
                       setQuery('')
                     }}
-                    className="flex items-center gap-3 p-2.5 hover:bg-gray-100 dark:hover:bg-gray-800 transition border-b border-gray-100 dark:border-gray-800"
+                    className="flex items-center gap-3 p-2.5 hover:bg-[#FAF7F5] dark:hover:bg-[#181517] transition border-b border-[#F3EEEB] dark:border-[#322C30]"
                   >
                     <img 
                       src={movie.poster_path ? `https://image.tmdb.org/t/p/w92${movie.poster_path}` : 'https://via.placeholder.com/40x60?text=Ei+kuvaa'} 
@@ -169,8 +169,8 @@ export default function Header({ onOpenAuth }) {
                       className="w-8 h-12 object-cover rounded shadow"
                     />
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-xs md:text-sm font-bold text-gray-900 dark:text-white truncate">{movie.title}</h4>
-                      <p className="text-[10px] md:text-xs text-gray-500 dark:text-gray-400">
+                      <h4 className="text-xs md:text-sm font-bold text-[#1C1819] dark:text-[#F5F1EE] truncate">{movie.title}</h4>
+                      <p className="text-[10px] md:text-xs text-[#5F565A] dark:text-[#A89FA3]">
                         {movie.release_date ? movie.release_date.split('-')[0] : 'Ei vuotta'}
                       </p>
                     </div>
@@ -182,7 +182,7 @@ export default function Header({ onOpenAuth }) {
             {/* HENKILÖT */}
             {peopleSuggestions.length > 0 && (
               <div>
-                <div className="px-3 py-1.5 bg-gray-100 dark:bg-gray-800 text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider border-t border-gray-200 dark:border-gray-700">
+                <div className="px-3 py-1.5 bg-[#FAF7F5] dark:bg-[#181517] text-[10px] font-bold text-[#5F565A] dark:text-[#A89FA3] uppercase tracking-wider border-t border-[#E3DAD6] dark:border-[#322C30]">
                   Henkilöt
                 </div>
                 {peopleSuggestions.map((person) => (
@@ -195,7 +195,7 @@ export default function Header({ onOpenAuth }) {
                       setGroupSuggestions([])
                       setQuery('')
                     }}
-                    className="flex items-center gap-3 p-2.5 border-b border-gray-100 dark:border-gray-800"
+                    className="flex items-center gap-3 p-2.5 border-b border-[#F3EEEB] dark:border-[#322C30]"
                   >
                     {person.profile_path ? (
                       <img
@@ -204,16 +204,16 @@ export default function Header({ onOpenAuth }) {
                         className="w-8 h-12 object-cover rounded shadow"
                       />
                     ) : (
-                      <div className="w-8 h-12 rounded bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-xs font-bold text-gray-700 dark:text-gray-300">
+                      <div className="w-8 h-12 rounded bg-[#F3EEEB] dark:bg-[#231F22] flex items-center justify-center text-xs font-bold text-[#5F565A] dark:text-[#A89FA3]">
                         {person.name?.charAt(0) || '?'}
                       </div>
                     )}
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-xs md:text-sm font-bold text-gray-900 dark:text-white truncate">
+                      <h4 className="text-xs md:text-sm font-bold text-[#1C1819] dark:text-[#F5F1EE] truncate">
                         {person.name}
                       </h4>
                       {person.known_for_department && (
-                        <p className="text-[10px] md:text-xs text-gray-500 dark:text-gray-400">
+                        <p className="text-[10px] md:text-xs text-[#5F565A] dark:text-[#A89FA3]">
                           {person.known_for_department}
                         </p>
                       )}
@@ -226,7 +226,7 @@ export default function Header({ onOpenAuth }) {
             {/* RYHMÄT */}
             {groupSuggestions.length > 0 && (
               <div>
-                <div className="px-3 py-1.5 bg-gray-100 dark:bg-gray-800 text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider border-t border-gray-200 dark:border-gray-700">
+                <div className="px-3 py-1.5 bg-[#FAF7F5] dark:bg-[#181517] text-[10px] font-bold text-[#5F565A] dark:text-[#A89FA3] uppercase tracking-wider border-t border-[#E3DAD6] dark:border-[#322C30]">
                   Ryhmät
                 </div>
                 {groupSuggestions.map((group) => (
@@ -239,16 +239,16 @@ export default function Header({ onOpenAuth }) {
                       setGroupSuggestions([])
                       setQuery('')
                     }}
-                    className="flex items-center justify-between p-2.5 hover:bg-gray-100 dark:hover:bg-gray-800 transition border-b border-gray-100 dark:border-gray-800 last:border-none"
+                    className="flex items-center justify-between p-2.5 hover:bg-[#FAF7F5] dark:hover:bg-[#181517] transition border-b border-[#F3EEEB] dark:border-[#322C30] last:border-none"
                   >
                     <div className="flex-1 min-w-0 pr-2">
-                      <h4 className="text-xs md:text-sm font-bold text-gray-900 dark:text-white truncate">{group.name}</h4>
-                      <p className="text-[10px] md:text-xs text-gray-500 dark:text-gray-400 truncate">
+                      <h4 className="text-xs md:text-sm font-bold text-[#1C1819] dark:text-[#F5F1EE] truncate">{group.name}</h4>
+                      <p className="text-[10px] md:text-xs text-[#5F565A] dark:text-[#A89FA3] truncate">
                         {group.type === 'closed' ? 'Suljettu · ' : ''}
                         {group.description || 'Ei kuvausta'}
                       </p>
                     </div>
-                    <span className="text-[10px] bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded font-semibold shrink-0">
+                    <span className="text-[10px] bg-[#D6283926] dark:bg-[#D62839]/20 text-[#B81F2F] dark:text-[#FF4D5E] px-2 py-0.5 rounded font-semibold shrink-0">
                       {group.member_count ?? 0} jäs.
                     </span>
                   </Link>
@@ -266,7 +266,7 @@ export default function Header({ onOpenAuth }) {
         type="button"
         onClick={toggleTheme}
         aria-label={theme === 'dark' ? 'Vaihda vaaleaan teemaan' : 'Vaihda tummaan teemaan'}
-        className="group rounded-lg p-2 text-gray-700 transition-colors duration-200 hover:bg-gray-100 hover:text-gray-950 active:scale-95 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white"
+        className="group rounded-lg p-2 text-[#5F565A] transition-colors duration-200 hover:bg-[#FAF7F5] hover:text-[#1C1819] active:scale-95 dark:text-[#A89FA3] dark:hover:bg-[#181517] dark:hover:text-[#F5F1EE]"
       >
         {theme === 'dark' ? (
           <svg
@@ -299,7 +299,7 @@ export default function Header({ onOpenAuth }) {
             onClick={handleLogout}
             aria-label="Kirjaudu ulos"
             title="Kirjaudu ulos"
-            className="shrink-0 rounded-lg bg-gray-700 p-2 text-white hover:bg-gray-600 transition cursor-pointer md:px-3 md:py-2 md:text-sm"
+            className="shrink-0 rounded-lg bg-[#F3EEEB] p-2 text-[#F5F1EE] hover:bg-[#5F565A] transition cursor-pointer md:px-3 md:py-2 md:text-sm"
           >
             {/* Mobiili: vain kuvake */}
             <svg

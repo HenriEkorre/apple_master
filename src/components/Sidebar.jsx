@@ -45,18 +45,18 @@ export default function Sidebar({ onOpenAuth }) {
   return (
     /* hidden md:flex: piilossa mobiilissa, näkyy md-koosta ylöspäin */
     <aside
-      className={`hidden md:flex flex-col ${collapsed ? 'w-20' : 'w-64'} bg-white text-gray-700 dark:bg-gray-900 dark:text-gray-300 border-r border-gray-200 dark:border-gray-800 h-screen shrink-0 transition-[width] duration-200`}
+      className={`hidden md:flex flex-col ${collapsed ? 'w-20' : 'w-64'} bg-[#FFFDFB] text-[#5F565A] dark:bg-[#0F0D0E] dark:text-[#A89FA3] border-r border-[#E3DAD6] dark:border-[#322C30] h-screen shrink-0 transition-[width] duration-200`}
     >
       {/* 1. Logo vie etusivulle */}
       <Link
         to="/"
         aria-label="apple_master – etusivu"
         title="Etusivu"
-        className={`h-[69px] ${collapsed ? 'justify-center px-2' : 'px-5'} border-b border-gray-200 dark:border-gray-800 flex items-center hover:bg-gray-100 dark:hover:bg-gray-800/50 transition group cursor-pointer`}
+        className={`h-[69px] ${collapsed ? 'justify-center px-2' : 'px-5'} border-b border-[#E3DAD6] dark:border-[#322C30] flex items-center hover:bg-[#FAF7F5] dark:hover:bg-[#181517]/50 transition group cursor-pointer`}
       >
         <Logo
           collapsed={collapsed}
-          className={`h-12 w-auto text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition`}
+          className={`h-12 w-auto text-[#1C1819] dark:text-[#F5F1EE] group-hover:text-[#B81F2F] dark:group-hover:text-[#FF4D5E] transition`}
         />
       </Link>
 
@@ -71,7 +71,7 @@ export default function Sidebar({ onOpenAuth }) {
         {/* Ryhmät */}
         <div>
           {!collapsed && (
-            <h3 className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-3 px-3">
+            <h3 className="text-xs uppercase tracking-wider text-[#5F565A] font-semibold mb-3 px-3">
               Ryhmät
             </h3>
           )}
@@ -85,9 +85,9 @@ export default function Sidebar({ onOpenAuth }) {
                   <Link
                     to="/groups"
                     className={`flex items-center gap-3 px-3 py-2 rounded-lg transition ${
-                      isActive('/groups') 
-                        ? 'bg-indigo-600 text-white font-semibold' 
-                        : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300'
+                      isActive('/groups')
+                        ? 'bg-[#D62839] text-[#F5F1EE] font-semibold'
+                        : 'hover:bg-[#FAF7F5] dark:hover:bg-[#181517] text-[#5F565A] dark:text-[#A89FA3]'
                     }`}
                     title="Omat ryhmät"
                   >
@@ -105,7 +105,7 @@ export default function Sidebar({ onOpenAuth }) {
 
               {/* Omat ryhmät -lista suoraan pääpainikkeen alla (näytetään vain jos sivupalkki ei ole piilotettu) */}
               {!collapsed && (
-                <div className="pl-2 space-y-1 border-l border-gray-200 dark:border-gray-800 ml-3 my-2">
+                <div className="pl-2 space-y-1 border-l border-[#E3DAD6] dark:border-[#322C30] ml-3 my-2">
                   {myGroups.length > 0 ? (
                     myGroups.map((group) => {
                       const isGroupActive = location.pathname === `/groups/${group.id}`
@@ -115,13 +115,13 @@ export default function Sidebar({ onOpenAuth }) {
                           key={group.id}
                           to={`/groups/${group.id}`}
                           className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs md:text-sm transition group ${
-                            isGroupActive 
-                              ? 'bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 font-semibold border border-indigo-500/30' 
-                              : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-200'
+                            isGroupActive
+                              ? 'bg-[#D62839]/20 text-[#B81F2F] dark:text-[#FF4D5E] font-semibold border border-[#B81F2F]/30'
+                              : 'text-[#5F565A] dark:text-[#A89FA3] hover:bg-[#FAF7F5] dark:hover:bg-[#181517] hover:text-[#1C1819] dark:hover:text-[#A89FA3]'
                           }`}
                         >
                           <div className={`w-5 h-5 rounded flex items-center justify-center text-[10px] font-bold shrink-0 transition ${
-                            isGroupActive ? 'bg-indigo-600 text-white' : 'bg-gray-200 dark:bg-gray-800 text-gray-500 dark:text-gray-400 group-hover:bg-gray-300 dark:group-hover:bg-gray-700'
+                            isGroupActive ? 'bg-[#D62839] text-[#F5F1EE]' : 'bg-[#F3EEEB] dark:bg-[#181517] text-[#5F565A] dark:text-[#A89FA3] group-hover:bg-[#E3DAD6] dark:group-hover:bg-[#231F22]'
                           }`}>
                             {group.name ? group.name.charAt(0).toUpperCase() : '?'}
                           </div>
@@ -130,7 +130,7 @@ export default function Sidebar({ onOpenAuth }) {
                       )
                     })
                   ) : (
-                    <p className="px-3 py-1.5 text-xs text-gray-500 italic">
+                    <p className="px-3 py-1.5 text-xs text-[#5F565A] italic">
                       Ei ryhmäjäsenyyksiä.
                     </p>
                   )}
@@ -145,9 +145,9 @@ export default function Sidebar({ onOpenAuth }) {
               <Link
                 to="/groups/browse"
                 className={`flex items-center gap-3 px-3 py-2 rounded-lg transition ${
-                  isActive('/groups/browse') 
-                    ? 'bg-indigo-600 text-white font-semibold' 
-                    : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300'
+                  isActive('/groups/browse')
+                    ? 'bg-[#D62839] text-[#F5F1EE] font-semibold'
+                    : 'hover:bg-[#FAF7F5] dark:hover:bg-[#181517] text-[#5F565A] dark:text-[#A89FA3]'
                 }`}
                 title="Selaa ryhmiä"
               >
@@ -170,7 +170,7 @@ export default function Sidebar({ onOpenAuth }) {
             {/* Elokuvalistat */}
             <div>
               {!collapsed && (
-                <h3 className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-3 px-3">
+                <h3 className="text-xs uppercase tracking-wider text-[#5F565A] font-semibold mb-3 px-3">
                   Elokuvalistat
                 </h3>
               )}
@@ -179,7 +179,7 @@ export default function Sidebar({ onOpenAuth }) {
                   <Link
                     to="/lists"
                     className={`flex items-center gap-3 px-3 py-2 rounded-lg transition ${
-                      isActive('/lists') ? 'bg-indigo-600 text-white font-semibold' : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300'
+                      isActive('/lists') ? 'bg-[#D62839] text-[#F5F1EE] font-semibold' : 'hover:bg-[#FAF7F5] dark:hover:bg-[#181517] text-[#5F565A] dark:text-[#A89FA3]'
                     }`}
                     title="Omat listat"
                   >
@@ -199,7 +199,7 @@ export default function Sidebar({ onOpenAuth }) {
             {/* Arvostelut */}
             <div>
               {!collapsed && (
-                <h3 className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-3 px-3">
+                <h3 className="text-xs uppercase tracking-wider text-[#5F565A] font-semibold mb-3 px-3">
                   Arvostelut
                 </h3>
               )}
@@ -209,8 +209,8 @@ export default function Sidebar({ onOpenAuth }) {
                     to="/reviews"
                     className={`flex items-center gap-3 px-3 py-2 rounded-lg transition ${
                       isActive('/reviews')
-                        ? 'bg-indigo-600 text-white font-semibold'
-                        : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300'
+                        ? 'bg-[#D62839] text-[#F5F1EE] font-semibold'
+                        : 'hover:bg-[#FAF7F5] dark:hover:bg-[#181517] text-[#5F565A] dark:text-[#A89FA3]'
                     }`}
                     title="Arvostelusi"
                   >
@@ -243,11 +243,11 @@ export default function Sidebar({ onOpenAuth }) {
         )}
       </div>
 
-      <div className="p-4 border-t border-gray-200 dark:border-gray-800 space-y-2">
+      <div className="p-4 border-t border-[#E3DAD6] dark:border-[#322C30] space-y-2">
         <Link
           to="/settings"
           className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition ${
-            isActive('/settings') ? 'bg-indigo-600 text-white font-semibold' : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300'
+            isActive('/settings') ? 'bg-[#D62839] text-[#F5F1EE] font-semibold' : 'hover:bg-[#FAF7F5] dark:hover:bg-[#181517] text-[#5F565A] dark:text-[#A89FA3]'
           }`}
           title="Asetukset"
         >
@@ -259,7 +259,7 @@ export default function Sidebar({ onOpenAuth }) {
         <button
           type="button"
           onClick={() => setCollapsed((value) => !value)}
-          className="w-full rounded-lg px-3 py-2.5 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition cursor-pointer"
+          className="w-full rounded-lg px-3 py-2.5 text-left text-sm text-[#5F565A] dark:text-[#A89FA3] hover:bg-[#FAF7F5] dark:hover:bg-[#181517] transition cursor-pointer"
           aria-label={collapsed ? 'Laajenna sivupalkki' : 'Pienennä sivupalkki'}
         >
           <svg

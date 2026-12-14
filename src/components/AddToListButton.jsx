@@ -20,16 +20,16 @@ function ListRow({
     <li
       className={`flex items-center justify-between gap-3 px-4 py-2.5 text-sm transition-colors ${
         list.contains_movie
-          ? 'bg-emerald-50/40 dark:bg-emerald-950/20'
-          : 'hover:bg-gray-50/80 dark:hover:bg-gray-700/40'
+          ? 'bg-[#2E7D4A]/40 dark:bg-[#4CAF6A]/20'
+          : 'hover:bg-[#F3EEEB]/80 dark:hover:bg-[#231F22]/40'
       }`}
     >
       <div className="min-w-0">
-        <p className="font-medium text-gray-900 dark:text-white truncate">
+        <p className="font-medium text-[#1C1819] dark:text-[#F5F1EE] truncate">
           {list.title}
         </p>
         {subtitle && (
-          <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
+          <p className="text-xs text-[#5F565A] dark:text-[#A89FA3] truncate">
             {subtitle}
           </p>
         )}
@@ -37,7 +37,7 @@ function ListRow({
 
       {list.contains_movie ? (
         <div className="flex items-center gap-2 shrink-0">
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#2E7D4A] dark:text-[#4CAF6A]">
             {isJustAdded ? 'Lisätty' : 'Listalla'}
             <CheckIcon />
           </span>
@@ -47,7 +47,7 @@ function ListRow({
             disabled={isBusy}
             aria-label={`Poista elokuva listalta ${list.title}`}
             title="Poista listalta"
-            className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-gray-600 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-500/10 transition cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-[#5F565A] dark:text-[#A89FA3] hover:text-[#C2410C] dark:hover:text-[#FF7A45] hover:bg-[#C2410C]/10 transition cursor-pointer disabled:opacity-50"
           >
             <CloseIcon className="size-3.5" />
             <span>{isBusy ? 'Poistetaan...' : 'Poista'}</span>
@@ -55,14 +55,14 @@ function ListRow({
         </div>
       ) : (
         <div className="flex items-center gap-2.5 shrink-0">
-          <span className="text-xs text-gray-500 dark:text-gray-400">
+          <span className="text-xs text-[#5F565A] dark:text-[#A89FA3]">
             {list.movie_count} elok.
           </span>
           <button
             type="button"
             onClick={() => onAdd(list)}
             disabled={isBusy}
-            className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer disabled:opacity-50"
+            className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#D62839] hover:bg-[#C41F31] text-[#F5F1EE] transition cursor-pointer disabled:opacity-50"
           >
             {isBusy ? 'Lisätään...' : '+ Lisää'}
           </button>
@@ -254,7 +254,7 @@ export default function AddToListButton({ movieId }) {
   // Kirjautumaton käyttäjä ei voi lisätä listalle
   if (!user) {
     return (
-      <p className="text-sm text-gray-500 dark:text-gray-400">
+      <p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
         Kirjaudu sisään lisätäksesi elokuvan listalle.
       </p>
     )
@@ -280,7 +280,7 @@ export default function AddToListButton({ movieId }) {
         onClick={handleToggle}
         aria-haspopup="true"
         aria-expanded={isOpen}
-        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer"
+        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#D62839] hover:bg-[#C41F31] text-[#F5F1EE] shadow-sm transition cursor-pointer"
       >
         <span>+ Lisää listalle</span>
         <span
@@ -292,9 +292,9 @@ export default function AddToListButton({ movieId }) {
       </button>
 
       {isOpen && (
-        <div className="absolute left-0 mt-2 w-80 max-w-[calc(100vw-2rem)] z-20 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-2xl overflow-hidden text-gray-900 dark:text-white">
-          <div className="px-4 py-3 bg-gray-50 dark:bg-gray-900/50 border-b border-gray-200 dark:border-gray-700">
-            <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+        <div className="absolute left-0 mt-2 w-80 max-w-[calc(100vw-2rem)] z-20 bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-2xl shadow-2xl overflow-hidden text-[#1C1819] dark:text-[#F5F1EE]">
+          <div className="px-4 py-3 bg-[#F3EEEB] dark:bg-[#0F0D0E]/50 border-b border-[#E3DAD6] dark:border-[#322C30]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#5F565A] dark:text-[#A89FA3]">
               Hallitse listoilla
             </p>
             {lists.length > 5 && (
@@ -303,44 +303,44 @@ export default function AddToListButton({ movieId }) {
                 value={filterQuery}
                 onChange={(e) => setFilterQuery(e.target.value)}
                 placeholder="Suodata listoja..."
-                className="mt-2 w-full px-3 py-1.5 text-xs rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-indigo-500"
+                className="mt-2 w-full px-3 py-1.5 text-xs rounded-lg bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] text-[#1C1819] dark:text-[#F5F1EE] placeholder:text-[#8C8387] focus:outline-none focus:border-[#B81F2F]"
               />
             )}
           </div>
 
           {error && (
-            <div className="px-4 py-2.5 text-xs text-red-700 dark:text-red-300 bg-red-500/10 border-b border-red-500/20">
+            <div className="px-4 py-2.5 text-xs text-[#C2410C] dark:text-[#FF7A45] bg-[#C2410C]/10 border-b border-[#C2410C]/20">
               {error}
             </div>
           )}
 
           {loading ? (
-            <p className="px-4 py-6 text-sm text-center text-gray-500 dark:text-gray-400">
+            <p className="px-4 py-6 text-sm text-center text-[#5F565A] dark:text-[#A89FA3]">
               Ladataan listoja...
             </p>
           ) : lists.length === 0 && !error ? (
-            <div className="px-4 py-5 text-sm text-gray-500 dark:text-gray-400">
+            <div className="px-4 py-5 text-sm text-[#5F565A] dark:text-[#A89FA3]">
               <p className="mb-2">Sinulla ei ole vielä listoja.</p>
               <Link
                 to="/lists"
                 onClick={() => setIsOpen(false)}
-                className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline"
+                className="text-[#B81F2F] dark:text-[#FF4D5E] font-semibold hover:underline"
               >
                 Luo ensimmäinen lista →
               </Link>
             </div>
           ) : filteredLists.length === 0 ? (
-            <p className="px-4 py-5 text-sm text-center text-gray-500 dark:text-gray-400">
+            <p className="px-4 py-5 text-sm text-center text-[#5F565A] dark:text-[#A89FA3]">
               Ei hakua vastaavia listoja.
             </p>
           ) : (
-            <div className="max-h-72 overflow-y-auto divide-y divide-gray-200 dark:divide-gray-700">
+            <div className="max-h-72 overflow-y-auto divide-y divide-[#E3DAD6] dark:divide-[#322C30]">
               {ownLists.length > 0 && (
                 <div>
-                  <div className="px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 bg-gray-50/60 dark:bg-gray-900/30">
+                  <div className="px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#8C8387] dark:text-[#A89FA3] bg-[#F3EEEB]/60 dark:bg-[#0F0D0E]/30">
                     Omat listat
                   </div>
-                  <ul className="divide-y divide-gray-100 dark:divide-gray-700/50">
+                  <ul className="divide-y divide-[#F3EEEB] dark:divide-[#322C30]/50">
                     {ownLists.map((list) => (
                       <ListRow
                         key={`user-${list.id}`}
@@ -357,10 +357,10 @@ export default function AddToListButton({ movieId }) {
 
               {groupLists.length > 0 && (
                 <div>
-                  <div className="px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 bg-gray-50/60 dark:bg-gray-900/30">
+                  <div className="px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#8C8387] dark:text-[#A89FA3] bg-[#F3EEEB]/60 dark:bg-[#0F0D0E]/30">
                     Ryhmälistat
                   </div>
-                  <ul className="divide-y divide-gray-100 dark:divide-gray-700/50">
+                  <ul className="divide-y divide-[#F3EEEB] dark:divide-[#322C30]/50">
                     {groupLists.map((list) => (
                       <ListRow
                         key={`group-${list.id}`}
@@ -383,7 +383,7 @@ export default function AddToListButton({ movieId }) {
           <Link
             to="/lists"
             onClick={() => setIsOpen(false)}
-            className="block px-4 py-2.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 bg-gray-50 dark:bg-gray-900/50 border-t border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+            className="block px-4 py-2.5 text-xs font-semibold text-[#B81F2F] dark:text-[#FF4D5E] bg-[#F3EEEB] dark:bg-[#0F0D0E]/50 border-t border-[#E3DAD6] dark:border-[#322C30] hover:bg-[#FAF7F5] dark:hover:bg-[#181517] transition"
           >
             Hallitse listoja →
           </Link>

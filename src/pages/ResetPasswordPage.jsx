@@ -57,18 +57,18 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="max-w-md mx-auto p-4 md:p-6 pb-20 md:pb-8 text-gray-900 dark:text-white">
-      <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-6 space-y-6">
+    <div className="max-w-md mx-auto p-4 md:p-6 pb-20 md:pb-8 text-[#1C1819] dark:text-[#F5F1EE]">
+      <div className="bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-xl p-6 space-y-6">
         <div>
           <h1 className="text-2xl font-bold">Aseta uusi salasana</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+          <p className="text-sm text-[#5F565A] dark:text-[#A89FA3] mt-1">
             Syötä uusi salasana (vähintään 8 merkkiä) ja vahvista se.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+            <label className="block text-sm font-medium text-[#5F565A] dark:text-[#A89FA3] mb-1.5">
               Uusi salasana
             </label>
             <input
@@ -76,12 +76,12 @@ export default function ResetPasswordPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3.5 py-2 text-sm text-gray-900 dark:text-white focus:border-indigo-500 focus:outline-none transition"
+              className="w-full rounded-lg border border-[#E3DAD6] dark:border-[#322C30] bg-[#FFFDFB] dark:bg-[#0F0D0E] px-3.5 py-2 text-sm text-[#1C1819] dark:text-[#F5F1EE] focus:border-[#B81F2F] focus:outline-none transition"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+            <label className="block text-sm font-medium text-[#5F565A] dark:text-[#A89FA3] mb-1.5">
               Vahvista uusi salasana
             </label>
             <input
@@ -89,14 +89,14 @@ export default function ResetPasswordPage() {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
-              className="w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3.5 py-2 text-sm text-gray-900 dark:text-white focus:border-indigo-500 focus:outline-none transition"
+              className="w-full rounded-lg border border-[#E3DAD6] dark:border-[#322C30] bg-[#FFFDFB] dark:bg-[#0F0D0E] px-3.5 py-2 text-sm text-[#1C1819] dark:text-[#F5F1EE] focus:border-[#B81F2F] focus:outline-none transition"
             />
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition shadow cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-[#D62839] hover:bg-[#C41F31] text-[#F5F1EE] text-sm font-semibold px-4 py-2 rounded-lg transition shadow cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {submitting ? 'Tallennetaan...' : 'Vaihda salasana'}
           </button>
@@ -105,7 +105,7 @@ export default function ResetPasswordPage() {
         {errorMessage && (
           <div
             role="alert"
-            className="p-3 bg-red-500/20 border border-red-500/50 text-red-700 dark:text-red-300 text-xs rounded-xl"
+            className="p-3 bg-[#C2410C]/20 border border-[#C2410C]/50 text-[#C2410C] dark:text-[#FF7A45] text-xs rounded-xl"
           >
             {errorMessage}
           </div>
@@ -114,12 +114,12 @@ export default function ResetPasswordPage() {
         {statusMessage && (
           <div
             role="status"
-            className="p-3 bg-emerald-500/20 border border-emerald-500/50 text-emerald-700 dark:text-emerald-300 text-sm rounded-xl space-y-2"
+            className="p-3 bg-[#2E7D4A]/20 border border-[#2E7D4A]/50 text-[#2E7D4A] dark:text-[#4CAF6A] text-sm rounded-xl space-y-2"
           >
             <p>{statusMessage}</p>
             <Link
               to="/login"
-              className="inline-block text-sm bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-indigo-600 dark:text-indigo-400 font-semibold transition"
+              className="inline-block text-sm bg-[#FFFDFB] dark:bg-[#181517] hover:bg-[#FAF7F5] dark:hover:bg-[#231F22] border border-[#E3DAD6] dark:border-[#322C30] px-4 py-2 rounded-lg text-[#B81F2F] dark:text-[#FF4D5E] font-semibold transition"
             >
               Siirry kirjautumaan →
             </Link>

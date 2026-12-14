@@ -41,7 +41,7 @@ function Apple({ fillFraction = 0 }) {
       <ApplePath
         fill="none"
         strokeWidth={8}
-        className="text-gray-400/75 dark:text-gray-600 transition-colors duration-150"
+        className="text-[#8C8387]/75 dark:text-[#A89FA3] transition-colors duration-150"
       />
 
       {/* Kokonaan täytetty omena */}
@@ -50,7 +50,7 @@ function Apple({ fillFraction = 0 }) {
           <ApplePath
             fill="currentColor"
             strokeWidth={7}
-            className="text-gray-900 dark:text-white transition-colors duration-150"
+            className="text-[#1C1819] dark:text-[#F5F1EE] transition-colors duration-150"
           />
         </span>
       )}
@@ -65,7 +65,7 @@ function Apple({ fillFraction = 0 }) {
             <ApplePath
               fill="currentColor"
               strokeWidth={7}
-              className="text-gray-900 dark:text-white transition-colors duration-150"
+              className="text-[#1C1819] dark:text-[#F5F1EE] transition-colors duration-150"
             />
           </span>
         </span>
@@ -196,7 +196,7 @@ export default function StarRating({ value = 0, onChange, size = 'md', disabled 
       onPointerCancel={handlePointerUp}
       onPointerLeave={handlePointerLeave}
       onKeyDown={handleKeyDown}
-      className={`inline-flex gap-2 py-1 touch-none select-none rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+      className={`inline-flex gap-2 py-1 touch-none select-none rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B81F2F] ${
         disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'
       }`}
     >

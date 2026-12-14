@@ -31,10 +31,10 @@ export default function ReviewForm({
 
   const counterClass =
     remaining <= 0
-      ? 'text-red-600 dark:text-red-400 font-semibold'
+      ? 'text-[#C2410C] dark:text-[#FF7A45] font-semibold'
       : remaining <= 20
-        ? 'text-amber-700 dark:text-amber-400'
-        : 'text-gray-500 dark:text-gray-400'
+        ? 'text-[#B26F0A] dark:text-[#F5B83D]'
+        : 'text-[#5F565A] dark:text-[#A89FA3]'
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -68,12 +68,12 @@ export default function ReviewForm({
           {rating > 0 ? (
             <>
               {rating} / 5
-              <span className="ml-2 font-normal text-gray-500 dark:text-gray-400">
+              <span className="ml-2 font-normal text-[#5F565A] dark:text-[#A89FA3]">
                 
               </span>
             </>
           ) : (
-            <span className="font-normal text-gray-500 dark:text-gray-400">
+            <span className="font-normal text-[#5F565A] dark:text-[#A89FA3]">
               Valitse omenat
             </span>
           )}
@@ -93,7 +93,7 @@ export default function ReviewForm({
           disabled={saving}
           onChange={(e) => setComment(e.target.value)}
           placeholder="Kirjoita lyhyt kommentti (valinnainen)"
-          className="w-full px-3.5 py-2.5 bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 resize-none disabled:opacity-60"
+          className="w-full px-3.5 py-2.5 bg-[#FAF7F5] dark:bg-[#0F0D0E] border border-[#E3DAD6] dark:border-[#322C30] rounded-xl text-[#1C1819] dark:text-[#F5F1EE] text-sm focus:outline-none focus:border-[#B81F2F] resize-none disabled:opacity-60"
         />
         <p className={`mt-1 text-xs text-right ${counterClass}`}>
           Jäljellä {remaining} merkkiä
@@ -101,7 +101,7 @@ export default function ReviewForm({
       </div>
 
       {shownError && (
-        <p className="text-xs text-red-700 dark:text-red-300">{shownError}</p>
+        <p className="text-xs text-[#C2410C] dark:text-[#FF7A45]">{shownError}</p>
       )}
 
       <fieldset>
@@ -109,8 +109,8 @@ export default function ReviewForm({
         <div className="flex flex-wrap gap-2">
           <label className={`px-3 py-2 rounded-lg border text-sm cursor-pointer ${
             visibility === 'private'
-              ? 'border-purple-500 bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300'
-              : 'border-gray-200 dark:border-gray-700'
+              ? 'border-[#B81F2F] bg-[#D628391A] dark:bg-[#B81F2F]/30 text-[#B81F2F] dark:text-[#FF4D5E]'
+              : 'border-[#E3DAD6] dark:border-[#322C30]'
           }`}>
             <input
               type="radio"
@@ -125,8 +125,8 @@ export default function ReviewForm({
           </label>
           <label className={`px-3 py-2 rounded-lg border text-sm cursor-pointer ${
             visibility === 'public'
-              ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300'
-              : 'border-gray-200 dark:border-gray-700'
+              ? 'border-[#B81F2F] bg-[#D628391A] dark:bg-[#B81F2F]/30 text-[#B81F2F] dark:text-[#FF4D5E]'
+              : 'border-[#E3DAD6] dark:border-[#322C30]'
           }`}>
             <input
               type="radio"
@@ -146,7 +146,7 @@ export default function ReviewForm({
         <button
           type="submit"
           disabled={saving || unchanged}
-          className="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          className="px-4 py-2 rounded-lg text-sm font-semibold bg-[#D62839] hover:bg-[#C41F31] text-[#F5F1EE] transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {saving
             ? 'Tallennetaan...'
@@ -160,7 +160,7 @@ export default function ReviewForm({
             type="button"
             onClick={onCancel}
             disabled={saving}
-            className="px-4 py-2 rounded-lg text-sm font-semibold bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-900 dark:text-white transition cursor-pointer disabled:opacity-50"
+            className="px-4 py-2 rounded-lg text-sm font-semibold bg-[#F3EEEB] dark:bg-[#231F22] hover:bg-[#E3DAD6] dark:hover:bg-[#322C30] text-[#1C1819] dark:text-[#F5F1EE] transition cursor-pointer disabled:opacity-50"
           >
             Peruuta
           </button>

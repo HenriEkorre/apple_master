@@ -157,7 +157,7 @@ export default function CreateListModal({ isOpen, onClose, onListCreated }) {
         if (e.target === e.currentTarget && !loading) handleClose()
       }}
     >
-      <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto text-gray-900 dark:text-white shadow-2xl">
+      <div className="bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto text-[#1C1819] dark:text-[#F5F1EE] shadow-2xl">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-bold">Luo uusi lista</h2>
           <button
@@ -165,7 +165,7 @@ export default function CreateListModal({ isOpen, onClose, onListCreated }) {
             onClick={handleClose}
             disabled={loading}
             aria-label="Sulje"
-            className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white text-lg font-bold px-2 cursor-pointer disabled:opacity-50"
+            className="text-[#5F565A] dark:text-[#A89FA3] hover:text-[#1C1819] dark:hover:text-[#F5F1EE] text-lg font-bold px-2 cursor-pointer disabled:opacity-50"
           >
             <CloseIcon />
           </button>
@@ -175,7 +175,7 @@ export default function CreateListModal({ isOpen, onClose, onListCreated }) {
           <div>
             <label
               htmlFor="list-title"
-              className="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1"
+              className="block text-xs font-semibold uppercase tracking-wider text-[#5F565A] dark:text-[#A89FA3] mb-1"
             >
               Listan nimi
             </label>
@@ -191,22 +191,22 @@ export default function CreateListModal({ isOpen, onClose, onListCreated }) {
               }}
               placeholder="Esim. Katso yksin"
               aria-invalid={error ? 'true' : 'false'}
-              className={`w-full px-3.5 py-2.5 bg-gray-100 dark:bg-gray-900 border rounded-xl text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 ${
+              className={`w-full px-3.5 py-2.5 bg-[#FAF7F5] dark:bg-[#0F0D0E] border rounded-xl text-[#1C1819] dark:text-[#F5F1EE] text-sm focus:outline-none focus:border-[#B81F2F] ${
                 error
-                  ? 'border-red-500/70'
-                  : 'border-gray-200 dark:border-gray-700'
+                  ? 'border-[#C2410C]/70'
+                  : 'border-[#E3DAD6] dark:border-[#322C30]'
               }`}
             />
           </div>
 
           {/* Valitaan, näkyykö lista vain käyttäjälle vai myös ryhmille */}
           <fieldset>
-            <legend className="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">
+            <legend className="block text-xs font-semibold uppercase tracking-wider text-[#5F565A] dark:text-[#A89FA3] mb-2">
               Näkyvyys
             </legend>
 
             <div className="space-y-2">
-              <label className="flex items-start gap-3 p-3 border border-gray-200 dark:border-gray-700 rounded-xl cursor-pointer">
+              <label className="flex items-start gap-3 p-3 border border-[#E3DAD6] dark:border-[#322C30] rounded-xl cursor-pointer">
                 <input
                   type="radio"
                   name="list-visibility"
@@ -219,13 +219,13 @@ export default function CreateListModal({ isOpen, onClose, onListCreated }) {
                   <span className="block text-sm font-semibold">
                     Vain minulle
                   </span>
-                  <span className="block text-xs text-gray-500 dark:text-gray-400">
+                  <span className="block text-xs text-[#5F565A] dark:text-[#A89FA3]">
                     Lista näkyy vain sinulle.
                   </span>
                 </span>
               </label>
 
-              <label className="flex items-start gap-3 p-3 border border-gray-200 dark:border-gray-700 rounded-xl cursor-pointer">
+              <label className="flex items-start gap-3 p-3 border border-[#E3DAD6] dark:border-[#322C30] rounded-xl cursor-pointer">
                 <input
                   type="radio"
                   name="list-visibility"
@@ -238,7 +238,7 @@ export default function CreateListModal({ isOpen, onClose, onListCreated }) {
                   <span className="block text-sm font-semibold">
                     Jaa ryhmille
                   </span>
-                  <span className="block text-xs text-gray-500 dark:text-gray-400">
+                  <span className="block text-xs text-[#5F565A] dark:text-[#A89FA3]">
                     Valitse yksi tai useampi ryhmä, joissa lista näkyy.
                   </span>
                 </span>
@@ -249,20 +249,20 @@ export default function CreateListModal({ isOpen, onClose, onListCreated }) {
           {/* Ryhmävalinnat näytetään vain jaetulle listalle */}
           {visibility === 'shared' && (
             <fieldset>
-              <legend className="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">
+              <legend className="block text-xs font-semibold uppercase tracking-wider text-[#5F565A] dark:text-[#A89FA3] mb-2">
                 Valitse ryhmät
               </legend>
 
               {groupsLoading ? (
-                <p className="text-sm text-gray-500 dark:text-gray-400">
+                <p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
                   Ladataan ryhmiä...
                 </p>
               ) : groupsError ? (
-                <p className="text-sm text-red-600 dark:text-red-300">
+                <p className="text-sm text-[#C2410C] dark:text-[#FF7A45]">
                   {groupsError}
                 </p>
               ) : groups.length === 0 ? (
-                <p className="text-sm text-gray-500 dark:text-gray-400">
+                <p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">
                   Et kuulu vielä yhteenkään ryhmään.
                 </p>
               ) : (
@@ -270,7 +270,7 @@ export default function CreateListModal({ isOpen, onClose, onListCreated }) {
                   {groups.map((group) => (
                     <label
                       key={group.id}
-                      className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl cursor-pointer"
+                      className="flex items-center gap-3 p-3 bg-[#F3EEEB] dark:bg-[#0F0D0E] border border-[#E3DAD6] dark:border-[#322C30] rounded-xl cursor-pointer"
                     >
                       <input
                         type="checkbox"
@@ -288,7 +288,7 @@ export default function CreateListModal({ isOpen, onClose, onListCreated }) {
           )}
 
           {error && (
-            <p className="text-xs text-red-600 dark:text-red-300">{error}</p>
+            <p className="text-xs text-[#C2410C] dark:text-[#FF7A45]">{error}</p>
           )}
 
           <div className="flex justify-end gap-3 pt-2">
@@ -296,14 +296,14 @@ export default function CreateListModal({ isOpen, onClose, onListCreated }) {
               type="button"
               onClick={handleClose}
               disabled={loading}
-              className="px-4 py-2 rounded-xl text-sm font-semibold bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-900 dark:text-white transition cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#F3EEEB] dark:bg-[#231F22] hover:bg-[#E3DAD6] dark:hover:bg-[#322C30] text-[#1C1819] dark:text-[#F5F1EE] transition cursor-pointer disabled:opacity-50"
             >
               Peruuta
             </button>
             <button
               type="submit"
               disabled={loading || (visibility === 'shared' && groupsLoading)}
-              className="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition shadow cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#D62839] hover:bg-[#C41F31] text-[#F5F1EE] transition shadow cursor-pointer disabled:opacity-50"
             >
               {loading ? 'Luodaan...' : 'Luo lista'}
             </button>

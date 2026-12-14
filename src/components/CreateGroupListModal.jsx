@@ -81,7 +81,7 @@ export default function CreateGroupListModal({
         if (event.target === event.currentTarget && !loading) handleClose()
       }}
     >
-      <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 w-full max-w-md text-gray-900 dark:text-white shadow-2xl">
+      <div className="bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-2xl p-6 w-full max-w-md text-[#1C1819] dark:text-[#F5F1EE] shadow-2xl">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-bold">Luo ryhmälle lista</h2>
           <button
@@ -89,7 +89,7 @@ export default function CreateGroupListModal({
             onClick={handleClose}
             disabled={loading}
             aria-label="Sulje"
-            className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white text-lg font-bold px-2 cursor-pointer disabled:opacity-50"
+            className="text-[#5F565A] dark:text-[#A89FA3] hover:text-[#1C1819] dark:hover:text-[#F5F1EE] text-lg font-bold px-2 cursor-pointer disabled:opacity-50"
           >
             <CloseIcon />
           </button>
@@ -99,7 +99,7 @@ export default function CreateGroupListModal({
           <div>
             <label
               htmlFor="group-list-title"
-              className="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1"
+              className="block text-xs font-semibold uppercase tracking-wider text-[#5F565A] dark:text-[#A89FA3] mb-1"
             >
               Listan nimi
             </label>
@@ -115,14 +115,14 @@ export default function CreateGroupListModal({
               }}
               placeholder="Esim. Ryhmän katsottavat"
               aria-invalid={error ? 'true' : 'false'}
-              className={`w-full px-3.5 py-2.5 bg-gray-100 dark:bg-gray-900 border rounded-xl text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 ${
+              className={`w-full px-3.5 py-2.5 bg-[#FAF7F5] dark:bg-[#0F0D0E] border rounded-xl text-[#1C1819] dark:text-[#F5F1EE] text-sm focus:outline-none focus:border-[#B81F2F] ${
                 error
-                  ? 'border-red-500/70'
-                  : 'border-gray-200 dark:border-gray-700'
+                  ? 'border-[#C2410C]/70'
+                  : 'border-[#E3DAD6] dark:border-[#322C30]'
               }`}
             />
             {error && (
-              <p className="mt-2 text-xs text-red-600 dark:text-red-300">
+              <p className="mt-2 text-xs text-[#C2410C] dark:text-[#FF7A45]">
                 {error}
               </p>
             )}
@@ -133,14 +133,14 @@ export default function CreateGroupListModal({
               type="button"
               onClick={handleClose}
               disabled={loading}
-              className="px-4 py-2 rounded-xl text-sm font-semibold bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-900 dark:text-white transition cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#F3EEEB] dark:bg-[#231F22] hover:bg-[#E3DAD6] dark:hover:bg-[#322C30] text-[#1C1819] dark:text-[#F5F1EE] transition cursor-pointer disabled:opacity-50"
             >
               Peruuta
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition shadow cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#D62839] hover:bg-[#C41F31] text-[#F5F1EE] transition shadow cursor-pointer disabled:opacity-50"
             >
               {loading ? 'Luodaan...' : 'Luo lista'}
             </button>

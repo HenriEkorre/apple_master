@@ -37,7 +37,7 @@ function PasswordField({
     <div>
       <label
         htmlFor={id}
-        className="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1"
+        className="block text-xs font-semibold uppercase tracking-wider text-[#5F565A] dark:text-[#A89FA3] mb-1"
       >
         {label}
       </label>
@@ -52,12 +52,12 @@ function PasswordField({
         maxLength={MAX_PASSWORD_LENGTH}
         aria-invalid={invalid ? 'true' : 'false'}
         aria-describedby={hint ? `${id}-hint` : undefined}
-        className={`w-full px-3.5 py-2.5 bg-gray-100 dark:bg-gray-900 border rounded-xl text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 disabled:opacity-60 ${
-          invalid ? 'border-red-500/70' : 'border-gray-200 dark:border-gray-700'
+        className={`w-full px-3.5 py-2.5 bg-[#FAF7F5] dark:bg-[#0F0D0E] border rounded-xl text-[#1C1819] dark:text-[#F5F1EE] text-sm focus:outline-none focus:border-[#B81F2F] disabled:opacity-60 ${
+          invalid ? 'border-[#C2410C]/70' : 'border-[#E3DAD6] dark:border-[#322C30]'
         }`}
       />
       {hint && (
-        <p id={`${id}-hint`} className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+        <p id={`${id}-hint`} className="mt-1 text-xs text-[#5F565A] dark:text-[#A89FA3]">
           {hint}
         </p>
       )}
@@ -214,8 +214,8 @@ export default function Settings() {
   // Kirjautumistilaa tarkistetaan vielä
   if (loading) {
     return (
-      <div className="max-w-4xl mx-auto p-4 md:p-6 text-gray-900 dark:text-white text-center">
-        <p className="text-sm text-gray-500 dark:text-gray-400">Ladataan...</p>
+      <div className="max-w-4xl mx-auto p-4 md:p-6 text-[#1C1819] dark:text-[#F5F1EE] text-center">
+        <p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">Ladataan...</p>
       </div>
     )
   }
@@ -223,15 +223,15 @@ export default function Settings() {
   // Ei kirjautunutta käyttäjää
   if (!user) {
     return (
-      <div className="max-w-4xl mx-auto p-4 md:p-6 text-gray-900 dark:text-white">
-        <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-5">
+      <div className="max-w-4xl mx-auto p-4 md:p-6 text-[#1C1819] dark:text-[#F5F1EE]">
+        <div className="bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-xl p-5">
           <h1 className="text-xl font-bold mb-2">Asetukset</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+          <p className="text-sm text-[#5F565A] dark:text-[#A89FA3] mb-4">
             Kirjaudu sisään nähdäksesi ja muokataksesi tilisi asetuksia.
           </p>
           <Link
             to="/"
-            className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+            className="text-sm font-semibold text-[#B81F2F] dark:text-[#FF4D5E] hover:underline"
           >
             ← Etusivulle
           </Link>
@@ -241,11 +241,11 @@ export default function Settings() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto p-4 md:p-6 text-gray-900 dark:text-white">
+    <div className="max-w-4xl mx-auto p-4 md:p-6 text-[#1C1819] dark:text-[#F5F1EE]">
       {/* Otsikko */}
       <div className="mb-6">
         <h1 className="text-2xl font-bold">Asetukset</h1>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+        <p className="text-sm text-[#5F565A] dark:text-[#A89FA3] mt-1">
           Hallitse tilisi tietoja ja tietoturvaa
         </p>
       </div>
@@ -254,7 +254,7 @@ export default function Settings() {
         {/* Osio 1: Tilin tiedot */}
         <section
           aria-labelledby="account-info-heading"
-          className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-5"
+          className="bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-xl p-5"
         >
           <h2 id="account-info-heading" className="font-bold text-lg mb-4">
             Tilin tiedot
@@ -262,20 +262,20 @@ export default function Settings() {
 
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-[#5F565A] dark:text-[#A89FA3] mb-1">
                 Käyttäjänimi
               </dt>
               <dd className="text-sm font-medium break-words">{user.username || '–'}</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-[#5F565A] dark:text-[#A89FA3] mb-1">
                 Sähköposti
               </dt>
               <dd className="text-sm font-medium break-words">{user.email || '–'}</dd>
             </div>
           </dl>
 
-          <p className="mt-4 text-xs text-gray-500 dark:text-gray-400">
+          <p className="mt-4 text-xs text-[#5F565A] dark:text-[#A89FA3]">
             Sähköpostiosoitettasi ei näytetä muille käyttäjille.
           </p>
         </section>
@@ -283,7 +283,7 @@ export default function Settings() {
         {/* Osio 2: Salasanan vaihto */}
         <section
           aria-labelledby="password-heading"
-          className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-5"
+          className="bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-xl p-5"
         >
           <h2 id="password-heading" className="font-bold text-lg mb-4">
             Salasanan vaihto
@@ -324,7 +324,7 @@ export default function Settings() {
             {pwError && (
               <div
                 role="alert"
-                className="p-3 bg-red-500/20 border border-red-500/50 text-red-700 dark:text-red-300 text-xs rounded-xl"
+                className="p-3 bg-[#C2410C]/20 border border-[#C2410C]/50 text-[#C2410C] dark:text-[#FF7A45] text-xs rounded-xl"
               >
                 {pwError}
               </div>
@@ -333,7 +333,7 @@ export default function Settings() {
             {pwSuccess && (
               <div
                 role="status"
-                className="p-3 bg-emerald-500/20 border border-emerald-500/50 text-emerald-700 dark:text-emerald-300 text-xs rounded-xl"
+                className="p-3 bg-[#2E7D4A]/20 border border-[#2E7D4A]/50 text-[#2E7D4A] dark:text-[#4CAF6A] text-xs rounded-xl"
               >
                 {pwSuccess}
               </div>
@@ -342,7 +342,7 @@ export default function Settings() {
             <button
               type="submit"
               disabled={pwSaving}
-              className="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 rounded-lg text-sm font-semibold bg-[#D62839] hover:bg-[#C41F31] text-[#F5F1EE] transition cursor-pointer disabled:opacity-50"
             >
               {pwSaving ? 'Tallennetaan...' : 'Vaihda salasana'}
             </button>
@@ -352,22 +352,22 @@ export default function Settings() {
         {/* Osio 3: TILIN POISTO */}
         <section
           aria-labelledby="danger-heading"
-          className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-5"
+          className="bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-xl p-5"
         >
           <h2
             id="danger-heading"
-            className="font-bold text-lg mb-2 text-red-600 dark:text-red-400"
+            className="font-bold text-lg mb-2 text-[#C2410C] dark:text-[#FF7A45]"
           >
             Tilin poistaminen
           </h2>
-          <p className="text-sm text-gray-700 dark:text-gray-300 mb-4">
+          <p className="text-sm text-[#5F565A] dark:text-[#A89FA3] mb-4">
             Tilin poistaminen poistaa käyttäjätietosi pysyvästi. Toimintoa ei voi perua.
           </p>
 
           <button
             type="button"
             onClick={openDeleteModal}
-            className="px-4 py-2 rounded-lg text-sm font-semibold bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/30 hover:bg-red-500/30 transition cursor-pointer"
+            className="px-4 py-2 rounded-lg text-sm font-semibold bg-[#C2410C]/20 text-[#C2410C] dark:text-[#FF7A45] border border-[#C2410C]/30 hover:bg-[#C2410C]/30 transition cursor-pointer"
           >
             Poista tili
           </button>
@@ -387,14 +387,14 @@ export default function Settings() {
             aria-modal="true"
             aria-labelledby="delete-account-title"
             aria-describedby="delete-account-description"
-            className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 w-full max-w-sm shadow-2xl text-gray-900 dark:text-white"
+            className="bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-2xl p-6 w-full max-w-sm shadow-2xl text-[#1C1819] dark:text-[#F5F1EE]"
           >
             <h2 id="delete-account-title" className="text-lg font-bold mb-2">
               Poistetaanko tili?
             </h2>
             <p
               id="delete-account-description"
-              className="text-sm text-gray-700 dark:text-gray-300 mb-4"
+              className="text-sm text-[#5F565A] dark:text-[#A89FA3] mb-4"
             >
               Tilisi ja siihen liittyvät tiedot poistetaan pysyvästi. Vahvista
               poisto antamalla nykyinen salasanasi.
@@ -418,7 +418,7 @@ export default function Settings() {
               {deleteError && (
                 <div
                   role="alert"
-                  className="p-3 bg-red-500/20 border border-red-500/50 text-red-700 dark:text-red-300 text-xs rounded-xl"
+                  className="p-3 bg-[#C2410C]/20 border border-[#C2410C]/50 text-[#C2410C] dark:text-[#FF7A45] text-xs rounded-xl"
                 >
                   {deleteError}
                 </div>
@@ -429,14 +429,14 @@ export default function Settings() {
                   type="button"
                   onClick={closeDeleteModal}
                   disabled={deleting}
-                  className="px-4 py-2 rounded-xl text-sm font-semibold bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-900 dark:text-white transition cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#F3EEEB] dark:bg-[#231F22] hover:bg-[#E3DAD6] dark:hover:bg-[#322C30] text-[#1C1819] dark:text-[#F5F1EE] transition cursor-pointer disabled:opacity-50"
                 >
                   Peruuta
                 </button>
                 <button
                   type="submit"
                   disabled={deleting || !deletePassword}
-                  className="px-4 py-2 rounded-xl text-sm font-semibold bg-red-600 hover:bg-red-700 text-white transition cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#C2410C] hover:bg-[#C2410C] text-[#F5F1EE] transition cursor-pointer disabled:opacity-50"
                 >
                   {deleting ? 'Poistetaan...' : 'Poista tili pysyvästi'}
                 </button>

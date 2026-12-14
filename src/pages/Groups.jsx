@@ -44,24 +44,24 @@ export default function Groups() {
   const isAuthError = error?.includes('Kirjaudu sisään')
 
   return (
-    <div className="max-w-4xl mx-auto p-4 md:p-6 text-gray-900 dark:text-white">
+    <div className="max-w-4xl mx-auto p-4 md:p-6 text-[#1C1819] dark:text-[#F5F1EE]">
       {/* Otsikko ja toiminnot */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-bold">Omat ryhmät</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">Ryhmät, joiden jäsen tai ylläpitäjä olet</p>
+          <p className="text-sm text-[#5F565A] dark:text-[#A89FA3]">Ryhmät, joiden jäsen tai ylläpitäjä olet</p>
         </div>
 
         <div className="flex items-center gap-3">
           <button
             onClick={() => setIsModalOpen(true)}
-            className="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition shadow cursor-pointer"
+            className="bg-[#D62839] hover:bg-[#C41F31] text-[#F5F1EE] text-sm font-semibold px-4 py-2 rounded-lg transition shadow cursor-pointer"
           >
             + Luo ryhmä
           </button>
           <Link
             to="/groups/browse"
-            className="text-sm bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-indigo-600 dark:text-indigo-400 font-semibold transition"
+            className="text-sm bg-[#FFFDFB] dark:bg-[#181517] hover:bg-[#FAF7F5] dark:hover:bg-[#231F22] border border-[#E3DAD6] dark:border-[#322C30] px-4 py-2 rounded-lg text-[#B81F2F] dark:text-[#FF4D5E] font-semibold transition"
           >
             ← Selaa muita ryhmiä
           </Link>
@@ -71,11 +71,11 @@ export default function Groups() {
       {error && (
         <div
           role="alert"
-          className="mb-4 p-3.5 bg-red-500/15 border border-red-500/40 text-red-700 dark:text-red-300 text-xs rounded-xl"
+          className="mb-4 p-3.5 bg-[#C2410C]/15 border border-[#C2410C]/40 text-[#C2410C] dark:text-[#FF7A45] text-xs rounded-xl"
         >
           <p className="font-medium">{error}</p>
           {isAuthError && (
-            <p className="mt-1 text-gray-600 dark:text-gray-400">
+            <p className="mt-1 text-[#5F565A] dark:text-[#A89FA3]">
               Avaa kirjautuminen ylä- tai sivupalkin Kirjaudu-painikkeesta.
             </p>
           )}
@@ -83,7 +83,7 @@ export default function Groups() {
       )}
 
       {loading ? (
-        <div className="text-center py-12 text-gray-500 dark:text-gray-400 text-sm">
+        <div className="text-center py-12 text-[#5F565A] dark:text-[#A89FA3] text-sm">
           Ladataan ryhmiä...
         </div>
       ) : (
@@ -95,46 +95,46 @@ export default function Groups() {
                 <div
                   key={group.id}
                   onClick={() => navigate(`/groups/${group.id}`)}
-                  className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-5 flex flex-col justify-between hover:border-indigo-500/60 hover:bg-gray-50 dark:hover:bg-gray-800/80 transition cursor-pointer group"
+                  className="bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-xl p-5 flex flex-col justify-between hover:border-[#B81F2F]/60 hover:bg-[#F3EEEB] dark:hover:bg-[#181517]/80 transition cursor-pointer group"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2 mb-2">
-                      <h3 className="font-bold text-lg group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
+                      <h3 className="font-bold text-lg group-hover:text-[#B81F2F] dark:group-hover:text-[#FF4D5E] transition">
                         {group.name}
                       </h3>
 
                       <span
                         className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded ${
                           group.type === 'public'
-                            ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-400'
-                            : 'bg-amber-500/20 text-amber-700 dark:text-amber-400'
+                            ? 'bg-[#2E7D4A]/20 text-[#2E7D4A] dark:text-[#4CAF6A]'
+                            : 'bg-[#B26F0A]/20 text-[#B26F0A] dark:text-[#F5B83D]'
                         }`}
                       >
                         {group.type}
                       </span>
                     </div>
 
-                    <p className="text-gray-500 dark:text-gray-400 text-sm mb-4 line-clamp-2">
+                    <p className="text-[#5F565A] dark:text-[#A89FA3] text-sm mb-4 line-clamp-2">
                       {group.description || 'Ei kuvausta'}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-3 border-t border-gray-200 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400">
+                  <div className="flex items-center justify-between pt-3 border-t border-[#E3DAD6] dark:border-[#322C30] text-xs text-[#5F565A] dark:text-[#A89FA3]">
                     <span className="flex items-center gap-1.5">
                       <UsersIcon /> Jäsen
                     </span>
-                    <span className="text-indigo-600 dark:text-indigo-400 group-hover:text-indigo-700 dark:group-hover:text-indigo-300 font-semibold transition flex items-center gap-1">
+                    <span className="text-[#B81F2F] dark:text-[#FF4D5E] group-hover:text-[#B81F2F] dark:group-hover:text-[#FF4D5E] font-semibold transition flex items-center gap-1">
                       Avaa ryhmä →
                     </span>
                   </div>
                 </div>
               ))
             ) : (
-              <div className="col-span-2 text-center py-12 bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700/50 rounded-xl text-gray-500 dark:text-gray-400 text-sm">
+              <div className="col-span-2 text-center py-12 bg-[#F3EEEB] dark:bg-[#181517]/50 border border-[#E3DAD6] dark:border-[#322C30]/50 rounded-xl text-[#5F565A] dark:text-[#A89FA3] text-sm">
                 <p className="mb-3">Et kuulu vielä mihinkään ryhmään.</p>
                 <Link
                   to="/groups/browse"
-                  className="text-sm bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-indigo-600 dark:text-indigo-400 font-semibold transition"
+                  className="text-sm bg-[#FFFDFB] dark:bg-[#181517] hover:bg-[#FAF7F5] dark:hover:bg-[#231F22] border border-[#E3DAD6] dark:border-[#322C30] px-4 py-2 rounded-lg text-[#B81F2F] dark:text-[#FF4D5E] font-semibold transition"
                 >
                   Etsi kiinnostavia ryhmiä selaamalla →
                 </Link>

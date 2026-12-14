@@ -26,7 +26,7 @@ function App() {
   const [authOpen, setAuthOpen] = useState(false)
 
   return (
-    <div className="flex h-[100dvh] overflow-hidden bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-white">
+    <div className="flex h-[100dvh] overflow-hidden bg-[#FAF7F5] text-[#1C1819] dark:bg-[#0F0D0E] dark:text-[#F5F1EE]">
       <Sidebar onOpenAuth={() => setAuthOpen(true)} />
       <div className="flex flex-1 flex-col overflow-y-auto overflow-x-hidden">
         <Header />

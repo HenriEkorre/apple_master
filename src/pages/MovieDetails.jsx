@@ -48,8 +48,8 @@ export default function MovieDetails() {
   if (error) {
     return (
       <div className="max-w-xl mx-auto p-8 text-center">
-        <p className="text-red-500 mb-4">{error}</p>
-        <Link to="/search" className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">
+        <p className="text-[#C2410C] mb-4">{error}</p>
+        <Link to="/search" className="px-4 py-2 bg-[#D62839] text-[#F5F1EE] rounded-lg hover:bg-[#C41F31] transition">
           Takaisin hakuun
         </Link>
       </div>
@@ -59,22 +59,22 @@ export default function MovieDetails() {
   if (!movie) return null
 
   return (
-    <div className="max-w-4xl mx-auto p-6 text-gray-800 dark:text-white">
+    <div className="max-w-4xl mx-auto p-6 text-[#1C1819] dark:text-[#F5F1EE]">
       {/* Linkki jolla pääsee takaisin edelliselle sivulle */}
-      <Link to={-1} className="text-sm bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 px-4 py-2 rounded-lg text-indigo-600 dark:text-indigo-400 font-semibold transition mb-6 inline-flex items-center gap-2 cursor-pointer">
+      <Link to={-1} className="text-sm bg-[#FFFDFB] dark:bg-[#181517] hover:bg-[#FAF7F5] dark:hover:bg-[#231F22] border border-[#E3DAD6] dark:border-[#322C30] px-4 py-2 rounded-lg text-[#B81F2F] dark:text-[#FF4D5E] font-semibold transition mb-6 inline-flex items-center gap-2 cursor-pointer">
         ← Takaisin
       </Link>
 
-      <div className="flex flex-col md:flex-row gap-8 bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700">
+      <div className="flex flex-col md:flex-row gap-8 bg-[#FFFDFB] dark:bg-[#181517] p-6 rounded-2xl shadow-lg border border-[#E3DAD6] dark:border-[#322C30]">
         {/* Elokuvan juliste */}
         {movie.poster_path ? (
           <img 
             src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`} 
             alt={movie.title} 
-            className="w-full md:w-72 aspect-[2/3] rounded-xl object-cover shadow-md bg-gray-200 dark:bg-gray-700"
+            className="w-full md:w-72 aspect-[2/3] rounded-xl object-cover shadow-md bg-[#F3EEEB] dark:bg-[#231F22]"
           />
         ) : (
-          <div className="w-full md:w-72 aspect-[2/3] bg-gray-200 dark:bg-gray-700 rounded-xl flex items-center justify-center text-gray-400">
+          <div className="w-full md:w-72 aspect-[2/3] bg-[#F3EEEB] dark:bg-[#231F22] rounded-xl flex items-center justify-center text-[#8C8387]">
             Ei kuvaa
           </div>
         )}
@@ -85,11 +85,11 @@ export default function MovieDetails() {
             <h1 className="text-3xl font-bold mb-2">{movie.title}</h1>
             
             {movie.tagline && (
-              <p className="italic text-gray-500 dark:text-gray-400 mb-4">"{movie.tagline}"</p>
+              <p className="italic text-[#5F565A] dark:text-[#A89FA3] mb-4">"{movie.tagline}"</p>
             )}
 
             {/* Pienet metatiedot: julkaisuvuosi, kesto, arvosana */}
-            <div className="flex flex-wrap gap-4 text-sm text-gray-600 dark:text-gray-300 mb-4">
+            <div className="flex flex-wrap gap-4 text-sm text-[#5F565A] dark:text-[#A89FA3] mb-4">
               {movie.release_date && <span className="flex items-center gap-1.5"><CalendarIcon /> {movie.release_date}</span>}
               {movie.runtime && <span className="flex items-center gap-1.5"><ClockIcon /> {movie.runtime} min</span>}
               {movie.vote_average && <span className="flex items-center gap-1.5"><StarIcon /> {movie.vote_average.toFixed(1)} / 10</span>}
@@ -101,7 +101,7 @@ export default function MovieDetails() {
             {movie.genres && movie.genres.length > 0 && (
               <div className="flex flex-wrap gap-2 mb-6">
                 {movie.genres.map(genre => (
-                  <span key={genre.id} className="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 text-xs rounded-full font-medium">
+                  <span key={genre.id} className="px-3 py-1 bg-[#D6283926] dark:bg-[#B81F2F]/50 text-[#B81F2F] dark:text-[#FF4D5E] text-xs rounded-full font-medium">
                     {genre.name}
                   </span>
                 ))}
@@ -109,7 +109,7 @@ export default function MovieDetails() {
             )}
 
             <h3 className="text-lg font-semibold mb-2">Juoni</h3>
-            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+            <p className="text-[#5F565A] dark:text-[#A89FA3] leading-relaxed">
               {movie.overview || 'Ei juonikuvausta saatavilla.'}
             </p>
           </div>
