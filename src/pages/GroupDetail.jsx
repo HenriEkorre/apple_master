@@ -367,7 +367,15 @@ export default function GroupDetail() {
 	const members = group.members || [];
 
 	// Aktiiviset jäsenet ja lähetetyt kutsut (pending) erikseen
-	const activeMembers = members.filter((m) => m.status === "active");
+	const activeMembers = members
+    .filter((m) => m.status === "active")
+    .sort((a, b) => {
+      if (a.role === "admin" && b.role !== "admin") return -1;
+      if (a.role !== "admin" && b.role === "admin") return 1;
+      return (a.username || "").localeCompare(b.username || "", "fi", {
+        sensitivity: "base",
+      });
+    });
  const memberTotalPages = Math.ceil(activeMembers.length / MEMBERS_PER_PAGE);
  const safeMemberPage = Math.min(memberPage, Math.max(1, memberTotalPages));
  const paginatedMembers = activeMembers.slice((safeMemberPage - 1) * MEMBERS_PER_PAGE, safeMemberPage * MEMBERS_PER_PAGE);
