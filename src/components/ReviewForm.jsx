@@ -107,7 +107,7 @@ export default function ReviewForm({
       <fieldset>
         <legend className="mb-2 text-sm font-semibold">Näkyvyys</legend>
         <div className="flex flex-wrap gap-2">
-          <label className={`px-3 py-2 rounded-lg border text-sm cursor-pointer ${
+          <label className={`relative px-3 py-2 rounded-lg border text-sm cursor-pointer focus-within:ring-2 focus-within:ring-[#B81F2F] ${
             visibility === 'private'
               ? 'border-[#B81F2F] bg-[#D628391A] dark:bg-[#B81F2F]/30 text-[#B81F2F] dark:text-[#FF4D5E]'
               : 'border-[#E3DAD6] dark:border-[#322C30]'
@@ -119,11 +119,11 @@ export default function ReviewForm({
               checked={visibility === 'private'}
               onChange={() => setVisibility('private')}
               disabled={saving}
-              className="sr-only"
+              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
             />
             Vain ryhmille
           </label>
-          <label className={`px-3 py-2 rounded-lg border text-sm cursor-pointer ${
+          <label className={`relative px-3 py-2 rounded-lg border text-sm cursor-pointer focus-within:ring-2 focus-within:ring-[#B81F2F] ${
             visibility === 'public'
               ? 'border-[#B81F2F] bg-[#D628391A] dark:bg-[#B81F2F]/30 text-[#B81F2F] dark:text-[#FF4D5E]'
               : 'border-[#E3DAD6] dark:border-[#322C30]'
@@ -135,7 +135,7 @@ export default function ReviewForm({
               checked={visibility === 'public'}
               onChange={() => setVisibility('public')}
               disabled={saving}
-              className="sr-only"
+              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
             />
             Julkinen
           </label>
