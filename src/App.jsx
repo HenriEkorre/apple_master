@@ -30,7 +30,8 @@ function App() {
       <Sidebar onOpenAuth={() => setAuthOpen(true)} />
       <div className="flex flex-1 flex-col overflow-y-auto overflow-x-hidden">
         <Header />
-        <main className="p-6">
+        {/* Mobiilissa alareunaan tilaa kiinteälle MobileNavilla (~4rem + safe area) */}
+        <main className="p-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-6">
           {/* Routes */}
           <Routes>
             <Route path="/" element={<Home />} />
