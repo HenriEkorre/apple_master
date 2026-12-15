@@ -114,7 +114,7 @@ export default function MovieCard({ movie, compact = false }) {
                   role="img"
                   className="text-[#B26F0A]"
                 >
-                  <StarIcon className="size-3" />
+                  <StarIcon className="size-4" />
                 </span>
               </span>
               <span className="font-semibold text-[#B26F0A]">
