@@ -32,7 +32,7 @@ Implemented:
 | | |
 |---|---|
 | ![Movie details](docs/screenshots/movie-details.png) | ![Browse groups](docs/screenshots/groups-browse.png) |
-| Movie page | Browse groups with pagination |
+| Movie page | Browse groups |
 | ![Group page](docs/screenshots/group-detail.png) | ![Movie lists](docs/screenshots/lists.png) |
 | Group page (admin view) | Personal and group lists |
 
@@ -399,8 +399,8 @@ npm run lint
 
 ## Documentation
 
-- [Requirements specification](vaatimusm%C3%A4%C3%A4rittely.md) (in Finnish), including the use case diagram
-- [Technical specification](tekninenm%C3%A4%C3%A4rittely.md) (in Finnish)
+- [Requirements specification](docs/vaatimusmäärittely.md) (in Finnish), including the use case diagram
+- [Technical specification](docs/tekninenmäärittely.md) (in Finnish)
 
 ## Help
 
