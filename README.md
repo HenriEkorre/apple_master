@@ -18,14 +18,14 @@ Apple Master combines a React and Vite frontend with an Express and Node.js back
 
 Implemented:
 
-- **Movies** – Browse popular movies on the home page without logging in, search movies by title (live suggestions in the header and a full results page), and view details with poster, genres, runtime and trailer.
-- **Accounts** – Registration, login and logout. Sessions use an HttpOnly cookie; passwords are hashed with Argon2.
-- **Personal lists** – Create, rename and delete your own movie lists, add and remove movies, and add a movie to a list directly from its page. A movie cannot be added to the same list twice.
-- **Groups** – Create public or closed groups, browse and search groups with pagination, and join public groups directly. Closed groups are invite-only: admins invite users by username, and invited users accept or decline.
-- **Group management** – Admin and member roles, removing members, granting and revoking admin rights, leaving a group (the last admin must appoint a successor first, and a group is deleted when its last member leaves).
-- **Group lists** – Shared movie lists that belong to a group and are visible to its members.
-- **Reviews** – 1–5 star rating with a short comment (max 280 characters, with a live character counter) saved as one review. Edit or delete your own review (deletion asks for confirmation), see your review among the others, and see all your reviews on the "Arvostelusi" page. There are no like buttons.
-- **UI** – Light and dark theme, responsive layout with a mobile bottom navigation, loading skeletons and a Finnish-language interface.
+- **Movies** Browse popular movies on the home page without logging in, search movies by title (live suggestions in the header and a full results page), and view details with poster, genres, runtime and trailer.
+- **Accounts** Registration, login and logout. Sessions use an HttpOnly cookie; passwords are hashed with Argon2.
+- **Personal lists** Create, rename and delete your own movie lists, add and remove movies, and add a movie to a list directly from its page. A movie cannot be added to the same list twice.
+- **Groups** Create public or closed groups, browse and search groups with pagination, and join public groups directly. Closed groups are invite-only: admins invite users by username, and invited users accept or decline.
+- **Group management** Admin and member roles, removing members, granting and revoking admin rights, leaving a group (the last admin must appoint a successor first, and a group is deleted when its last member leaves).
+- **Group lists** Shared movie lists that belong to a group and are visible to its members.
+- **Reviews** 1–5 star rating with a short comment (max 280 characters, with a live character counter) saved as one review. Edit or delete your own review (deletion asks for confirmation), see your review among the others, and see all your reviews on the "Arvostelusi" page. There are no like buttons.
+- **UI** Light and dark theme, responsive layout with a mobile bottom navigation, loading skeletons and a Finnish-language interface.
 
 ## Screenshots
 
@@ -46,7 +46,7 @@ A review is a 1–5 star rating with a short comment (max 280 characters, with a
 
 ### Group discussion
 
-[One or two sentences describing how the discussion works, for example: Members discuss in the group page and reply to movie suggestions. Admins can remove inappropriate messages.]
+One or two sentences describing how the discussion works, for example: Members discuss in the group page and reply to movie suggestions. Admins can remove inappropriate messages.
 
 ![Group discussion](docs/screenshots/group-discussion.png)
 
@@ -367,8 +367,8 @@ All endpoints are under `/api`. "Optional" means that the endpoint works without
 
 | Area | Endpoint | Login | Description |
 |---|---|---|---|
-| Auth | `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me` | – / required for `me` | Registration, session handling and current user |
-| Movies | `GET /movies/popular`, `GET /movies/search?q=`, `GET /movies/:id` | – | Popular movies, title search and movie details |
+| Auth | `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me` | -/ required for `me` | Registration, session handling and current user |
+| Movies | `GET /movies/popular`, `GET /movies/search?q=`, `GET /movies/:id` | - | Popular movies, title search and movie details |
 | Groups | `GET /groups/my`, `GET /groups/browse`, `GET /groups/search`, `GET /groups/invitations`, `GET /groups/:groupId` | required | Own groups, paginated browsing, search, received invitations and group details |
 | Groups | `POST /groups`, `POST /groups/:groupId/join`, `POST /groups/:groupId/invitations`, `POST /groups/:groupId/accept` | required | Create, join a public group, invite a user, accept an invitation |
 | Groups | `DELETE /groups/:groupId/membership`, `DELETE` and `PATCH /groups/:groupId/members/:userId` | required | Leave a group, remove a member, change a member's role |
@@ -377,7 +377,7 @@ All endpoints are under `/api`. "Optional" means that the endpoint works without
 | Lists | `POST /lists/:id/movies`, `DELETE /lists/:id/movies/:tmdbMovieId` | required | Add or remove a movie |
 | Reviews | `GET /reviews/movie/:tmdbId` | optional | Reviews, summary and your own review |
 | Reviews | `PUT` and `DELETE /reviews/movie/:tmdbId`, `GET /reviews/my` | required | Create or edit your review, delete it, list all your reviews |
-| System | `GET /health` | – | Backend and database health check |
+| System | `GET /health` | - | Backend and database health check |
 
 The routers in `api/routes` are the source of truth for the full list.
 
