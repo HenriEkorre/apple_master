@@ -359,7 +359,7 @@ A group-owned list cannot be `shared`. The groups of a group-owned list are alwa
 
 - `lists.owner_id` points to a user or a group depending on `owner_type`, so it is not a foreign key. Deleting a group or a user therefore needs explicit clean-up of their lists in the application code.
 - Some tables support features that are still in progress (see [Features](#features)).
-- The [technical specification](tekninenm%C3%A4%C3%A4rittely.md) describes the data model and the planned API in more detail.
+- The [technical specification](docs/tekninenmäärittely.md) describes the data model and the planned API in more detail.
 
 ## API overview
 
