@@ -149,7 +149,7 @@ export default function MovieCard({ movie, compact = false }) {
         </div>
 
         {/* katso tiedot */}
-        <div className="mt-4 w-full py-2 bg-[#181517]/50 group-hover:bg-[#D62839] text-[#8C8387] group-hover:text-[#F5F1EE] text-xs font-medium rounded-lg transition text-center">
+        <div className="mt-4 w-full py-2 bg-[#181517]/10 dark:bg-[#181517]/50 group-hover:bg-[#D62839] text-[#4A4447] dark:text-[#8C8387] group-hover:text-[#F5F1EE] text-xs font-medium rounded-lg transition text-center">
           Katso tiedot
         </div>
       </div>
