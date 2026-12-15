@@ -3,6 +3,7 @@ import axios from "axios";
 import { Link, useParams } from "react-router-dom";
 import { useAuth } from "../AuthProvider";
 import StarRating from "../components/StarRating";
+import Pagination from "../components/Pagination";
 
 function getInitial(user) {
 	return (user?.username || user?.email || "U").trim().charAt(0).toUpperCase();
@@ -241,34 +242,11 @@ function Reviews({ profileId }) {
 						})}
 					</ul>
 
-					{pageCount > 1 && (
-						<nav
-							className="mt-4 flex items-center justify-center gap-2"
-							aria-label="Arvostelusivut"
-						>
-							<button
-								type="button"
-								onClick={() => setPage((current) => Math.max(1, current - 1))}
-								disabled={page === 1}
-								className="rounded-lg border border-[#E3DAD6] px-3 py-1.5 text-sm disabled:opacity-40 dark:border-[#322C30]"
-							>
-								Edellinen
-							</button>
-							<span className="text-xs text-[#5F565A] dark:text-[#A89FA3]">
-								{page} / {pageCount}
-							</span>
-							<button
-								type="button"
-								onClick={() =>
-									setPage((current) => Math.min(pageCount, current + 1))
-								}
-								disabled={page === pageCount}
-								className="rounded-lg border border-[#E3DAD6] px-3 py-1.5 text-sm disabled:opacity-40 dark:border-[#322C30]"
-							>
-								Seuraava
-							</button>
-						</nav>
-					)}
+					<Pagination
+						page={page}
+						totalPages={pageCount}
+						onPageChange={setPage}
+					/>
 				</>
 			)}
 		</section>
@@ -276,6 +254,16 @@ function Reviews({ profileId }) {
 }
 
 function Groups({ groups }) {
+	const [page, setPage] = useState(1);
+	const pageSize = 4;
+
+	useEffect(() => {
+		setPage(1);
+	}, [groups]);
+
+	const pageCount = Math.ceil(groups.length / pageSize);
+	const visibleGroups = groups.slice((page - 1) * pageSize, page * pageSize);
+
 	return (
 		<section>
 			<div className="mb-4">
@@ -289,26 +277,34 @@ function Groups({ groups }) {
 					Et kuulu vielä mihinkään ryhmään.
 				</div>
 			) : (
-				<div className="space-y-3">
-					{groups.map((group) => (
-						<Link
-							key={group.id}
-							to={group.link || `/groups/${group.id}`}
-							className="flex items-center gap-3 rounded-xl border border-[#E3DAD6] bg-[#FFFDFB] p-4 transition hover:border-[#B81F2F]/60 dark:border-[#322C30] dark:bg-[#181517]"
-						>
-							<div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#D62839]/15 text-lg font-bold text-[#B81F2F] dark:text-[#FF4D5E]">
-								{group.name?.charAt(0).toUpperCase() || "?"}
-							</div>
-							<div className="min-w-0">
-								<h3 className="truncate font-bold">{group.name}</h3>
-								<p className="mt-1 text-xs text-[#5F565A] dark:text-[#A89FA3]">
-									{group.type || "Ryhmän jäsen"}
-								</p>
-							</div>
-							<span className="ml-auto text-[#8C8387]">→</span>
-						</Link>
-					))}
-				</div>
+				<>
+					<div className="space-y-3">
+						{visibleGroups.map((group) => (
+							<Link
+								key={group.id}
+								to={group.link || `/groups/${group.id}`}
+								className="flex items-center gap-3 rounded-xl border border-[#E3DAD6] bg-[#FFFDFB] p-4 transition hover:border-[#B81F2F]/60 dark:border-[#322C30] dark:bg-[#181517]"
+							>
+								<div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#D62839]/15 text-lg font-bold text-[#B81F2F] dark:text-[#FF4D5E]">
+									{group.name?.charAt(0).toUpperCase() || "?"}
+								</div>
+								<div className="min-w-0">
+									<h3 className="truncate font-bold">{group.name}</h3>
+									<p className="mt-1 text-xs text-[#5F565A] dark:text-[#A89FA3]">
+										{group.type || "Ryhmän jäsen"}
+									</p>
+								</div>
+								<span className="ml-auto text-[#8C8387]">→</span>
+							</Link>
+						))}
+					</div>
+
+					<Pagination
+						page={page}
+						totalPages={pageCount}
+						onPageChange={setPage}
+					/>
+				</>
 			)}
 		</section>
 	);

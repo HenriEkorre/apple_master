@@ -1,5 +1,6 @@
-import { Link } from "react-router-dom";
-import { StarIcon } from "./Icons";
+import { Link } from 'react-router-dom'
+import { StarIcon } from './Icons'
+import Logo from './Logo'
 
 export default function MovieCard({ movie, compact = false }) {
 	const imageUrl = movie.poster_path?.startsWith("http")
@@ -100,33 +101,38 @@ export default function MovieCard({ movie, compact = false }) {
 							: "Ei julkaisupäivää"}
 					</p>
 
-					{/* Arviot eriteltynä */}
-					<div className="space-y-1.5 bg-[#FFFDFB] dark:bg-[#0F0D0E] p-2.5 rounded-lg border border-[#E3DAD6] dark:border-[#322C30]/50 text-[#1C1819] dark:text-[#A89FA3] text-xs">
-						<div className="flex items-center justify-between text-[#8C8387]">
-							<span className="flex items-center gap-1 text-xs text-[#1C1819] dark:text-[#F5F1EE]">
-								Kaikki:
-								<span
-									title={globalRatingDescription}
-									aria-label={globalRatingDescription}
-									role="img"
-									className="text-[#B26F0A]"
-								>
-									<StarIcon className="size-3" />
-								</span>
-							</span>
-							<span className="font-semibold text-[#B26F0A]">
-								{globalRatingLabel} / 5
-							</span>
-						</div>
-						<div className="flex items-center justify-between text-[#8C8387]">
-							<span className="text-xs text-[#1C1819] dark:text-[#F5F1EE]">
-								Kaverit:
-							</span>
-							<span className="font-semibold text-[#B81F2F]">
-								{friendsRating} / 5
-							</span>
-						</div>
-					</div>
+          {/* Arviot eriteltynä */}
+          <div className="space-y-1.5 bg-[#FFFDFB] dark:bg-[#0F0D0E] p-2.5 rounded-lg border border-[#E3DAD6] dark:border-[#322C30]/50 text-[#1C1819] dark:text-[#A89FA3] text-xs">
+            <div className="flex items-center justify-between text-[#8C8387]">
+              <span className="flex items-center gap-1 text-xs text-[#1C1819] dark:text-[#F5F1EE]">
+                Kaikki:
+                <span
+                  title={globalRatingDescription}
+                  aria-label={globalRatingDescription}
+                  role="img"
+                  className="text-[#B26F0A]"
+                >
+                  <StarIcon className="size-3" />
+                </span>
+              </span>
+              <span className="font-semibold text-[#B26F0A]">
+                {globalRatingLabel} / 5
+              </span>
+            </div>
+            <div className="flex items-center justify-between text-[#8C8387]">
+              <span className="flex items-center gap-1 text-xs text-[#1C1819] dark:text-[#F5F1EE]">
+                Ryhmät:
+                <Logo
+                  collapsed
+                  strokeWidth={11}
+                  className="size-3.5 shrink-0 text-[#B81F2F] dark:text-[#FF4D5E]"
+                />
+              </span>
+              <span className="font-semibold text-[#B81F2F]">
+                {friendsRating} / 5
+              </span>
+            </div>
+          </div>
 
 					{/* Striimauspalveluiden logot (aina yksi rivi tasaisen korkeuden vuoksi) */}
 					<div
@@ -148,11 +154,11 @@ export default function MovieCard({ movie, compact = false }) {
 					</div>
 				</div>
 
-				{/* katso tiedot */}
-				<div className="mt-4 w-full py-2 bg-[#181517]/50 group-hover:bg-[#D62839] text-[#8C8387] group-hover:text-[#F5F1EE] text-xs font-medium rounded-lg transition text-center">
-					Katso tiedot
-				</div>
-			</div>
-		</Link>
-	);
+        {/* katso tiedot */}
+        <div className="mt-4 w-full py-2 bg-[#FFFDFB] dark:bg-[#0F0D0E] border border-[#E3DAD6] dark:border-[#322C30]/50 group-hover:bg-[#D62839] group-hover:border-[#D62839] text-[#4A4447] dark:text-[#A89FA3] group-hover:text-[#F5F1EE] text-xs font-medium rounded-lg transition text-center">
+          Katso tiedot
+        </div>
+      </div>
+    </Link>
+  )
 }
