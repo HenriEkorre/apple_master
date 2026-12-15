@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import StarRating from '../components/StarRating'
@@ -24,6 +24,7 @@ export default function MyReviews() {
   const [sortBy, setSortBy] = useState('newest')
   const [page, setPage] = useState(1)
   const [query, setQuery] = useState('')
+  const topRef = useRef(null)
 
   useEffect(() => {
     let cancelled = false
@@ -106,7 +107,8 @@ export default function MyReviews() {
 
   const handlePageChange = (newPage) => {
     setPage(newPage)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    // Vierittävä elementti on App.jsx:n sisempi overflow-y-auto-div, ei ikkuna
+    topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   const averageRating =
@@ -117,7 +119,10 @@ export default function MyReviews() {
   const isAuthError = error?.includes('Kirjaudu sisään')
 
   return (
-    <div className="max-w-4xl mx-auto p-4 md:p-6 text-[#1C1819] dark:text-[#F5F1EE]">
+    <div
+      ref={topRef}
+      className="max-w-4xl mx-auto p-4 md:p-6 text-[#1C1819] dark:text-[#F5F1EE]"
+    >
       {/* Otsikko ja yhteenveto */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
@@ -149,7 +154,7 @@ export default function MyReviews() {
                   setQuery(e.target.value)
                   setPage(1)
                 }}
-                placeholder="Hae nimellä tai kommentilla"
+                placeholder="Hae nimellä tai kommentista"
                 className="w-full sm:w-64 px-3 py-2 bg-[#FFFDFB] dark:bg-[#181517] border border-[#E3DAD6] dark:border-[#322C30] rounded-lg text-sm text-[#1C1819] dark:text-[#F5F1EE] placeholder:text-[#5F565A] dark:placeholder:text-[#A89FA3] focus:outline-none focus:border-[#B81F2F]"
               />
             </div>
