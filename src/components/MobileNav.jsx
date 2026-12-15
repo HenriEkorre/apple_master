@@ -80,10 +80,10 @@ export default function MobileNav({ onOpenAuth }) {
   const gridColsClass = user ? 'grid-cols-5' : 'grid-cols-3'
 
   const getItemClass = (active) =>
-    `group relative z-10 flex w-full flex-col items-center justify-center rounded-xl py-1.5 transition-colors duration-200 motion-reduce:transition-none ${
+    `group relative z-10 flex w-full flex-col items-center justify-center rounded-xl py-1.5 transition-colors duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B81F2F] dark:focus-visible:ring-[#FF4D5E] ${
       active
-        ? 'text-[#1C1819] dark:text-[#F5F1EE]'
-        : 'text-[#5F565A] hover:text-[#1C1819] dark:text-[#A89FA3] dark:hover:text-[#A89FA3]'
+        ? 'text-[#B81F2F] dark:text-[#FF4D5E]'
+        : 'text-[#5F565A] hover:text-[#1C1819] dark:text-[#A89FA3] dark:hover:text-[#F5F1EE]'
     }`
 
   const getVisualClass = (active) =>
@@ -97,14 +97,20 @@ export default function MobileNav({ onOpenAuth }) {
       aria-label="Mobiilinavigaatio"
       className={`fixed bottom-0 left-0 right-0 z-50 grid ${gridColsClass} items-center gap-1 border-t border-[#E3DAD6]/80 bg-[#FFFDFB]/95 px-2 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] text-xs backdrop-blur-md dark:border-[#322C30]/80 dark:bg-[#0F0D0E]/95 md:hidden`}
     >
-      {/* Liukuva aktiivisen kohdan taustapilleri */}
+      {/* Ohut punainen häivytetty viiva yläreunassa */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D62839]/50 to-transparent dark:via-[#FF4D5E]/50"
+      />
+
+      {/* Liukuva aktiivisen kohdan taustapilleri (punertava sävy) */}
       <span
         aria-hidden="true"
         style={{
           width: `${pill.width}px`,
           transform: `translate3d(${pill.left}px, 0, 0)`,
         }}
-        className={`pointer-events-none absolute top-1.5 bottom-[calc(0.375rem+env(safe-area-inset-bottom))] left-0 rounded-xl bg-[#FAF7F5]/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] dark:bg-[#181517]/95 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] motion-reduce:transition-none ${
+        className={`pointer-events-none absolute top-1.5 bottom-[calc(0.375rem+env(safe-area-inset-bottom))] left-0 rounded-xl bg-[#D62839]/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_0_14px_-2px_rgba(214,40,57,0.3)] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] dark:bg-[#FF4D5E]/15 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_0_16px_-2px_rgba(255,77,94,0.35)] motion-reduce:transition-none ${
           pill.ready ? 'opacity-100' : 'opacity-0'
         }`}
       />
@@ -135,44 +141,44 @@ export default function MobileNav({ onOpenAuth }) {
       </Link>
 
       {/* Vain kirjautuneelle: arvostelut ja listat */}
-{user && (
-  <>
-    <Link
-      ref={(el) => {
-        itemRefs.current.reviews = el
-      }}
-      to="/reviews"
-      aria-current={isReviewsActive ? 'page' : undefined}
-      className={getItemClass(isReviewsActive)}
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="75 30 236 230"
-        fill="none"
-        aria-hidden="true"
-        className={`size-5 ${getVisualClass(isReviewsActive)}`}
-      >
-        <g
-          transform="translate(48 16) scale(1.22)"
-          fill="currentColor"
-          stroke="currentColor"
-          strokeWidth="6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M118 70C108 56 86 50 68 62C42 80 32 108 36 136C42 168 74 192 118 194C162 192 196 168 202 136C206 108 196 80 170 62C152 50 128 56 118 70Z" />
-          <path d="M118 66C122 50 132 40 142 34" />
-          <path d="M142 34C156 18 186 16 198 30C182 36 158 42 144 40Z" />
-        </g>
-      </svg>
-      <span
-        className={`mt-0.5 leading-none text-[10px] ${
-          isReviewsActive ? 'font-semibold' : 'font-medium'
-        }`}
-      >
-        Arvostelut
-      </span>
-    </Link>
+      {user && (
+        <>
+          <Link
+            ref={(el) => {
+              itemRefs.current.reviews = el
+            }}
+            to="/reviews"
+            aria-current={isReviewsActive ? 'page' : undefined}
+            className={getItemClass(isReviewsActive)}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="75 30 236 230"
+              fill="none"
+              aria-hidden="true"
+              className={`size-5 ${getVisualClass(isReviewsActive)}`}
+            >
+              <g
+                transform="translate(48 16) scale(1.22)"
+                fill="currentColor"
+                stroke="currentColor"
+                strokeWidth="6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M118 70C108 56 86 50 68 62C42 80 32 108 36 136C42 168 74 192 118 194C162 192 196 168 202 136C206 108 196 80 170 62C152 50 128 56 118 70Z" />
+                <path d="M118 66C122 50 132 40 142 34" />
+                <path d="M142 34C156 18 186 16 198 30C182 36 158 42 144 40Z" />
+              </g>
+            </svg>
+            <span
+              className={`mt-0.5 leading-none text-[10px] ${
+                isReviewsActive ? 'font-semibold' : 'font-medium'
+              }`}
+            >
+              Arvostelut
+            </span>
+          </Link>
 
           <Link
             ref={(el) => {
@@ -240,8 +246,8 @@ export default function MobileNav({ onOpenAuth }) {
               isProfileActive
             )} ${
               isProfileActive
-                ? 'bg-[#0F0D0E] text-[#F5F1EE] ring-2 ring-[#E3DAD6]/15 dark:bg-[#181517] dark:text-[#F5F1EE] dark:ring-[#F5F1EE]/20'
-                : 'bg-[#F3EEEB] text-[#F5F1EE] dark:bg-[#322C30]'
+                ? 'bg-[#D62839] text-[#F5F1EE] ring-2 ring-[#D62839]/25 dark:ring-[#FF4D5E]/30'
+                : 'bg-[#E3DAD6] text-[#1C1819] dark:bg-[#322C30] dark:text-[#F5F1EE]'
             }`}
           >
             {initial}
