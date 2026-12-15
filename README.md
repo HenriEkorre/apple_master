@@ -18,14 +18,14 @@ Apple Master combines a React and Vite frontend with an Express and Node.js back
 
 Implemented:
 
-- **Movies** Browse popular movies on the home page without logging in, search movies by title (live suggestions in the header and a full results page), and view details with poster, genres, runtime and trailer.
-- **Accounts** Registration, login and logout. Sessions use an HttpOnly cookie; passwords are hashed with Argon2.
-- **Personal lists** Create, rename and delete your own movie lists, add and remove movies, and add a movie to a list directly from its page. A movie cannot be added to the same list twice.
-- **Groups** Create public or closed groups, browse and search groups with pagination, and join public groups directly. Closed groups are invite-only: admins invite users by username, and invited users accept or decline.
-- **Group management** Admin and member roles, removing members, granting and revoking admin rights, leaving a group (the last admin must appoint a successor first, and a group is deleted when its last member leaves).
-- **Group lists** Shared movie lists that belong to a group and are visible to its members.
-- **Reviews** 1–5 star rating with a short comment (max 280 characters, with a live character counter) saved as one review. Edit or delete your own review (deletion asks for confirmation), see your review among the others, and see all your reviews on the "Arvostelusi" page. There are no like buttons.
-- **UI** Light and dark theme, responsive layout with a mobile bottom navigation, loading skeletons and a Finnish-language interface.
+- **Movies:** Browse popular movies on the home page without logging in, search movies by title (live suggestions in the header and a full results page), and view details with poster, genres, runtime and trailer.
+- **Accounts:** Registration, login and logout. Sessions use an HttpOnly cookie; passwords are hashed with Argon2.
+- **Personal lists:** Create, rename and delete your own movie lists, add and remove movies, and add a movie to a list directly from its page. A movie cannot be added to the same list twice.
+- **Groups:** Create public or closed groups, browse and search groups with pagination, and join public groups directly. Closed groups are invite-only: admins invite users by username, and invited users accept or decline.
+- **Group management:** Admin and member roles, removing members, granting and revoking admin rights, leaving a group (the last admin must appoint a successor first, and a group is deleted when its last member leaves).
+- **Group lists:** Shared movie lists that belong to a group and are visible to its members.
+- **Reviews:** 1–5 star rating with a short comment (max 280 characters, with a live character counter) saved as one review. Edit or delete your own review (deletion asks for confirmation), see your review among the others, and see all your reviews on the "Arvostelusi" page. There are no like buttons.
+- **UI:** Light and dark theme, responsive layout with a mobile bottom navigation, loading skeletons and a Finnish-language interface.
 
 ## Screenshots
 
@@ -434,3 +434,12 @@ If the movie lists are empty or the backend answers with errors, check that `TMD
 - A list can contain up to 50 movies, and a movie page shows up to 50 reviews.
 - The interface is available in Finnish only.
 
+
+## Scrum & Project Management
+
+Development followed an iterative Scrum process managed in **GitHub Projects**. Features were broken down into issues in the product backlog, prioritized for sprints and tracked through to completion.
+
+| GitHub Projects Insights | Product Backlog |
+|---|---|
+| ![GitHub Projects Insights](docs/screenshots/project-insights.png) | ![GitHub Projects Backlog](docs/screenshots/backlog.png) |
+| Sprint progress and task status breakdown | Prioritized issues and sprint assignments |
