@@ -4,6 +4,9 @@ import axios from "axios";
 import { useAuth } from "../AuthProvider";
 import CreateGroupListModal from "../components/CreateGroupListModal";
 import SuggestionDetail from "../components/SuggestionDetail";
+import Pagination from "../components/Pagination";
+
+const MEMBERS_PER_PAGE = 10;
 
 export default function GroupDetail() {
 	const { id } = useParams();
@@ -35,6 +38,8 @@ export default function GroupDetail() {
 	// Jäsenten hallinta (admin)
 	const [memberError, setMemberError] = useState(null);
 	const [busyUserId, setBusyUserId] = useState(null);
+ const [memberPage, setMemberPage] = useState(1);
+ useEffect(() => { setMemberPage(1); }, [id]);
 
 	// Ryhmän listat
 	const [groupLists, setGroupLists] = useState([]);
@@ -86,6 +91,7 @@ export default function GroupDetail() {
 				const response = await axios.get(`/api/groups/${id}`, {
 					withCredentials: true,
 				});
+				console.log("RYHMÄN TIEDOT:", response.data);
 				setGroup(response.data);
 				fetchGroupSuggestions(
 					response.data.type === "public" || response.data.isMember,
@@ -362,6 +368,9 @@ export default function GroupDetail() {
 
 	// Aktiiviset jäsenet ja lähetetyt kutsut (pending) erikseen
 	const activeMembers = members.filter((m) => m.status === "active");
+ const memberTotalPages = Math.ceil(activeMembers.length / MEMBERS_PER_PAGE);
+ const safeMemberPage = Math.min(memberPage, Math.max(1, memberTotalPages));
+ const paginatedMembers = activeMembers.slice((safeMemberPage - 1) * MEMBERS_PER_PAGE, safeMemberPage * MEMBERS_PER_PAGE);
 	const invitedMembers = members.filter((m) => m.status === "pending");
 
 	// Oma tila ryhmässä: 'active' | 'pending' (kutsuttu) | null
@@ -542,7 +551,8 @@ export default function GroupDetail() {
 				</p>
 			) : members.length > 0 ? (
 				<div className="space-y-4">
-					<ul className="space-y-2">{activeMembers.map(renderMemberRow)}</ul>
+					<ul className="space-y-2">{paginatedMembers.map(renderMemberRow)}</ul>
+          <Pagination page={safeMemberPage} totalPages={memberTotalPages} onPageChange={setMemberPage} />
 
 					{isAdmin && invitedMembers.length > 0 && (
 						<div>
