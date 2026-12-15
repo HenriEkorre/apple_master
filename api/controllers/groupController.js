@@ -350,6 +350,7 @@ export const getGroupById = async (req, res, next) => {
 		let myRole = null;
 		let isMember = false;
 		let isAdmin = false;
+
 		if (!Number.isInteger(groupId) || groupId <= 0) {
 			return res.status(400).json({ message: "Virheellinen ryhmän tunnus" });
 		}
@@ -368,21 +369,7 @@ export const getGroupById = async (req, res, next) => {
 
 		const group = groupResult.rows[0];
 
-		// Jäsenlista: julkisille kaikille, suljetuille vain jäsenille
-		let members = null;
-		if (group.type === "public" || isMember) {
-			const membersResult = await pool.query(
-				`SELECT gm.id, gm.role, gm.status, u.id AS user_id, u.username
-         FROM group_members gm
-         JOIN users u ON gm.user_id = u.id
-         WHERE gm.group_id = $1
-           AND ($2::boolean OR gm.status = 'active')`,
-				[groupId, isAdmin],
-			);
-			members = membersResult.rows;
-		}
-
-		if (req.user) {
+		if (req.user.id) {
 			const userId = req.user.id;
 			// Käyttäjän oma jäsenyys (jos on)
 			const membershipResult = await pool.query(
@@ -396,6 +383,20 @@ export const getGroupById = async (req, res, next) => {
 			myRole = membership?.role ?? null;
 			isMember = myStatus === "active";
 			isAdmin = isMember && myRole === "admin";
+		}
+
+		// Jäsenlista: julkisille kaikille, suljetuille vain jäsenille
+		let members = null;
+		if (group.type === "public" || isMember) {
+			const membersResult = await pool.query(
+				`SELECT gm.id, gm.role, gm.status, u.id AS user_id, u.username
+         FROM group_members gm
+         JOIN users u ON gm.user_id = u.id
+         WHERE gm.group_id = $1
+           AND ($2::boolean OR gm.status = 'active')`,
+				[groupId, isAdmin],
+			);
+			members = membersResult.rows;
 		}
 
 		res.status(200).json({
