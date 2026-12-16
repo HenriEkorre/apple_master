@@ -369,7 +369,7 @@ export const getGroupById = async (req, res, next) => {
 
 		const group = groupResult.rows[0];
 
-		if (req.user.id) {
+		if (req.user) {
 			const userId = req.user.id;
 			// Käyttäjän oma jäsenyys (jos on)
 			const membershipResult = await pool.query(
